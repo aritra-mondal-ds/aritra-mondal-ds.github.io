@@ -13,6 +13,7 @@ import { RecruiterFastTrackModal, openRecruiterModal } from "./recruiter-fast-tr
 import { CommandPalette, openCommandPalette } from "./command-palette";
 import { CvPreviewModal } from "./cv-preview-modal";
 import { trackEvent, updateScrollDepth, trackSectionView } from "@/lib/telemetry";
+import { getCvAsset } from "@/lib/cv";
 
 interface NavbarProps {
   locale?: "en" | "fr";
@@ -213,8 +214,8 @@ export function Navbar({ locale = "en" }: NavbarProps) {
 
             {/* Download CV */}
             <a
-              href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
-              download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
+              href={getCvAsset(locale).href}
+              download={getCvAsset(locale).filename}
               onClick={() => trackEvent("cv_download", { locale, source: "navbar_cv_link" }, locale)}
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-medium border border-border bg-card/60 backdrop-blur-md text-foreground hover:bg-muted transition-colors shadow-sm whitespace-nowrap shrink-0"
               title={locale === "fr" ? "Télécharger le CV (PDF)" : "Download CV (PDF)"}
@@ -330,8 +331,8 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                   </a>
                 </div>
                 <a
-                  href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
-                  download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
+                  href={getCvAsset(locale).href}
+                  download={getCvAsset(locale).filename}
                   onClick={() => trackEvent("cv_download", { locale, source: "mobile_drawer_cv" }, locale)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-muted/80 text-foreground"
                 >

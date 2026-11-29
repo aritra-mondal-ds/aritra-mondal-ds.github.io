@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { openRecruiterModal } from "./recruiter-fast-track-modal";
 import { openPipelineModal } from "./pipeline-visualizer-modal";
 import { openCvPreviewModal } from "./cv-preview-modal";
+import { getCvAsset } from "@/lib/cv";
 import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
 import {
@@ -344,9 +345,10 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         keywords: ["cv", "resume", "pdf", "download", "telecharger"],
         action: () => {
           setIsOpen(false);
+          const cv = getCvAsset(locale);
           const link = document.createElement("a");
-          link.href = locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf";
-          link.download = locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf";
+          link.href = cv.href;
+          link.download = cv.filename;
           link.click();
         },
         shortcut: "CV",

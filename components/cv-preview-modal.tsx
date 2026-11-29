@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X, FileDown, ExternalLink, FileText, Globe } from "lucide-react";
 import { trackEvent } from "@/lib/telemetry";
+import { getCvAsset } from "@/lib/cv";
 
 export const openCvPreviewModal = (preferredLocale?: "en" | "fr") => {
   if (typeof window !== "undefined") {
@@ -59,11 +60,9 @@ export function CvPreviewModal({ locale = "en" }: CvPreviewModalProps) {
 
   if (!isOpen || !mounted) return null;
 
-  const pdfPath = cvLang === "fr" ? "/cv-fr.pdf" : "/cv.pdf";
-  const downloadFilename =
-    cvLang === "fr"
-      ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf"
-      : "Aritra_Mondal_Data_Scientist_CV_EN.pdf";
+  const cvAsset = getCvAsset(cvLang);
+  const pdfPath = cvAsset.href;
+  const downloadFilename = cvAsset.filename;
 
   return createPortal(
     <div
@@ -132,7 +131,7 @@ export function CvPreviewModal({ locale = "en" }: CvPreviewModalProps) {
         <div className="flex-1 my-4 min-h-[55vh] h-[66vh] rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950 flex flex-col">
           <iframe
             key={pdfPath}
-            src={`${pdfPath}#toolbar=0&navpanes=0&view=FitH`}
+            src={cvAsset.iframeSrc}
             title={downloadFilename}
             className="w-full h-full flex-1 bg-white"
           />

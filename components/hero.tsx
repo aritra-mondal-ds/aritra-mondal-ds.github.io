@@ -29,6 +29,7 @@ import { openCommandPalette } from "./command-palette";
 import { openCvPreviewModal } from "./cv-preview-modal";
 import { RecruiterCompanyBanner } from "./recruiter-company-banner";
 import { trackEvent } from "@/lib/telemetry";
+import { getCvAsset } from "@/lib/cv";
 
 interface HeroProps {
   locale?: "en" | "fr";
@@ -197,8 +198,8 @@ export function Hero({ locale = "en" }: HeroProps) {
 
             <div className="inline-flex items-center rounded-xl border border-border bg-card shadow-sm overflow-hidden transition-all hover:-translate-y-0.5">
               <a
-                href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
-                download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
+                href={getCvAsset(locale).href}
+                download={getCvAsset(locale).filename}
                 onClick={() => trackEvent("cv_download", { locale, source: "hero_cta" }, locale)}
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 font-medium text-sm hover:bg-muted text-foreground transition-colors cursor-pointer"
               >

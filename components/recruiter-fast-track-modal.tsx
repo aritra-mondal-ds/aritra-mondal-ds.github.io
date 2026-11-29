@@ -9,6 +9,7 @@ import { recruiterFastTrackEn } from "@/data/profile";
 import { recruiterFastTrackFr } from "@/data/fr/profile";
 import { trackEvent } from "@/lib/telemetry";
 import { openCvPreviewModal } from "./cv-preview-modal";
+import { getCvAsset } from "@/lib/cv";
 import {
   X,
   Zap,
@@ -335,8 +336,8 @@ export function RecruiterFastTrackModal({
         <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
-              download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
+              href={getCvAsset(locale).href}
+              download={getCvAsset(locale).filename}
               onClick={() => trackEvent("cv_download", { locale, source: "recruiter_modal" }, locale)}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-white transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95"
             >
