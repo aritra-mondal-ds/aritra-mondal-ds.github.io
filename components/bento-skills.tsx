@@ -57,7 +57,7 @@ export function BentoSkills({ locale = "en" }: BentoSkillsProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-muted-foreground">Filter:</span>
+            <span className="text-xs font-mono text-muted-foreground">{currentUi.skills.filterLabel}</span>
             <div className="inline-flex p-1 rounded-lg bg-card border border-border text-xs font-mono">
               <button
                 onClick={() => setActiveFilter("all")}
@@ -176,7 +176,7 @@ export function BentoSkills({ locale = "en" }: BentoSkillsProps) {
                         </div>
                         {isClickable && (
                           <span className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-indigo-600 dark:text-indigo-400 group-hover/cert:underline shrink-0">
-                            <span>Verify</span>
+                            <span>{currentUi.skills.verifyLabel}</span>
                             <ExternalLink className="h-3 w-3" />
                           </span>
                         )}

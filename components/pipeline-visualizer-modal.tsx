@@ -218,7 +218,7 @@ export function PipelineVisualizerModal({
                       <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-zinc-800 text-indigo-400">
                         {iconMap[node.icon] || <Cpu className="h-3.5 w-3.5" />}
                       </span>
-                      <span className="text-[10px] font-mono text-zinc-500">
+                      <span className="text-[10px] font-mono text-zinc-400">
                         0{idx + 1}
                       </span>
                     </div>
@@ -363,7 +363,7 @@ export function PipelineVisualizerModal({
 
         {/* Footer */}
         <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
-          <span className="text-[11px] font-mono text-zinc-500">
+          <span className="text-[11px] font-mono text-zinc-400">
             Amadeus Production Engineering · Spark Catalyst & Scala
           </span>
 

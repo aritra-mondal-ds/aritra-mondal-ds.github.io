@@ -5,7 +5,7 @@ import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
 import { uiEn } from "@/data/en/ui";
 import { uiFr } from "@/data/fr/ui";
-import { Terminal, Copy, Check, Sparkles, Play, Activity } from "lucide-react";
+import { Terminal, Copy, Check, Sparkles, Play } from "lucide-react";
 import { getTelemetrySnapshot, trackEvent } from "@/lib/telemetry";
 
 interface InteractiveTerminalProps {
@@ -15,6 +15,15 @@ interface InteractiveTerminalProps {
 export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps) {
   const [activeCommand, setActiveCommand] = useState<string>("curl -s /profile | jq .");
   const [copied, setCopied] = useState(false);
+  const [telemetrySnapshot, setTelemetrySnapshot] = useState<ReturnType<typeof getTelemetrySnapshot> | null>(null);
+
+  useEffect(() => {
+    setTelemetrySnapshot(getTelemetrySnapshot(locale));
+    const timer = setInterval(() => {
+      setTelemetrySnapshot(getTelemetrySnapshot(locale));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [locale]);
 
   const currentProfile = locale === "fr" ? profileDataFr : profileData;
   const currentUi = locale === "fr" ? uiFr : uiEn;
@@ -44,8 +53,8 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
       msc_academic_ranking: "First Class / Summa Cum Laude (Félicitations du Jury)",
     },
     "cat stack.json": {
-      ml_frameworks: ["Scikit-learn", "XGBoost", "PyTorch", "Transformers", "MLflow"],
-      distributed_data: ["Apache Spark", "PySpark", "Scala", "Parquet", "DuckDB", "SQL"],
+      ml_frameworks: ["Scikit-learn", "XGBoost", "LightGBM", "PyTorch", "Optuna", "MLflow"],
+      distributed_data: ["Apache Spark", "PySpark", "Scala", "Parquet", "Polars", "DuckDB", "SQL"],
       cloud_and_infra: ["AWS EMR", "AWS S3", "Docker", "Jenkins CI/CD", "Linux/Bash"],
       databases: ["Neo4j (Certified)", "PostgreSQL", "DuckDB"],
       systems: ["SNORT IDS", "Network Protocols (TCP/UDP/ICMP)", "Java/Kotlin"],
@@ -61,18 +70,21 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
     },
     "telemetry --live": {
       status: "ONLINE (Privacy-Preserving / Zero-Cookie CNIL & GDPR Compliant)",
-      streaming_engine: "Client-side telemetry buffer with event batching",
-      tracked_signals: [
-        "page_views",
-        "company_referrals",
-        "cv_downloads",
-        "recruiter_fast_track_activations",
-        "spark_pipeline_deep_dives",
-      ],
+      active_session: telemetrySnapshot
+        ? {
+            session_id: telemetrySnapshot.sessionId,
+            target_company: telemetrySnapshot.targetCompany,
+            device: telemetrySnapshot.device,
+            duration: telemetrySnapshot.sessionDuration,
+            scroll_depth: telemetrySnapshot.scrollDepth,
+            sections_viewed: telemetrySnapshot.sectionsViewed,
+            events_recorded: telemetrySnapshot.totalActionsRecorded,
+          }
+        : { status: "initializing..." },
       production_benchmarks: {
         amadeus_spark_latency: "-35% verified reduction (PySpark → Scala)",
         parquet_throughput: "Multi-GB daily event stream on AWS S3 & EMR",
-        cross_validation: "Purged walk-forward CV (zero lookahead leakage)",
+        cross_validation: "Purged & embargoed walk-forward CV (zero lookahead leakage)",
       },
       compliance: "100% GDPR / CNIL conformant (no personal IPs stored, no tracking cookies)",
     },
@@ -112,8 +124,8 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
       classement_academique_msc: "Mention Très Bien / Summa Cum Laude (Félicitations du Jury)",
     },
     "cat stack.json": {
-      frameworks_ml: ["Scikit-learn", "XGBoost", "PyTorch", "Transformers", "MLflow"],
-      big_data_distribue: ["Apache Spark", "PySpark", "Scala", "Parquet", "DuckDB", "SQL"],
+      frameworks_ml: ["Scikit-learn", "XGBoost", "LightGBM", "PyTorch", "Optuna", "MLflow"],
+      big_data_distribue: ["Apache Spark", "PySpark", "Scala", "Parquet", "Polars", "DuckDB", "SQL"],
       cloud_et_infra: ["AWS EMR", "AWS S3", "Docker", "Jenkins CI/CD", "Linux/Bash"],
       bases_de_donnees: ["Neo4j (Certifié)", "PostgreSQL", "DuckDB"],
       systemes: ["SNORT IDS", "Protocoles Réseau (TCP/UDP/ICMP)", "Java/Kotlin"],
@@ -129,18 +141,21 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
     },
     "telemetry --live": {
       statut: "EN LIGNE (Respect de la vie privée / Zéro-Cookie CNIL & RGPD)",
-      moteur_streaming: "Tampon de télémétrie côté client avec traitement par lots d'événements",
-      signaux_suivis: [
-        "vues_de_page",
-        "visites_entreprises_cibles",
-        "telechargements_cv",
-        "activations_fiche_recruteur",
-        "explorations_architecture_spark",
-      ],
+      session_en_cours: telemetrySnapshot
+        ? {
+            session_id: telemetrySnapshot.sessionId,
+            entreprise_cible: telemetrySnapshot.targetCompany,
+            appareil: telemetrySnapshot.device,
+            duree: telemetrySnapshot.sessionDuration,
+            defilement: telemetrySnapshot.scrollDepth,
+            sections_vues: telemetrySnapshot.sectionsViewed,
+            evenements_enregistres: telemetrySnapshot.totalActionsRecorded,
+          }
+        : { statut: "initialisation..." },
       mesures_production: {
         gain_latence_amadeus: "Réduction vérifiée de 35% (PySpark → Scala)",
         debit_parquet: "Flux multi-Go quotidien sur AWS S3 & EMR",
-        validation_croisee: "Walk-forward stricte sans fuite temporelle",
+        validation_croisee: "Walk-forward purgée avec embargo sans fuite temporelle",
       },
       conformite: "100% conforme RGPD / CNIL (aucune IP personnelle stockée)",
     },
@@ -235,7 +250,7 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
 
           {/* Command Buttons Strip */}
           <div className="p-3 bg-zinc-900/50 border-b border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none">
-            <span className="text-xs text-zinc-500 pl-1">{currentUi.terminal.runLabel}</span>
+            <span className="text-xs text-zinc-400 pl-1">{currentUi.terminal.runLabel}</span>
             {commands.map((cmd) => (
               <button
                 key={cmd}

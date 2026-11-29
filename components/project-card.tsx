@@ -35,7 +35,7 @@ export function ProjectCard({ project, featuredIndex, locale = "en" }: ProjectCa
       <div className="p-6 sm:p-7 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-muted text-muted-foreground border border-border cursor-default">
-            {project.category}
+            {currentUi.projects.categories[project.category] || project.category}
           </span>
           {project.liveBadge && (
             <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 flex items-center gap-1.5 cursor-default">
@@ -203,7 +203,7 @@ export function ProjectCard({ project, featuredIndex, locale = "en" }: ProjectCa
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-xs cursor-pointer"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                <span>{currentUi.projects.interactive}</span>
+                <span>{project.links.demoLabel || currentUi.projects.interactive}</span>
               </a>
             )}
           </div>

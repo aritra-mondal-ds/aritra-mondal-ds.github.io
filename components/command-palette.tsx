@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { openRecruiterModal } from "./recruiter-fast-track-modal";
 import { openPipelineModal } from "./pipeline-visualizer-modal";
+import { openCvPreviewModal } from "./cv-preview-modal";
 import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
 import {
@@ -228,13 +229,29 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         action: () => navigateTo("#skills"),
       },
       {
+        id: "preview-cv-modal",
+        category: "Interactive Demos",
+        categoryFr: "Démos Interactives",
+        title: "Preview 1-Page ATS CV (EN / FR)",
+        titleFr: "Aperçu du CV ATS 1 Page (FR / EN)",
+        subtitle: "Inspect formatted LaTeX resume inline without downloading",
+        subtitleFr: "Consulter le CV LaTeX directement dans le navigateur",
+        icon: <FileDown className="h-4 w-4 text-sky-500" />,
+        keywords: ["cv", "resume", "pdf", "preview", "ats", "download"],
+        action: () => {
+          setIsOpen(false);
+          openCvPreviewModal(locale);
+        },
+        shortcut: "PDF",
+      },
+      {
         id: "nav-experience",
         category: "Navigation",
         categoryFr: "Navigation",
         title: "Go to Work Experience",
         titleFr: "Accéder à l'Expérience Professionnelle",
-        subtitle: "Amadeus (Production ML & Big Data) & Jungleworks",
-        subtitleFr: "Amadeus (ML & Big Data en Production) et Jungleworks",
+        subtitle: "Mercor, Freelance Data & Web, Amadeus (Spark/Scala) & Jungleworks",
+        subtitleFr: "Mercor, Freelance Data & Web, Amadeus (Spark/Scala) & Jungleworks",
         icon: <Briefcase className="h-4 w-4 text-violet-500" />,
         keywords: ["experience", "amadeus", "jungleworks", "work", "career", "parcours"],
         action: () => navigateTo("#experience"),
@@ -281,12 +298,12 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         id: "project-financial",
         category: "Featured Projects",
         categoryFr: "Projets Clés",
-        title: "Multi-Asset Financial Time-Series Engine",
-        titleFr: "Moteur Multi-Actifs de Séries Temporelles",
-        subtitle: "73+ engineered alpha features, Purged walk-forward validation",
-        subtitleFr: "73+ features alpha développées, validation purged walk-forward",
+        title: "Quant Alpha Platform & MT5 Execution Gateway",
+        titleFr: "Plateforme Quant Alpha & Passerelle MT5",
+        subtitle: "73+ stationary features, Triple-Barrier, LightGBM, Polars AsyncIO",
+        subtitleFr: "73+ features, Triple-Barrier, LightGBM, passerelle asynchrone Polars",
         icon: <Sparkles className="h-4 w-4 text-amber-400" />,
-        keywords: ["finance", "time series", "series temporelles", "lstm", "xgboost", "trading"],
+        keywords: ["finance", "quant", "alpha", "mt5", "polars", "lightgbm", "xgboost", "trading"],
         action: () => navigateTo("#projects"),
       },
       {

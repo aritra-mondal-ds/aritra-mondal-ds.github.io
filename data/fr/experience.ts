@@ -25,10 +25,10 @@ export const experiencesDataFr: Experience[] = [
     period: "Sept 2025 – Présent",
     type: "Contract",
     summary:
-      "Développement de solutions complètes en ingénierie de données et web, incluant un moteur d'appariement algorithmique pour une plateforme immobilière et des applications web sur mesure.",
+      "Développement de solutions complètes en ingénierie de données et web, incluant une plateforme immobilière (lancement janv. 2027, Inde) dotée d'un moteur d'appariement algorithmique et des applications web sur mesure.",
     achievements: [
-      "Conception de l'architecture d'un moteur d'appariement algorithmique locataires / propriétaires fondé sur des scores d'affinité prédictifs pour une plateforme immobilière.",
-      "Développement d'applications web sur mesure et modélisation de bases de données relationnelles optimisées pour les besoins métier des clients.",
+      "Conception de l'architecture d'un moteur d'appariement algorithmique locataires / propriétaires fondé sur des scores d'affinité prédictifs pour une plateforme immobilière (lancement janv. 2027, Inde).",
+      "Développement d'applications web sur mesure et modélisation de bases de données relationnelles optimisées pour les besoins métier de plusieurs clients.",
     ],
     technologies: ["Python", "TypeScript", "Next.js", "SQL", "PostgreSQL", "Tailwind CSS"],
     logoText: "FD",
@@ -41,13 +41,13 @@ export const experiencesDataFr: Experience[] = [
     period: "Août 2023 – Sept 2024",
     type: "Apprenticeship",
     summary:
-      "Contributeur clé au développement de pipelines de Machine Learning et de traitement distribué pour le Revenue Management et la prévision de la demande passagers chez le leader mondial des technologies du voyage Amadeus, en environnement de travail hybride (présentiel et télétravail).",
+      "Contributeur clé au développement de pipelines de Machine Learning et de traitement distribué pour le Revenue Management et la prévision de la demande passagers chez le leader mondial des technologies du voyage Amadeus, en environnement de travail hybride.",
     achievements: [
-      "Conception et déploiement en production de pipelines de Machine Learning pour la prévision de demande de billets d'avion sur clusters distribués AWS EMR et stockage Amazon S3.",
-      "Accélération de 35% du temps de traitement des batchs ETL grâce à la ré-architecture et la migration des scripts PySpark vers Scala natif, éliminant la surcharge de communication JVM-Python.",
-      "Création de chaînes CI/CD automatisées avec Jenkins et scripting Bash, assurant la reproductibilité des déploiements et des tests unitaires de pipelines.",
-      "Ingénierie de pipelines de features scalables sur de volumineux jeux de données structurés en format Parquet compressé, alimentant les modèles prédictifs avals.",
-      "Collaboration active au sein d'une équipe agile internationale en mode hybride (présentiel et travail à distance), démontrant une forte autonomie dans la livraison des sprints et l'exploitation de l'infrastructure Big Data.",
+      "Conception et déploiement en production de pipelines de Machine Learning pour la prévision de demande de billets d'avion sur clusters distribués AWS EMR et data lakes Amazon S3.",
+      "Ingestion et transformation de bases de données de réservation PNR complexes (300+ attributs et millions d'enregistrements depuis 2010 : origines/destinations, escales, fenêtres de réservation).",
+      "Accélération de 35% du temps de traitement des batchs ETL par migration de PySpark vers Scala natif, optimisation des plans Catalyst et du partitionnement mémoire.",
+      "Création de workflows CI/CD automatisés avec Jenkins et scripts Bash : réduction de 50% des interventions manuelles, fiabilisation des tests et contrôles expected-vs-actual.",
+      "Ingénierie et validation fonctionnelle de pipelines de features scalables sur data lakes Parquet compressés alimentant les modèles prédictifs haute cadence.",
     ],
     technologies: [
       "Apache Spark",
@@ -70,14 +70,13 @@ export const experiencesDataFr: Experience[] = [
     period: "Nov 2020 – Avr 2021",
     type: "Internship",
     summary:
-      "Développement d'applications mobiles natives et intégration d'APIs RESTful avec une attention forte portée à la résilience et à la gestion offline, mené à 100% en télétravail depuis une autre ville avec une autonomie éprouvée.",
+      "Développement d'applications mobiles natives et intégration d'APIs RESTful avec une attention forte portée à la résilience et à la persistance hors-ligne, mené à 100% en télétravail en totale autonomie.",
     achievements: [
-      "Développement d'applications Android modulaires en Java et Kotlin, garantissant un cycle de vie d'activités fluide et une interface utilisateur réactive.",
-      "Intégration d'APIs REST asynchrones avec stratégies robustes de cache local et tolérance aux pertes de connectivité.",
-      "Mise en place de tests unitaires et de protocoles de débogage systématiques réduisant les anomalies critiques et stabilisant les métriques de publication.",
-      "Activité réalisée à 100% en télétravail depuis une localisation distante en totale autonomie, assurant la prise en charge des tickets techniques, la revue de code et le respect des calendriers de livraison.",
+      "Développement d'applications Android natives en Java et Kotlin, garantissant une gestion fluide du cycle de vie et une interface réactive.",
+      "Intégration d'APIs REST asynchrones avec stratégie de persistance hors-ligne offline-first (SQLite) prévenant toute perte d'état réseau.",
+      "Mise en place de suites de tests unitaires JUnit et de protocoles de débogage systématiques réduisant les anomalies critiques et stabilisant la production.",
     ],
-    technologies: ["Java", "Kotlin", "Android SDK", "APIs REST", "Git", "JUnit"],
+    technologies: ["Java", "Kotlin", "Android SDK", "SQLite", "APIs REST", "Git", "JUnit"],
     logoText: "JW",
   },
 ];
@@ -129,13 +128,13 @@ export const educationDataFr: Education[] = [
     institutionUrl: "https://www.northumbria.ac.uk",
     location: "Newcastle upon Tyne, Royaume-Uni",
     period: "Sept 2017 – Juin 2020",
-    honors: "Bachelor of Science with Honours (Mention Très Honorable)",
+    honors: "First Class Honours (Mention Très Bien)",
     frenchEquivalent: "Équivalent Bac+3 — Licence d'Informatique (Sécurité des Systèmes)",
     logoText: "NU",
     description:
       "Cursus universitaire britannique spécialisé en cybersécurité, réseaux informatiques, systèmes d'exploitation et architecture sécurisée. Solides fondamentaux bas niveau couvrant la télémétrie réseau TCP/IP, la cryptographie appliquée, les systèmes de détection d'intrusion (IDS) et le génie logiciel sécurisé.",
     thesis:
-      "Conception et évaluation d'un système de détection d'intrusion (IDS) basé sur SNORT pour la classification et le filtrage du trafic réseau malveillant sur les protocoles TCP, UDP et ICMP, aboutissant à une réduction d'environ 20% des fausses alertes grâce à l'ingénierie de règles personnalisées.",
+      "Mémoire de recherche (30 000 mots, norme IEEE) : Conception et évaluation d'un système de détection d'intrusion (IDS) SNORT sur protocoles TCP, UDP et ICMP, réduisant les fausses alertes d'environ 20% via l'optimisation de règles heuristiques.",
     modules: [
       "Sécurité Réseau & Protocoles (TCP/IP, UDP, ICMP)",
       "Systèmes de Détection & Prévention d'Intrusion (SNORT)",
@@ -168,7 +167,7 @@ export const educationDataFr: Education[] = [
     institutionUrl: "https://www.mdis.edu.sg",
     location: "Singapour",
     period: "2016 – 2017",
-    honors: "Diplôme Supérieur avec Mention / Passerelle directe Licence",
+    honors: "Mention Très Bien (Distinction) — Passerelle directe Licence",
     frenchEquivalent: "Équivalent Bac+2 — Titre Certifié Niveau 5 (DUT / BTS Informatique)",
     logoText: "MDIS",
     description:

@@ -150,7 +150,7 @@ export function ExperienceTimeline({ locale = "en" }: ExperienceTimelineProps) {
                         <Building2 className="h-3.5 w-3.5" />
                         <span>{exp.company}</span>
                         <span className="text-xs font-mono font-normal px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border cursor-default">
-                          {exp.type}
+                          {currentUi.experience.types[exp.type] || exp.type}
                         </span>
                         {(exp.location.toLowerCase().includes("hybrid") || exp.location.toLowerCase().includes("hybride")) && (
                           <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 flex items-center gap-1 cursor-default">

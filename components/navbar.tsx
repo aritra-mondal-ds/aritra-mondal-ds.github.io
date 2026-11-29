@@ -7,11 +7,12 @@ import { profileDataFr } from "@/data/fr/profile";
 import { uiEn } from "@/data/en/ui";
 import { uiFr } from "@/data/fr/ui";
 import { ThemeToggle } from "./theme-toggle";
-import { FileDown, Menu, X, Sparkles, Globe, Zap, Command, Search } from "lucide-react";
+import { FileDown, Menu, X, Sparkles, Zap, Command, Search } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { RecruiterFastTrackModal, openRecruiterModal } from "./recruiter-fast-track-modal";
 import { CommandPalette, openCommandPalette } from "./command-palette";
-import { trackEvent, updateScrollDepth } from "@/lib/telemetry";
+import { CvPreviewModal } from "./cv-preview-modal";
+import { trackEvent, updateScrollDepth, trackSectionView } from "@/lib/telemetry";
 
 interface NavbarProps {
   locale?: "en" | "fr";
@@ -44,14 +45,37 @@ export function Navbar({ locale = "en" }: NavbarProps) {
     handleHash();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("hashchange", handleHash);
+
+    // Lightweight IntersectionObserver for first-party section engagement analytics
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.target.id) {
+              trackSectionView(entry.target.id, locale);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      document.querySelectorAll("main section[id]").forEach((sec) => {
+        observer?.observe(sec);
+      });
+    }
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("hashchange", handleHash);
+      observer?.disconnect();
     };
   }, [locale]);
 
-  // When switching locale or landing, ensure viewport stays strictly at the top and log page_view
+  // When switching locale or landing, sync <html lang>, stay at top, and log page_view
   useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = locale;
+    }
     trackEvent("page_view", { locale, path: typeof window !== "undefined" ? window.location.pathname : "/" }, locale);
     if (typeof window !== "undefined" && !window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -97,14 +121,14 @@ export function Navbar({ locale = "en" }: NavbarProps) {
           : "bg-transparent py-4 sm:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo / Personal Brand */}
           <Link
             href={locale === "fr" ? "/fr/" : "/"}
             className="group flex items-center gap-2 sm:gap-2.5 text-foreground transition-opacity hover:opacity-90 shrink-0"
           >
-            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white font-mono font-bold text-xs sm:text-sm shadow-glow-sm">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white font-mono font-bold text-xs sm:text-sm shadow-glow-sm shrink-0">
               AM
             </div>
             <div className="flex flex-col">
@@ -112,7 +136,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                 {currentProfile.name}
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               </span>
-              <span className="text-[10px] sm:text-[11px] text-muted-foreground font-mono truncate">
+              <span className="hidden sm:block text-[10px] sm:text-[11px] text-muted-foreground font-mono whitespace-nowrap">
                 Data Scientist · France
               </span>
             </div>
@@ -174,27 +198,6 @@ export function Navbar({ locale = "en" }: NavbarProps) {
               </Link>
             </div>
 
-            {/* Social Icons (Wide screens >= 1536px) */}
-            <a
-              href="https://github.com/aritra-mondal-ds"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="hidden 2xl:flex h-9 w-9 rounded-lg border border-border bg-card/60 backdrop-blur-md items-center justify-center text-muted-foreground hover:text-foreground hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-sm shrink-0"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/aritra-mondal-66702021"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="hidden 2xl:flex h-9 w-9 rounded-lg border border-border bg-card/60 backdrop-blur-md items-center justify-center text-muted-foreground hover:text-foreground hover:border-zinc-400 dark:hover:border-zinc-700 transition-colors shadow-sm shrink-0"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-
             {/* Recruiter Fast-Track Modal Trigger */}
             <button
               onClick={() => {
@@ -238,7 +241,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             {/* Responsive Menu Button (<1280px where center nav is hidden) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden h-9 w-9 rounded-lg border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-foreground touch-manipulation transition-colors shrink-0"
+              className="xl:hidden h-10 w-10 sm:h-9 sm:w-9 rounded-lg border border-border bg-card/60 flex items-center justify-center text-muted-foreground hover:text-foreground touch-manipulation transition-colors shrink-0"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -329,7 +332,8 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                 <a
                   href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
                   download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium border border-border bg-muted/80 text-foreground"
+                  onClick={() => trackEvent("cv_download", { locale, source: "mobile_drawer_cv" }, locale)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-muted/80 text-foreground"
                 >
                   <FileDown className="h-3 w-3 text-indigo-500" />
                   <span>{currentUi.nav.downloadCv}</span>
@@ -342,6 +346,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
 
       <RecruiterFastTrackModal locale={locale} />
       <CommandPalette locale={locale} />
+      <CvPreviewModal locale={locale} />
     </header>
   );
 }

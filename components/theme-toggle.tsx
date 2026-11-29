@@ -14,14 +14,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 rounded-lg border border-border bg-card/50 flex items-center justify-center text-muted-foreground" />
+      <div className="h-10 w-10 sm:h-9 sm:w-9 rounded-lg border border-border bg-card/50 flex items-center justify-center text-muted-foreground" />
     );
   }
 
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="relative h-9 w-9 rounded-lg border border-border bg-card/60 backdrop-blur-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-zinc-400 dark:hover:border-zinc-700 transition-all shadow-sm cursor-pointer active:scale-95"
+      className="relative h-10 w-10 sm:h-9 sm:w-9 rounded-lg border border-border bg-card/60 backdrop-blur-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-zinc-400 dark:hover:border-zinc-700 transition-all shadow-sm cursor-pointer active:scale-95 touch-manipulation"
       aria-label="Toggle theme"
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >

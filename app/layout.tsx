@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       "en-FR": "/",
-      "fr-FR": "/fr",
+      "fr-FR": "/fr/",
     },
   },
   openGraph: {

@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://aritra-mondal.dev/sitemap.xml",
+    sitemap: "https://aritra-mondal-ds.github.io/sitemap.xml",
   };
 }

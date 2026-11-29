@@ -25,10 +25,10 @@ export const experiencesData: Experience[] = [
     period: "Sep 2025 – Present",
     type: "Contract",
     summary:
-      "Delivering high-impact data science and web engineering solutions, including algorithmic matching systems and full-stack web applications for commercial clients.",
+      "Delivering high-impact data science and web engineering solutions, including an algorithmic real estate matching platform (launching Jan 2027, India) and custom full-stack applications for commercial clients.",
     achievements: [
-      "Architected a two-sided algorithmic matching engine for a real estate marketplace pairing tenants with landlords using predictive affinity scores.",
-      "Engineered responsive full-stack web applications and scalable database schemas tailored to specific client business logic.",
+      "Architected a two-sided algorithmic matching engine for a real estate marketplace (launching Jan 2027, India) pairing tenants with landlords using predictive affinity scores.",
+      "Engineered responsive full-stack client web applications and scalable relational database schemas tailored to domain business logic.",
     ],
     technologies: ["Python", "TypeScript", "Next.js", "SQL", "PostgreSQL", "Tailwind CSS"],
     logoText: "FD",
@@ -41,13 +41,13 @@ export const experiencesData: Experience[] = [
     period: "Aug 2023 – Sep 2024",
     type: "Apprenticeship",
     summary:
-      "Core contributor to production machine learning and distributed data pipelines for airline revenue management and passenger demand forecasting at global travel tech leader Amadeus, operating autonomously within a flexible hybrid work model (on-site & remote).",
+      "Core contributor to production machine learning and distributed data pipelines for airline revenue management and passenger demand forecasting (Order Business Domain) at global travel tech leader Amadeus, operating within a flexible hybrid work model.",
     achievements: [
-      "Engineered and deployed production machine learning pipelines for airline demand forecasting running on distributed AWS EMR clusters and Amazon S3.",
-      "Accelerated ETL batch processing performance by 35% by re-architecting and migrating legacy PySpark workflows to native Scala, eliminating JVM-Python IPC overhead.",
-      "Constructed automated CI/CD workflows using Jenkins and robust Bash automation, standardizing testing and deploying reproducible pipeline artifacts.",
-      "Engineered scalable feature pipelines over large structured datasets formatted in Parquet, feeding high-throughput downstream machine learning and predictive models.",
-      "Collaborated effectively across agile sprints in a hybrid setup (office & remote working), demonstrating high autonomy in distributed Big Data pipeline execution and code reviews.",
+      "Engineered and deployed production machine learning pipelines for passenger demand forecasting running on distributed AWS EMR clusters and Amazon S3 data lakes.",
+      "Ingested and transformed complex PNR-linked booking databases spanning 300+ attributes and millions of historical records (origin, destination, layovers, booking windows since 2010).",
+      "Accelerated ETL batch processing performance by 35% by migrating legacy PySpark workflows to native compiled Scala, tuning Catalyst physical plans and eliminating JVM-Python IPC overhead.",
+      "Constructed automated CI/CD workflows with Jenkins and Bash automation — cutting manual operational intervention by 50% with reproducible test suites and expected-vs-actual checks.",
+      "Engineered and validated scalable feature pipelines on partitioned Parquet data lakes, feeding high-throughput downstream predictive models across hybrid agile sprints.",
     ],
     technologies: [
       "Apache Spark",
@@ -70,14 +70,13 @@ export const experiencesData: Experience[] = [
     period: "Nov 2020 – Apr 2021",
     type: "Internship",
     summary:
-      "Engineered native mobile client software and backend REST API integrations with an emphasis on code stability and defensive programming, working 100% remotely with full autonomous execution across locations.",
+      "Engineered native mobile client software and backend REST API integrations with an emphasis on offline-first persistence and defensive programming, working 100% remotely across teams.",
     achievements: [
-      "Developed modular Android applications utilizing Java and Kotlin, ensuring smooth lifecycle handling and responsive UI rendering.",
-      "Integrated RESTful API endpoints for asynchronous client-server communications with robust offline caching and error resilience.",
-      "Instituted systematic testing, unit test cases, and debugging workflows that eliminated core crash vectors and elevated app store stability metrics.",
-      "Operated 100% remotely from a different city with complete self-sufficiency, delivering client-facing modules and maintaining high sprint reliability.",
+      "Developed modular native Android applications utilizing Java and Kotlin with smooth lifecycle management and responsive UI state.",
+      "Architected asynchronous REST API integrations backed by an offline-first SQLite local caching architecture to prevent data loss across transient network dropouts.",
+      "Instituted systematic JUnit testing suites and reproducible debugging workflows that eliminated core crash vectors and elevated production client stability.",
     ],
-    technologies: ["Java", "Kotlin", "Android SDK", "REST APIs", "Git", "JUnit"],
+    technologies: ["Java", "Kotlin", "Android SDK", "SQLite", "REST APIs", "Git", "JUnit"],
     logoText: "JW",
   },
 ];
@@ -129,13 +128,13 @@ export const educationData: Education[] = [
     institutionUrl: "https://www.northumbria.ac.uk",
     location: "Newcastle upon Tyne, United Kingdom",
     period: "Sep 2017 – Jun 2020",
-    honors: "Bachelor of Science with Honours",
+    honors: "First Class Honours (Bachelor of Science with Honours)",
     frenchEquivalent: "Bac+3 Équivalent — Licence d'Informatique (Sécurité Informatique)",
     logoText: "NU",
     description:
       "Three-year undergraduate programme specialising in cybersecurity, computer networking, operating systems, and secure systems architecture. Developed strong low-level technical foundations covering TCP/IP network telemetry, cryptography, intrusion detection, database design, and secure software engineering.",
     thesis:
-      "Development and evaluation of a SNORT-based Intrusion Detection System (IDS) for classifying and filtering malicious network traffic across TCP, UDP, and ICMP protocols, achieving approximately 20% reduction in false positive alerts through custom rule engineering and heuristic tuning.",
+      "30,000-word IEEE-standard research dissertation: Development and evaluation of a SNORT-based Intrusion Detection System (IDS) across TCP, UDP, and ICMP protocols, reducing false positive alarms by ~20% via heuristic rule tuning.",
     modules: [
       "Network Security & Protocols (TCP/IP, UDP, ICMP)",
       "Intrusion Detection & Prevention Systems (SNORT)",
@@ -168,7 +167,7 @@ export const educationData: Education[] = [
     institutionUrl: "https://www.mdis.edu.sg",
     location: "Singapore",
     period: "2016 – 2017",
-    honors: "Higher Diploma with Direct Honours Degree Articulation",
+    honors: "Distinction in IT — Direct Honours Degree Articulation",
     frenchEquivalent: "Bac+2 Équivalent — Titre Certifié Niveau 5 (DUT / BTS Informatique)",
     logoText: "MDIS",
     description:

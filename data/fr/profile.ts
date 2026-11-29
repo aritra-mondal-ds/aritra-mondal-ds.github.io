@@ -93,13 +93,18 @@ export const profileDataFr: Profile = {
 
 export const recruiterFastTrackFr: RecruiterFastTrack = {
   headline: "Fiche Synthèse Recruteur",
+  badgeText: "Disponibilité Immédiate · CDI Cadre",
   availability: "Immédiate",
   noticePeriod: "Aucun préavis (Libre de tout engagement)",
   contractType: "CDI (Contrat à Durée Indéterminée / Statut Cadre)",
   targetRole: "Data Scientist / Machine Learning Engineer (Profil Junior à Confirmé)",
+  locationShort: "Paris & Île-de-France (Prêt)",
   locationDetails: "Paris & Île-de-France (Installation autonome immédiate / 2–3 jours hybride ou présentiel complet), Biarritz, Sophia Antipolis, Lyon ou Télétravail France/Europe",
+  workRightsShort: "Titre de séjour / Plein droit",
   workAuthorization: "Titre de séjour valide (Plein droit au travail en France & UE, aucune démarche complexe de parrainage)",
+  salaryRangeShort: "42k€ – 52k€ (Selon profil & expérience)",
   salaryExpectation: "Aligné sur les standards du marché français (42 000 € – 52 000 € brut annuel pour profil Junior / Mid, package hybride)",
+  languagesShort: "Anglais (C2) · Français (B1/B2)",
   languages: "Anglais (Natif / C2), Français (Professionnel B1/B2 — réunions quotidiennes, documentation technique, communications orales et écrites fluides)",
   topHighlights: [
     {

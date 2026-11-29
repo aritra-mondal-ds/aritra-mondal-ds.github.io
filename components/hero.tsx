@@ -21,10 +21,12 @@ import {
   Clock,
   Cpu,
   Command,
+  Eye,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { openRecruiterModal } from "./recruiter-fast-track-modal";
 import { openCommandPalette } from "./command-palette";
+import { openCvPreviewModal } from "./cv-preview-modal";
 import { RecruiterCompanyBanner } from "./recruiter-company-banner";
 import { trackEvent } from "@/lib/telemetry";
 
@@ -80,7 +82,7 @@ export function Hero({ locale = "en" }: HeroProps) {
           <div className="space-y-4 max-w-3xl">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.12]">
               {currentUi.hero.headlinePrefix}{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-sky-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 dark:from-indigo-400 dark:via-purple-400 dark:to-sky-400">
                 {currentUi.hero.headlineGradient}
               </span>{" "}
               {currentUi.hero.headlineSuffix}
@@ -193,15 +195,27 @@ export function Hero({ locale = "en" }: HeroProps) {
               <ArrowRight className="h-4 w-4" />
             </a>
 
-            <a
-              href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
-              download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
-              onClick={() => trackEvent("cv_download", { locale, source: "hero_cta" }, locale)}
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl font-medium text-sm bg-card hover:bg-muted text-foreground border border-border transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-sm cursor-pointer"
-            >
-              <FileDown className="h-4 w-4 text-indigo-500" />
-              <span>{currentUi.hero.downloadCvPdf}</span>
-            </a>
+            <div className="inline-flex items-center rounded-xl border border-border bg-card shadow-sm overflow-hidden transition-all hover:-translate-y-0.5">
+              <a
+                href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
+                download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
+                onClick={() => trackEvent("cv_download", { locale, source: "hero_cta" }, locale)}
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 font-medium text-sm hover:bg-muted text-foreground transition-colors cursor-pointer"
+              >
+                <FileDown className="h-4 w-4 text-indigo-500" />
+                <span>{currentUi.hero.downloadCvPdf}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => openCvPreviewModal(locale)}
+                aria-label={locale === "fr" ? "Aperçu du CV en ligne" : "Preview CV in browser"}
+                title={locale === "fr" ? "Aperçu rapide du CV" : "Quick CV Preview"}
+                className="inline-flex items-center gap-1 px-2.5 py-2.5 border-l border-border text-xs font-mono text-muted-foreground hover:text-indigo-500 hover:bg-muted transition-colors cursor-pointer"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{currentUi.hero.previewCv}</span>
+              </button>
+            </div>
 
             <a
               href="#contact"

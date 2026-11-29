@@ -93,13 +93,18 @@ export const profileData: Profile = {
 
 export const recruiterFastTrackEn: RecruiterFastTrack = {
   headline: "Executive Recruiter Synthesis",
+  badgeText: "Immediate Availability · CDI Cadre",
   availability: "Immediate (Available to start without delay)",
-  noticePeriod: "0 days (No employment notice period / Immediate start)",
+  noticePeriod: "No employment notice period / Immediate start",
   contractType: "CDI (Permanent contract / Statut Cadre)",
   targetRole: "Entry-level / Junior – Mid Data Scientist & Machine Learning Engineer",
+  locationShort: "Paris & France (Relocation Ready)",
   locationDetails: "Paris & Île-de-France (Immediate autonomous relocation / Hybrid 2-3 days or Full Onsite), Biarritz, Sophia Antipolis, Lyon, or EU Remote",
+  workRightsShort: "Work Authorized (Titre de séjour)",
   workAuthorization: "Titre de séjour / Full legal work authorization across France & EU (No complex visa sponsorship required)",
+  salaryRangeShort: "€42k – €52k (Paris Market Aligned)",
   salaryExpectation: "Aligned with Paris market standards (€42,000 – €52,000 base for Junior / Mid roles, bonus & hybrid package)",
+  languagesShort: "English (C2) · French (B1/B2)",
   languages: "English (Native / C2), French (Professional B1/B2 — daily engineering syncs, technical documentation, written & oral communication)",
   topHighlights: [
     {

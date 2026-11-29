@@ -33,10 +33,12 @@ export interface TelemetrySession {
   eventsCount: number;
   events: TelemetryEvent[];
   scrollDepthReached: number;
+  sectionsViewed: string[];
 }
 
 const SESSION_STORAGE_KEY = "am_telemetry_session";
 const DISMISSED_COMPANY_BANNER_KEY = "am_company_banner_dismissed";
+const ACTIVE_COMPANY_KEY = "am_active_company";
 
 function generateSessionId(): string {
   return "sess_" + Math.random().toString(36).substring(2, 10);
@@ -53,10 +55,24 @@ function detectDevice(): "Mobile" | "Tablet" | "Desktop" {
 export function getCompanyFromUrl(): string | null {
   if (typeof window === "undefined") return null;
   const params = new URLSearchParams(window.location.search);
-  const company = params.get("company") || params.get("ref") || params.get("client") || params.get("org");
-  if (!company) return null;
-  // Sanitize: alphanumeric, spaces, dashes, periods only, max 40 chars
-  return company.replace(/[^a-zA-Z0-9\s._-]/g, "").trim().substring(0, 40);
+  const raw = params.get("company") || params.get("ref") || params.get("client") || params.get("org");
+  if (raw) {
+    // Sanitize: alphanumeric, spaces, dashes, periods only, max 40 chars
+    const sanitized = raw.replace(/[^a-zA-Z0-9\s._-]/g, "").trim().substring(0, 40);
+    if (sanitized) {
+      try {
+        sessionStorage.setItem(ACTIVE_COMPANY_KEY, sanitized);
+      } catch {
+        // Non-fatal
+      }
+      return sanitized;
+    }
+  }
+  try {
+    return sessionStorage.getItem(ACTIVE_COMPANY_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function isCompanyBannerDismissed(company: string): boolean {
@@ -92,6 +108,7 @@ export function getOrCreateSession(locale: "en" | "fr" = "en"): TelemetrySession
       eventsCount: 0,
       events: [],
       scrollDepthReached: 0,
+      sectionsViewed: [],
     };
   }
 
@@ -100,6 +117,13 @@ export function getOrCreateSession(locale: "en" | "fr" = "en"): TelemetrySession
     if (raw) {
       const parsed = JSON.parse(raw) as TelemetrySession;
       parsed.locale = locale;
+      if (!Array.isArray(parsed.sectionsViewed)) {
+        parsed.sectionsViewed = [];
+      }
+      const detectedNow = getCompanyFromUrl();
+      if (detectedNow) {
+        parsed.companyDetected = detectedNow;
+      }
       return parsed;
     }
   } catch {
@@ -121,6 +145,7 @@ export function getOrCreateSession(locale: "en" | "fr" = "en"): TelemetrySession
     eventsCount: 0,
     events: [],
     scrollDepthReached: 0,
+    sectionsViewed: [],
   };
 
   try {
@@ -200,6 +225,19 @@ export function updateScrollDepth(depthPercent: number, locale: "en" | "fr" = "e
   }
 }
 
+export function trackSectionView(sectionId: string, locale: "en" | "fr" = "en"): void {
+  if (typeof window === "undefined" || !sectionId) return;
+  const session = getOrCreateSession(locale);
+  if (session.sectionsViewed.includes(sectionId)) return;
+
+  session.sectionsViewed.push(sectionId);
+  try {
+    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+  } catch {
+    // Non-fatal
+  }
+}
+
 export function getTelemetrySnapshot(locale: "en" | "fr" = "en") {
   const session = getOrCreateSession(locale);
   const elapsedSec = Math.floor((Date.now() - new Date(session.sessionStartTime).getTime()) / 1000);
@@ -216,6 +254,7 @@ export function getTelemetrySnapshot(locale: "en" | "fr" = "en") {
     sessionDuration: durationStr,
     totalActionsRecorded: session.eventsCount,
     scrollDepth: `${session.scrollDepthReached}%`,
+    sectionsViewed: session.sectionsViewed,
     recentEvents: session.events.slice(-5).map((e) => ({
       event: e.name,
       time: new Date(e.timestamp).toLocaleTimeString(),

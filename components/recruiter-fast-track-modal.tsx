@@ -8,6 +8,7 @@ import { uiFr } from "@/data/fr/ui";
 import { recruiterFastTrackEn } from "@/data/profile";
 import { recruiterFastTrackFr } from "@/data/fr/profile";
 import { trackEvent } from "@/lib/telemetry";
+import { openCvPreviewModal } from "./cv-preview-modal";
 import {
   X,
   Zap,
@@ -23,6 +24,7 @@ import {
   Phone,
   Sparkles,
   Award,
+  Eye,
 } from "lucide-react";
 
 export const openRecruiterModal = () => {
@@ -138,7 +140,7 @@ export function RecruiterFastTrackModal({
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-mono font-semibold uppercase tracking-wider mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>{locale === "fr" ? "Disponibilité Immédiate · CDI Cadre" : "Immediate Availability · 0 Notice"}</span>
+              <span>{currentData.badgeText}</span>
             </div>
             <h2
               id="recruiter-modal-title"
@@ -174,7 +176,7 @@ export function RecruiterFastTrackModal({
               <span className="font-semibold text-emerald-400 block">
                 {currentData.availability}
               </span>
-              <span className="text-[10px] text-zinc-500 mt-0.5 block">
+              <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.noticePeriod}
               </span>
             </div>
@@ -192,7 +194,7 @@ export function RecruiterFastTrackModal({
               <span className="font-semibold text-white block">
                 {currentData.contractType}
               </span>
-              <span className="text-[10px] text-zinc-500 mt-0.5 block">
+              <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.targetRole}
               </span>
             </div>
@@ -208,7 +210,7 @@ export function RecruiterFastTrackModal({
                 {currentUi.recruiterFastTrack.mobilityLabel}
               </span>
               <span className="font-semibold text-white block">
-                {locale === "fr" ? "Paris & Île-de-France (Prêt)" : "Paris & France (Relocation Ready)"}
+                {currentData.locationShort}
               </span>
               <span className="text-[10px] text-zinc-400 mt-0.5 block leading-relaxed">
                 {currentData.locationDetails}
@@ -226,7 +228,7 @@ export function RecruiterFastTrackModal({
                 {currentUi.recruiterFastTrack.workRightsLabel}
               </span>
               <span className="font-semibold text-white block">
-                {locale === "fr" ? "Titre de séjour / Plein droit" : "Work Authorized (Titre de séjour)"}
+                {currentData.workRightsShort}
               </span>
               <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.workAuthorization}
@@ -244,9 +246,9 @@ export function RecruiterFastTrackModal({
                 {currentUi.recruiterFastTrack.salaryLabel}
               </span>
               <span className="font-semibold text-white block">
-                {locale === "fr" ? "50k€ - 62k€ (Selon profil & expérience)" : "€50k - €62k (Market Aligned)"}
+                {currentData.salaryRangeShort}
               </span>
-              <span className="text-[10px] text-zinc-500 mt-0.5 block">
+              <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.salaryExpectation}
               </span>
             </div>
@@ -262,7 +264,7 @@ export function RecruiterFastTrackModal({
                 {currentUi.recruiterFastTrack.languagesLabel}
               </span>
               <span className="font-semibold text-white block">
-                {locale === "fr" ? "Anglais (C2) · Français (B1/B2)" : "English (C2) · French (B1/B2)"}
+                {currentData.languagesShort}
               </span>
               <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.languages}
@@ -331,7 +333,7 @@ export function RecruiterFastTrackModal({
 
         {/* Bottom CTAs */}
         <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
               download={locale === "fr" ? "Aritra_Mondal_Data_Scientist_CV_FR.pdf" : "Aritra_Mondal_Data_Scientist_CV_EN.pdf"}
@@ -341,6 +343,20 @@ export function RecruiterFastTrackModal({
               <FileDown className="h-3.5 w-3.5 text-indigo-400" />
               <span>{currentUi.recruiterFastTrack.downloadCv}</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                handleClose();
+                openCvPreviewModal(locale);
+              }}
+              aria-label={locale === "fr" ? "Aperçu du CV" : "Preview CV"}
+              title={locale === "fr" ? "Aperçu du CV en ligne" : "Preview CV in browser"}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-700 hover:bg-zinc-800 text-zinc-200 transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95"
+            >
+              <Eye className="h-3.5 w-3.5 text-indigo-400" />
+              <span>{currentUi.hero.previewCv}</span>
+            </button>
 
             <a
               href="tel:+33749297966"

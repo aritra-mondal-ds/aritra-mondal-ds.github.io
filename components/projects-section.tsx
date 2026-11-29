@@ -22,10 +22,10 @@ export function ProjectsSection({ locale = "en" }: ProjectsSectionProps) {
 
   const categories = [
     { key: "ALL", label: allCategoryLabel },
-    { key: "MLOps & Systems", label: "MLOps & Systems" },
-    { key: "Time-Series & Forecasting", label: "Time-Series & Forecasting" },
-    { key: "Applied Predictive Modeling", label: "Applied Predictive Modeling" },
-    { key: "Cybersecurity & Graph AI", label: "Cybersecurity & Graph AI" },
+    { key: "MLOps & Systems", label: currentUi.projects.categories["MLOps & Systems"] },
+    { key: "Time-Series & Forecasting", label: currentUi.projects.categories["Time-Series & Forecasting"] },
+    { key: "Applied Predictive Modeling", label: currentUi.projects.categories["Applied Predictive Modeling"] },
+    { key: "Cybersecurity & Graph AI", label: currentUi.projects.categories["Cybersecurity & Graph AI"] },
   ];
 
   const filteredProjects =

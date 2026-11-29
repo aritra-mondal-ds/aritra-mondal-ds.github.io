@@ -69,6 +69,7 @@ export interface Project {
   links: {
     github?: string;
     demo?: string;
+    demoLabel?: string;
     paperOrDocs?: string;
   };
   featured: boolean;
@@ -113,13 +114,18 @@ export interface Certification {
 
 export interface RecruiterFastTrack {
   headline: string;
+  badgeText: string;
   availability: string;
   noticePeriod: string;
   contractType: string;
   targetRole: string;
+  locationShort: string;
   locationDetails: string;
+  workRightsShort: string;
   workAuthorization: string;
+  salaryRangeShort: string;
   salaryExpectation: string;
+  languagesShort: string;
   languages: string;
   topHighlights: {
     title: string;

@@ -77,7 +77,7 @@ export function RecruiterCompanyBanner({ locale = "en" }: RecruiterCompanyBanner
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
             <Zap className="h-3.5 w-3.5 fill-current" />
-            <span>{locale === "fr" ? "Fiche Synthèse ⚡" : "Executive Summary ⚡"}</span>
+            <span>{locale === "fr" ? "Fiche Synthèse" : "Executive Summary"}</span>
             <ArrowRight className="h-3 w-3" />
           </button>
 
