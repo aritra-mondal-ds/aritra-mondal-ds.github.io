@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import { openRecruiterModal } from "./recruiter-fast-track-modal";
 import { openPipelineModal } from "./pipeline-visualizer-modal";
 import { openCvPreviewModal } from "./cv-preview-modal";
-import { getCvAsset } from "@/lib/cv";
+import { CV_TRACKS, getCvAsset } from "@/lib/cv";
 import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
 import {
@@ -45,8 +45,8 @@ export const openCommandPalette = () => {
 
 interface CommandItem {
   id: string;
-  category: "Navigation" | "Interactive Demos" | "Featured Projects" | "Quick Actions" | "Theme & Language";
-  categoryFr: "Navigation" | "Démos Interactives" | "Projets Clés" | "Actions Rapides" | "Thème & Langue";
+  category: "Navigation" | "Interactive Demos" | "CV Tracks" | "Featured Projects" | "Quick Actions" | "Theme & Language";
+  categoryFr: "Navigation" | "Démos Interactives" | "CV Spécialisés" | "Projets Clés" | "Actions Rapides" | "Thème & Langue";
   title: string;
   titleFr: string;
   subtitle: string;
@@ -233,40 +233,55 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         id: "preview-cv-modal",
         category: "Interactive Demos",
         categoryFr: "Démos Interactives",
-        title: "Preview 1-Page ATS CV (EN / FR)",
-        titleFr: "Aperçu du CV ATS 1 Page (FR / EN)",
-        subtitle: "Inspect formatted LaTeX resume inline without downloading",
-        subtitleFr: "Consulter le CV LaTeX directement dans le navigateur",
+        title: "Preview 1-Page ATS CV & Specialized Tracks",
+        titleFr: "Aperçu du CV ATS 1 Page & Profils Spécialisés",
+        subtitle: "Switch between General, DS & AI, Data Eng, Analytics, and Cybersecurity CVs",
+        subtitleFr: "Basculer entre Général, DS & IA, Data Eng, Analytics et Cybersécurité",
         icon: <FileDown className="h-4 w-4 text-sky-500" />,
-        keywords: ["cv", "resume", "pdf", "preview", "ats", "download"],
+        keywords: ["cv", "resume", "pdf", "preview", "ats", "download", "tracks", "cybersecurity", "data engineer", "data analyst"],
         action: () => {
           setIsOpen(false);
           openCvPreviewModal(locale);
         },
         shortcut: "PDF",
       },
+      ...CV_TRACKS.filter((t) => t.id !== "flagship").map((track) => ({
+        id: `cv-track-${track.id}`,
+        category: "CV Tracks" as const,
+        categoryFr: "CV Spécialisés" as const,
+        title: `CV Track: ${track.labelEn} (FR / EN France / Global ATS)`,
+        titleFr: `CV Spécialisé : ${track.labelFr} (FR / EN France / Global ATS)`,
+        subtitle: track.roleHintEn,
+        subtitleFr: track.roleHintFr,
+        icon: <FileDown className="h-4 w-4 text-emerald-500" />,
+        keywords: ["cv", "resume", "track", track.shortEn.toLowerCase(), track.labelEn.toLowerCase()],
+        action: () => {
+          setIsOpen(false);
+          openCvPreviewModal(locale, track.id);
+        },
+      })),
       {
         id: "nav-experience",
         category: "Navigation",
         categoryFr: "Navigation",
         title: "Go to Work Experience",
         titleFr: "Accéder à l'Expérience Professionnelle",
-        subtitle: "Mercor, Freelance Data & Web, Amadeus (Spark/Scala) & Jungleworks",
-        subtitleFr: "Mercor, Freelance Data & Web, Amadeus (Spark/Scala) & Jungleworks",
+        subtitle: "Mercor, PropTech Sabbatical, Amadeus (Spark/Scala) & Jungleworks",
+        subtitleFr: "Mercor, Projet PropTech (Sabbatique), Amadeus (Spark/Scala) & Jungleworks",
         icon: <Briefcase className="h-4 w-4 text-violet-500" />,
-        keywords: ["experience", "amadeus", "jungleworks", "work", "career", "parcours"],
+        keywords: ["experience", "amadeus", "jungleworks", "mercor", "proptech", "work", "career", "parcours"],
         action: () => navigateTo("#experience"),
       },
       {
         id: "nav-education",
         category: "Navigation",
         categoryFr: "Navigation",
-        title: "Go to Education & Qualifications",
-        titleFr: "Accéder à la Formation & Diplômes",
-        subtitle: "MSc Bac+5 (DSTI, Summa Cum Laude) + BSc (Hons) + MDIS Diplomas",
-        subtitleFr: "MSc Bac+5 (DSTI Félicitations du Jury) + BSc + Diplômes MDIS",
+        title: "Go to Education & French FLE",
+        titleFr: "Accéder à la Formation & FLE",
+        subtitle: "DSTI MSc Bac+5 (Summa Cum Laude, Rank 1) + Northumbria BSc + MDIS + FLE",
+        subtitleFr: "DSTI MSc Bac+5 (Summa Cum Laude, Major) + Northumbria BSc + MDIS + FLE",
         icon: <GraduationCap className="h-4 w-4 text-sky-500" />,
-        keywords: ["education", "degrees", "formation", "dsti", "bac+5", "northumbria", "mdis"],
+        keywords: ["education", "degrees", "formation", "dsti", "bac+5", "northumbria", "mdis", "fle"],
         action: () => navigateTo("#education"),
       },
       {
@@ -284,13 +299,37 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
 
       // ─── Featured Projects Direct Links ───
       {
+        id: "project-swarm",
+        category: "Featured Projects",
+        categoryFr: "Projets Clés",
+        title: "Autonomous Multi-Agent Recruiter Swarm",
+        titleFr: "Autonomous Multi-Agent Recruiter Swarm",
+        subtitle: "Local Ollama multi-agent Python + Playwright HITL pipeline",
+        subtitleFr: "Système multi-agents local Python, Ollama, SQLite & Playwright HITL",
+        icon: <Sparkles className="h-4 w-4 text-emerald-400" />,
+        keywords: ["swarm", "agent", "ollama", "playwright", "hitl", "ai"],
+        action: () => navigateTo("#projects"),
+      },
+      {
+        id: "project-rag",
+        category: "Featured Projects",
+        categoryFr: "Projets Clés",
+        title: "French Security & Compliance RAG (ANSSI / CNIL)",
+        titleFr: "Assistant RAG Sécurité (ANSSI / CNIL)",
+        subtitle: "FastAPI, pgvector, BM25+RRF hybrid RAG (hit@5=0.78, MRR=0.80, 92% faithfulness)",
+        subtitleFr: "FastAPI, pgvector, BM25+RRF (hit@5=0,78, MRR=0,80, 92% fidélité)",
+        icon: <Shield className="h-4 w-4 text-indigo-400" />,
+        keywords: ["rag", "anssi", "cnil", "pgvector", "fastapi", "genai", "security"],
+        action: () => navigateTo("#projects"),
+      },
+      {
         id: "project-airline",
         category: "Featured Projects",
         categoryFr: "Projets Clés",
         title: "Airline Demand Forecasting & Distributed ML (Amadeus)",
         titleFr: "Prévision de Demande Aérienne & ML Distribué (Amadeus)",
-        subtitle: "AWS EMR, Spark/Scala migration, 35% speedup, Multi-GB Parquet",
-        subtitleFr: "Clusters AWS EMR, migration Spark/Scala (+35% speedup), Parquet",
+        subtitle: "AWS EMR, Spark/Scala (-35% ETL latency, -50% CI/CD ops, 300+ PNR attributes)",
+        subtitleFr: "AWS EMR, Spark/Scala (-35% latence ETL, -50% ops CI/CD, 300+ attributs PNR)",
         icon: <Activity className="h-4 w-4 text-indigo-400" />,
         keywords: ["airline", "amadeus", "demand", "forecasting", "flight", "scala", "spark"],
         action: () => navigateTo("#projects"),
@@ -299,36 +338,36 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         id: "project-financial",
         category: "Featured Projects",
         categoryFr: "Projets Clés",
-        title: "Quant Alpha Platform & MT5 Execution Gateway",
-        titleFr: "Plateforme Quant Alpha & Passerelle MT5",
-        subtitle: "73+ stationary features, Triple-Barrier, LightGBM, Polars AsyncIO",
-        subtitleFr: "73+ features, Triple-Barrier, LightGBM, passerelle asynchrone Polars",
+        title: "Financial Time-Series, RL (PPO) & Alpha Platform",
+        titleFr: "Moteur Séries Temporelles, RL (PPO) & Alpha",
+        subtitle: "73+ alpha features, XGBoost / LSTM / PPO, purged walk-forward CV, MLflow",
+        subtitleFr: "73+ indicateurs alpha, XGBoost / LSTM / PPO, walk-forward CV purgée, MLflow",
         icon: <Sparkles className="h-4 w-4 text-amber-400" />,
-        keywords: ["finance", "quant", "alpha", "mt5", "polars", "lightgbm", "xgboost", "trading"],
+        keywords: ["finance", "quant", "alpha", "mt5", "ppo", "lstm", "xgboost", "mlflow"],
         action: () => navigateTo("#projects"),
       },
       {
         id: "project-recsys",
         category: "Featured Projects",
         categoryFr: "Projets Clés",
-        title: "Recommendation & Ranking Engine",
-        titleFr: "Moteur de Recommandation & Scoring Prédictif",
-        subtitle: "Sparse interaction graphs, Optuna Bayesian tuning & SHAP explainability",
-        subtitleFr: "Graphes d'interaction creux, tuning bayésien Optuna & explicabilité SHAP",
+        title: "Book Rating Prediction & RecSys Pipeline",
+        titleFr: "Prédiction Notes Livres & RecSys ML",
+        subtitle: "10,000+ records (LightGBM, CatBoost, MSE/RMSE), Optuna & TreeSHAP",
+        subtitleFr: "10 000+ enregistrements (LightGBM, CatBoost, MSE/RMSE), Optuna & TreeSHAP",
         icon: <Layers className="h-4 w-4 text-cyan-400" />,
-        keywords: ["recsys", "recommendation", "ranking", "lightgbm", "shap", "optuna", "scoring"],
+        keywords: ["recsys", "book", "recommendation", "lightgbm", "catboost", "shap", "optuna"],
         action: () => navigateTo("#projects"),
       },
       {
         id: "project-ids",
         category: "Featured Projects",
         categoryFr: "Projets Clés",
-        title: "Network Telemetry & SNORT IDS Alert Optimization",
-        titleFr: "Télémétrie Réseau & Optimisation IDS SNORT",
-        subtitle: "20% reduction in false positive alerts via heuristic rule tuning",
-        subtitleFr: "Réduction de 20% des fausses alertes par règles heuristiques",
+        title: "SNORT Network IDS & Telemetry Optimization",
+        titleFr: "Optimisation SNORT IDS & Télémétrie Réseau",
+        subtitle: "~20% fewer false alerts across TCP/IP, UDP & ICMP (Wireshark / Nessus)",
+        subtitleFr: "~20% de faux positifs en moins sur TCP/IP, UDP & ICMP (Wireshark / Nessus)",
         icon: <Shield className="h-4 w-4 text-emerald-400" />,
-        keywords: ["snort", "ids", "security", "network", "cybersecurity", "tcp", "udp"],
+        keywords: ["snort", "ids", "security", "network", "cybersecurity", "wireshark", "nessus"],
         action: () => navigateTo("#projects"),
       },
 
@@ -339,8 +378,8 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         categoryFr: "Actions Rapides",
         title: "Download Full CV (PDF)",
         titleFr: "Télécharger le CV Complet (PDF)",
-        subtitle: "Aritra_Mondal_Data_Scientist_CV_EN.pdf (A4 Executive 1-Page)",
-        subtitleFr: "Aritra_Mondal_Data_Scientist_CV_FR.pdf (Format A4 Synthétique 1-Page)",
+        subtitle: `${getCvAsset("en").filename} (A4 Executive 1-Page)`,
+        subtitleFr: `${getCvAsset("fr").filename} (Format A4 Synthétique 1-Page)`,
         icon: <FileDown className="h-4 w-4 text-indigo-500" />,
         keywords: ["cv", "resume", "pdf", "download", "telecharger"],
         action: () => {

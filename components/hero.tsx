@@ -97,7 +97,7 @@ export function Hero({ locale = "en" }: HeroProps) {
                   <span className="text-foreground font-medium underline decoration-indigo-400/50 underline-offset-4">
                     Amadeus
                   </span>{" "}
-                  et titulaire d&apos;un Applied MSc en Data Science & IA (Summa Cum Laude, Bac+5). Je conçois des modèles prédictifs scalables, des pipelines distribués Spark/Scala et des architectures MLOps résilientes.
+                  et titulaire d&apos;un Applied MSc en Data Science & IA (Summa Cum Laude / Major, Bac+5). Je conçois des modèles prédictifs scalables, des pipelines Spark/Scala sur AWS et des systèmes RAG/agents.
                 </>
               ) : (
                 <>
@@ -106,7 +106,7 @@ export function Hero({ locale = "en" }: HeroProps) {
                   <span className="text-foreground font-medium underline decoration-indigo-400/50 underline-offset-4">
                     Amadeus
                   </span>{" "}
-                  and an Applied MSc in Data Science & AI (Summa Cum Laude, Bac+5). I build scalable predictive models, distributed Spark/Scala pipelines, and resilient MLOps architectures.
+                  and an Applied MSc in Data Science & AI (Summa Cum Laude / Rank 1, Bac+5). I build scalable predictive models, distributed Spark/Scala pipelines, and hybrid RAG/agentic systems.
                 </>
               )}
             </p>
@@ -251,6 +251,19 @@ export function Hero({ locale = "en" }: HeroProps) {
               <Linkedin className="h-3.5 w-3.5 text-sky-500" />
               <span>LinkedIn</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => openCvPreviewModal(locale, "data-science-ai")}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 bg-card/50 border border-emerald-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              title={
+                locale === "fr"
+                  ? "Consulter les 4 CV spécialisés (DS/IA, Data Eng, Data Analytics, Cybersécurité)"
+                  : "Browse 4 role-specific CVs (DS & AI, Data Eng, Data Analytics, Cybersecurity)"
+              }
+            >
+              <span>{locale === "fr" ? "4 CV Spécialisés (DS / DE / DA / Cyber)" : "4 Specialized CVs"}</span>
+            </button>
 
             <a
               href="#terminal"

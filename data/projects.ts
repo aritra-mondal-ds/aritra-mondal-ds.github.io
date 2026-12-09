@@ -2,67 +2,130 @@ import { Project } from "@/types";
 
 export const projectsData: Project[] = [
   {
+    id: "autonomous-recruiter-swarm",
+    title: "Autonomous Multi-Agent Recruiter Swarm",
+    tagline:
+      "Privacy-preserving local multi-agent orchestration (Scout, Tailor, Apply, Tracker) running offline with HITL Playwright automation.",
+    category: "GenAI & Agentic AI",
+    liveBadge: "Agentic AI / Local LLM",
+    metrics: [
+      { value: "4 Agents", label: "Scout · Tailor · Apply · Tracker" },
+      { value: "100% Local", label: "Ollama on RTX 3060 (12GB)" },
+      { value: "HITL Gate", label: "Playwright + SQLite + IMAP" },
+    ],
+    problem:
+      "Manual ATS keyword tailoring, formatting 1-page LaTeX resumes cleanly, and tracking application threads across portals wastes hours while cloud AI tools expose sensitive personal CV data externally.",
+    solution:
+      "Designed an end-to-end 4-agent Python pipeline powered by local Ollama models (qwen2.5:14b / llama3.1:8b + local embeddings) that performs ATS keyword gap extraction and compiles tailored 1-page LaTeX/PDF CVs and cover letters.",
+    production:
+      "Runs fully offline on a local NVIDIA RTX 3060 (12GB VRAM) with Playwright/CDP form automation gated by strict Human-in-the-Loop (HITL) approval before submission and SQLite + IMAP application telemetry tracking.",
+    businessImpact:
+      "Eliminated external LLM data exposure and ATS layout regressions while keeping full candidate control via an auditable HITL approval checkpoint.",
+    techStack: [
+      "Python",
+      "Ollama (qwen2.5 / llama3.1)",
+      "Playwright / CDP",
+      "SQLite + IMAP",
+      "LaTeX (tectonic / pdflatex)",
+      "Local Embeddings",
+    ],
+    links: {},
+    featured: true,
+  },
+  {
+    id: "french-security-rag",
+    title: "French Security & Compliance RAG Assistant (ANSSI / CNIL)",
+    tagline:
+      "Cited French regulatory RAG over ANSSI & CNIL guides using hybrid BM25 + pgvector search, reranking, and prompt-injection tests.",
+    category: "GenAI & Agentic AI",
+    liveBadge: "hit@5=0.78 · 92% Faithfulness",
+    metrics: [
+      { value: "0.78", label: "hit@5 (50 Annotated Q&A)" },
+      { value: "0.80", label: "Mean Reciprocal Rank (MRR)" },
+      { value: "92%", label: "Answer Faithfulness Score" },
+    ],
+    problem:
+      "Security teams querying dense French ANSSI and CNIL regulatory PDFs face unverified LLM hallucinations, missing page citations, and exposure to indirect prompt-injection attacks hidden inside ingested documents.",
+    solution:
+      "Built a containerized FastAPI + PostgreSQL/pgvector French RAG service combining BM25 lexical search and dense embeddings via Reciprocal Rank Fusion (RRF), cross-encoder reranking, and anti-hallucination refusal filtering.",
+    production:
+      "Packaged via Docker Compose with structured telemetry logging and an automated GitHub Actions CI suite evaluating a 50-question annotated benchmark alongside poisoned-document indirect prompt-injection resistance tests.",
+    businessImpact:
+      "Delivers verifiable regulatory answers grounded in exact document and page citations while enforcing refusal on out-of-scope queries and adversarial document payloads.",
+    techStack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL / pgvector",
+      "BM25 + RRF Hybrid Search",
+      "Cross-Encoder Reranker",
+      "Docker Compose",
+      "GitHub Actions CI",
+    ],
+    links: {},
+    featured: true,
+  },
+  {
     id: "airline-demand-forecasting",
     title: "Production Airline Demand Forecasting & Distributed ML",
-    tagline: "Large-scale Spark & Scala distributed feature and demand forecasting pipeline on AWS EMR.",
+    tagline:
+      "Large-scale Spark & Scala distributed forecasting and ETL pipeline across 300+ PNR booking attributes on AWS EMR.",
     category: "MLOps & Systems",
     liveBadge: "Production at Amadeus",
     metrics: [
-      { value: "35%", label: "ETL Speedup (PySpark → Scala)" },
-      { value: "Multi-GB/day", label: "Parquet Volume Processed" },
-      { value: "100%", label: "Automated Jenkins CI/CD" },
+      { value: "35%", label: "ETL Latency Drop (PySpark → Scala)" },
+      { value: "50%", label: "Manual Ops Drop (Jenkins CI/CD)" },
+      { value: "300+", label: "PNR Attributes (History to 2010)" },
     ],
     problem:
-      "Global flight demand exhibits intense non-linear seasonality, high cardinality across flight routes, and massive data volume. Legacy PySpark ETL jobs experienced JVM-Python serialization bottlenecks and high cluster memory overhead on AWS EMR.",
+      "Global airline demand forecasting exhibits complex route seasonality and massive PNR dataset cardinality. Legacy PySpark jobs incurred heavy JVM-Python IPC serialization bottlenecks and manual release steps on AWS EMR.",
     solution:
-      "Engineered an enterprise-grade demand forecasting and feature extraction pipeline. Migrated performance-critical PySpark data transformations to native Scala, taking advantage of Catalyst optimizer passes and zero-copy JVM execution.",
+      "Re-architected critical PySpark feature and demand forecasting transformations into compiled Scala on AWS EMR, optimizing Catalyst physical execution plans and partitioned Amazon S3 Parquet data lakes.",
     production:
-      "Executed on distributed AWS EMR clusters reading from compressed S3 Parquet lakes. Automated complete build, lint, unit testing, and deployment cycles via Jenkins pipelines orchestrated with robust Bash tooling.",
+      "Automated end-to-end build, regression tests, artifact deployment, and predictions-vs-actuals monitoring via Jenkins and Bash workflows while upholding enterprise MCO production SLAs.",
     businessImpact:
-      "Reduced ETL runtime latency by 35%, cutting AWS EMR cluster compute bills and delivering updated flight booking demand forecasts hours earlier for revenue management algorithms.",
+      "Verified 35% reduction in batch ETL latency and 50% reduction in manual operational interventions, delivering reliable demand forecasts on schedule for airline revenue management.",
     techStack: [
       "Apache Spark",
       "Scala",
       "PySpark",
       "AWS EMR",
-      "AWS S3",
+      "AWS S3 / Parquet",
       "Jenkins CI/CD",
-      "Parquet",
+      "Bash",
       "Python",
     ],
-    links: {
-      github: "https://github.com/aritra-mondal-ds",
-    },
+    links: {},
     featured: true,
   },
   {
     id: "financial-time-series-forecasting",
-    title: "Quant Alpha Research Platform & MT5 Execution Gateway",
-    tagline: "Decoupled quant lab (73+ stationary features, Triple-Barrier labeling, purged walk-forward CV) & async Polars execution gateway.",
+    title: "Financial Time-Series, RL (PPO) & Alpha Platform",
+    tagline:
+      "Multi-source ingestion (CCXT, yfinance, MT5), 73+ alpha features, XGBoost/LSTM/PPO modeling, and purged walk-forward CV.",
     category: "Time-Series & Forecasting",
-    liveBadge: "Open Source / Dual Repo",
+    liveBadge: "Open Source / Quant & RL",
     metrics: [
-      { value: "73+", label: "Stationary Alpha Features" },
-      { value: "LightGBM / XGB", label: "Optuna & Triple-Barrier" },
-      { value: "0 Lookahead", label: "Purged & Embargoed CV" },
+      { value: "73+", label: "Engineered Alpha Features" },
+      { value: "XGB / LSTM / PPO", label: "Purged Walk-Forward CV" },
+      { value: "0 Leakage", label: "Strict Temporal Validation" },
     ],
     problem:
-      "Financial markets exhibit severe non-stationarity, regime shifts, and label overlap. Naive k-fold cross-validation causes critical lookahead leakage, while tightly coupled research/execution monoliths risk unstable live inference.",
+      "Financial series suffer from severe non-stationarity, regime shifts, and overlapping prediction labels; standard k-fold cross-validation introduces subtle lookahead bias while monolithic research scripts complicate live execution.",
     solution:
-      "Architected two decoupled repositories: alpha-research-platform (CCXT, yfinance, MT5 ingestion, 73+ volatility-scaled features, López de Prado Triple-Barrier labeling, LightGBM/XGBoost/PyTorch with Optuna & MLflow) paired with mt5-execution-gateway (AsyncIO/Polars sub-millisecond inference bridge).",
+      "Engineered a decoupled research platform ingesting CCXT, yfinance, and MT5 feeds, computing 73+ volatility-scaled alpha indicators for XGBoost, LSTM, LightGBM, and PPO reinforcement learning agents tracked with MLflow.",
     production:
-      "Enforced purged & embargoed walk-forward cross-validation with dynamic slippage and proportional fee simulation. Added real-time RiskEngine, DrawdownBreaker, and Spread/Slippage Guards (<10 bps) with Pydantic validation and Arrow/Parquet persistence.",
+      "Enforced strict purged walk-forward cross-validation paired with an independent execution gateway repository handling reproducible model contracts and live risk guards.",
     businessImpact:
-      "Eliminated lookahead and label-overlap leakage, standardized reproducible serialized model contracts (model.json + meta.json), and established safe out-of-sample risk-adjusted evaluation.",
+      "Eliminated temporal lookahead leakage during strategy evaluation and cleanly separated offline MLflow experimentation from execution routing.",
     techStack: [
       "Python",
-      "LightGBM",
       "XGBoost",
-      "Optuna",
-      "Polars",
-      "PyTorch",
+      "LightGBM",
+      "PyTorch / LSTM",
+      "RL (PPO)",
       "MLflow",
-      "Apache Arrow / Parquet",
+      "CCXT / yfinance / MT5",
+      "Parquet",
     ],
     links: {
       github: "https://github.com/aritra-mondal-ds/alpha-research-platform",
@@ -73,68 +136,65 @@ export const projectsData: Project[] = [
   },
   {
     id: "book-rating-prediction",
-    title: "High-Dimensional Recommendation & Ranking Engine",
-    tagline: "Collaborative & content-based affinity scoring with Bayesian hyperparameter optimization and SHAP explainability.",
+    title: "Book Rating Prediction & RecSys Ranking Pipeline",
+    tagline:
+      "Applied regression & recommendation across 10,000+ items with Optuna hyperparameter tuning and TreeSHAP explainability.",
     category: "Applied Predictive Modeling",
-    liveBadge: "Ranking & Explainability",
+    liveBadge: "Applied ML / RMSE",
     metrics: [
-      { value: "Top-K", label: "Ranking & Rating Affinity" },
-      { value: "Bayesian", label: "Optuna Hyperparameter Tuning" },
-      { value: "SHAP", label: "Feature Attribution & Interpretability" },
+      { value: "10,000+", label: "Catalog Records Modeled" },
+      { value: "Optuna", label: "Bayesian Search Optimization" },
+      { value: "TreeSHAP", label: "Feature Attribution Vectors" },
     ],
     problem:
-      "Modern recommender platforms face acute challenges with high-cardinality interaction matrices, cold-start latency, and sparse user feedback. Black-box recommendation heuristics degrade user engagement and provide zero transparency to product and operational teams.",
+      "High-dimensional catalog recommendation and rating prediction struggle with cold-start metadata gaps, noisy user preferences, and opaque black-box scoring decisions.",
     solution:
-      "Engineered an end-to-end hybrid recommendation and regression framework combining collaborative interaction signals with structured content embeddings. Designed an automated feature extraction pipeline capturing temporal interaction decay and user bias, optimized via Bayesian hyperparameter search (Optuna) across ensemble architectures (LightGBM, Scikit-learn).",
+      "Built an applied ML pipeline combining collaborative interaction signals and item metadata across gradient-boosted ensembles (LightGBM, CatBoost, Scikit-learn) tuned via Bayesian Optuna search.",
     production:
-      "Enforced rigorous train/validation/test splits, benchmarked against Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and ranking metrics. Integrated TreeSHAP explainability vectors to quantify feature attribution and validate model decisions before deployment.",
+      "Evaluated strictly on held-out validation splits using MSE and RMSE benchmarks, integrating TreeSHAP attribution plots to verify feature impact and mitigate cold-start degradation.",
     businessImpact:
-      "Delivered an interpretable, production-ready ranking engine that boosts personalized relevance, mitigates cold-start drop-off, and provides product teams with actionable drivers of user engagement and retention.",
+      "Improved ranking transparency and prediction consistency across sparse 10,000+ record catalogs with auditable feature importance.",
     techStack: [
       "Python",
       "LightGBM",
+      "CatBoost",
       "Scikit-learn",
       "Optuna",
-      "SHAP",
-      "Feature Engineering",
+      "TreeSHAP",
       "Pandas / NumPy",
-      "Model Interpretability",
     ],
-    links: {
-      github: "https://github.com/aritra-mondal-ds",
-    },
+    links: {},
     featured: true,
   },
   {
     id: "snort-intrusion-detection",
-    title: "High-Throughput Network IDS & Traffic Classifier",
-    tagline: "Rule optimization & traffic pattern telemetry across TCP/IP, UDP, and ICMP protocols.",
-    category: "Cybersecurity & Graph AI",
-    liveBadge: "Systems & Security",
+    title: "SNORT Network IDS & Telemetry Optimization",
+    tagline:
+      "Real-time TCP/IP, UDP & ICMP packet inspection, heuristic rule pruning, and Wireshark/Nessus validation (BSc IEEE Thesis).",
+    category: "Cybersecurity & Systems",
+    liveBadge: "~20% Fewer False Alerts",
     metrics: [
-      { value: "20%", label: "False Positive Reduction" },
-      { value: "3 Protocols", label: "Deep TCP/UDP/ICMP Inspection" },
-      { value: "Real-Time", label: "Packet Telemetry Stream" },
+      { value: "~20%", label: "False Positive Reduction" },
+      { value: "TCP/UDP/ICMP", label: "Deep Packet Inspection" },
+      { value: "BSc Thesis", label: "30,000-Word IEEE Study" },
     ],
     problem:
-      "Enterprise networks generate gigabytes of raw packet traffic. Traditional signature rules trigger overwhelming volumes of false positive alerts, exhausting security analysts and slowing threat response.",
+      "Enterprise network sensors inspect high volumes of raw traffic where overly broad default signatures flood analysts with false-positive alerts without improving real threat visibility.",
     solution:
-      "Deployed and calibrated a SNORT Intrusion Detection System. Designed custom packet analysis rules and traffic heuristics for TCP, UDP, and ICMP vectors, isolating malicious payloads from benign network noise.",
+      "Deployed and tuned a SNORT Intrusion Detection System across TCP/IP, UDP, and ICMP streams, authoring custom heuristic detection rules validated against Wireshark PCAP captures and Nessus scans.",
     production:
-      "Implemented streamlined logging and telemetry aggregation, benchmarking detection rates under simulated volumetric attack scenarios and stress-testing packet capture engines.",
+      "Evaluated across segmented GNS3 and Cisco Packet Tracer VLAN/routing topologies under simulated scan and volumetric traffic scenarios as part of a 30,000-word IEEE BSc research thesis.",
     businessImpact:
-      "Reduced false-positive alarm rates by approximately 20% while retaining high-sensitivity detection of stealth scans and payload anomalies, substantially reducing analyst alert fatigue.",
+      "Reduced false-positive alarms by ~20% while preserving detection coverage for reconnaissance scans and anomalous packet payloads.",
     techStack: [
       "SNORT IDS",
-      "Network Telemetry",
+      "Wireshark (PCAP)",
       "TCP/IP / UDP / ICMP",
+      "Nessus",
+      "GNS3 / Packet Tracer",
       "Linux / Bash",
-      "Packet Analysis",
-      "Security Heuristics",
     ],
-    links: {
-      github: "https://github.com/aritra-mondal-ds",
-    },
+    links: {},
     featured: true,
   },
 ];

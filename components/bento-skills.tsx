@@ -248,12 +248,30 @@ export function BentoSkills({ locale = "en" }: BentoSkillsProps) {
                         {lang.proficiency}
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground border border-border">
+                    <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-foreground border border-border shrink-0">
                       {lang.levelTag}
                     </span>
                   </div>
                 ))}
               </div>
+
+              {currentProfile.interests && currentProfile.interests.length > 0 && (
+                <div className="mt-4 pt-3 border-t border-border/50">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground mb-2">
+                    {locale === "fr" ? "Centres d'intérêt" : "Interests"}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {currentProfile.interests.map((item, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[11px] px-2 py-0.5 rounded-md bg-muted/80 text-foreground border border-border/70"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="mt-6 pt-4 border-t border-border/50 text-[11px] font-mono text-muted-foreground flex items-center justify-between">

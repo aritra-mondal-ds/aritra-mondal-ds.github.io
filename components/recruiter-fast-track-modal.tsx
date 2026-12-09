@@ -9,7 +9,7 @@ import { recruiterFastTrackEn } from "@/data/profile";
 import { recruiterFastTrackFr } from "@/data/fr/profile";
 import { trackEvent } from "@/lib/telemetry";
 import { openCvPreviewModal } from "./cv-preview-modal";
-import { getCvAsset } from "@/lib/cv";
+import { CV_TRACKS, getCvAsset } from "@/lib/cv";
 import {
   X,
   Zap,
@@ -330,6 +330,26 @@ export function RecruiterFastTrackModal({
           <pre className="text-[11px] leading-relaxed text-zinc-300 font-mono bg-zinc-950/80 p-3 rounded-lg border border-zinc-800 overflow-x-auto whitespace-pre-wrap select-text">
             {currentData.slackPitch}
           </pre>
+        </div>
+
+        {/* Role-Specific Full-Time CV Tracks */}
+        <div className="mb-4 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-mono text-zinc-400 mr-1">
+            {locale === "fr" ? "CV spécialisés :" : "Role CVs:"}
+          </span>
+          {CV_TRACKS.filter((t) => t.id !== "flagship").map((track) => (
+            <button
+              key={track.id}
+              type="button"
+              onClick={() => {
+                handleClose();
+                openCvPreviewModal(locale, track.id);
+              }}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-mono border border-zinc-800 bg-zinc-900/70 hover:bg-zinc-800 hover:border-indigo-500/40 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            >
+              {locale === "fr" ? track.labelFr : track.labelEn}
+            </button>
+          ))}
         </div>
 
         {/* Bottom CTAs */}

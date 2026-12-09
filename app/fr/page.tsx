@@ -12,16 +12,16 @@ import { buildPersonJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Aritra Mondal | Data Scientist & Ingénieur Machine Learning (France)",
   description:
-    "Data Scientist avec expérience de production chez Amadeus et titulaire d'un Applied MSc en Data Science & IA (Summa Cum Laude, Bac+5 Équivalent). Spécialisé dans les pipelines distribués (Spark/Scala/AWS), la prévision de séries temporelles et le MLOps en France.",
+    "Data Scientist avec expérience en production chez Amadeus et Applied MSc en Data Science & IA (Summa Cum Laude / Major, Bac+5). Basé à Biarritz (64200), mobile Paris, Nouvelle-Aquitaine & France entière.",
   keywords: [
     "Data Scientist France",
+    "Data Scientist Biarritz",
     "Data Scientist Paris",
     "Ingénieur Machine Learning",
     "Alternance Amadeus Data Science",
     "Spark Scala AWS EMR",
-    "Prévision Séries Temporelles",
+    "GenAI RAG FastAPI pgvector",
     "Bac+5 Data Science DSTI",
-    "Ingénieur MLOps Paris",
     "Aritra Mondal",
   ],
   openGraph: {

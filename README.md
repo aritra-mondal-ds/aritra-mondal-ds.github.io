@@ -18,7 +18,8 @@
   <a href="https://aritra-mondal-ds.github.io/"><b>🌐 Live Website (English)</b></a> •
   <a href="https://aritra-mondal-ds.github.io/fr/"><b>🇫🇷 Version Française</b></a> •
   <a href="https://aritra-mondal-ds.github.io/#recruiter-sheet"><b>⚡ Recruiter Fast-Track</b></a> •
-  <a href="https://aritra-mondal-ds.github.io/cv.pdf"><b>📄 Download CV (PDF)</b></a>
+  <a href="https://aritra-mondal-ds.github.io/cv.pdf"><b>📄 CV EN (PDF)</b></a> •
+  <a href="https://aritra-mondal-ds.github.io/cv-fr.pdf"><b>📄 CV FR (PDF)</b></a>
 </p>
 
 </div>
@@ -27,16 +28,16 @@
 
 ## 🎯 Executive Profile & Market Alignment
 
-* **Candidate**: **Aritra Mondal** (Data Scientist · Machine Learning Engineer)
-* **Target Roles**: Entry-Level / Junior to Mid Data Scientist & Machine Learning Engineer (CDI · Statut Cadre)
-* **Target Market**: Paris, Sophia Antipolis, Lyon, Hybrid & France-wide Remote
-* **Core Technical Differentiator**: Production Big Data & Distributed ML pipelines (**Apache Spark, Scala, AWS EMR, Parquet, Jenkins CI/CD**) with a verified **35% batch performance speedup** at global travel tech leader **Amadeus**.
+* **Candidate**: **Aritra Mondal** (Data Scientist · ML / Data Engineering / Cybersecurity & Systems)
+* **Target Tracks**: Data Science & AI, Data Engineering, Data Analytics, Cybersecurity & Systems (CDI · Statut Cadre)
+* **Target Market**: Biarritz / Nouvelle-Aquitaine, Paris / Île-de-France, France-wide & Remote
+* **Core Technical Differentiator**: Production Big Data & Distributed ML pipelines (**Apache Spark, Scala, AWS EMR, Parquet, Jenkins CI/CD**) at global travel tech leader **Amadeus** (**35% batch ETL speedup**, **50% CI/CD manual intervention drop**, **300+ PNR attributes**).
 * **Key French Recruiter Signals**:
-  - 🎓 **Diplôme Bac+5 Équivalent**: *Applied MSc in Data Science & AI* (Data ScienceTech Institute — *Summa Cum Laude / Félicitations du Jury*) + *BSc (Hons) Computer Security* (Northumbria University, UK).
-  - 📍 **Location & Mobility**: Based in Biarritz, France — Autonomous immediate Paris relocation ready (Hybrid 2–3 days or Full Onsite).
-  - 🛂 **Work Authorization**: *Titre de séjour* valid with full right to work across France and the European Union (*aucun parrainage requis*).
-  - ⏱️ **Availability**: Immediate availability (**0-Day Notice / Aucun préavis**).
-  - 🗣️ **Languages**: English (**Native / C2**), French (**Professional / B1–B2**), Hindi & Bengali (**Native**).
+  - 🎓 **Diplôme Bac+5 Équivalent**: *Applied MSc in Data Science & AI* (DSTI, `Oct 2022 – Oct 2024`, Diploma Jan 2025 — *Summa Cum Laude / Rank 1 / First Class*) + *BSc (Hons) Computer Security* (Northumbria University, `2017 – 2020`) + *MDIS Diploma & Adv. Diploma in IT* (`2015 – 2017`, *Distinction*).
+  - 📍 **Residence & Mobility**: Based in **Biarritz (64200), France** — mobile across Nouvelle-Aquitaine, Paris, France-wide & Remote.
+  - 🛂 **Work Authorization**: *Titre de séjour RECE* — full legal right to work across France and the European Union (*aucun parrainage requis*).
+  - ⏱️ **Availability**: Immediate availability (**No notice period / Aucun préavis**).
+  - 🗣️ **Languages**: English (**C2 / Native**), French (**B1–B2** — France Travail & Le Club des Langues, Bayonne), Spanish (**A2**), Hindi & Bengali (**Native**).
 
 ---
 
@@ -122,7 +123,9 @@ All content, metrics, experiences, and skills are decoupled into type-safe data 
 │   └── index.ts                   # TypeScript interfaces (Profile, Project, Experience, etc.)
 ├── public/
 │   ├── aritra-mondal.jpg          # Authentic high-resolution portrait
-│   └── cv.pdf                     # Downloadable PDF curriculum vitae
+│   ├── cv.pdf                     # Flagship EN PDF CV (1-page A4)
+│   ├── cv-fr.pdf                  # Flagship FR PDF CV (1-page A4)
+│   └── tracks/                    # 12 Specialized full-time track PDFs (DS/AI, DE, DA, Cyber)
 ├── .github/workflows/
 │   └── deploy.yml                 # Automated GitHub Actions deployment pipeline
 ├── next.config.ts                 # Static export configuration (`output: "export"`)
@@ -135,12 +138,14 @@ All content, metrics, experiences, and skills are decoupled into type-safe data 
 
 Each project follows the strict **Problem $\to$ Solution $\to$ Production $\to$ Business Impact** structure with quantified outcomes:
 
-| Project | Domain | Key Technologies | Verified Business Impact |
+| Project | Domain | Key Technologies | Verified Impact |
 | :--- | :--- | :--- | :--- |
-| **Airline Demand Forecasting** | Distributed ML & MLOps | Apache Spark, Scala, PySpark, AWS EMR, S3, Jenkins | **35% ETL runtime speedup**, eliminated JVM-Python IPC overhead, processed multi-GB Parquet daily |
-| **Financial Time-Series Engine** | Quant & Deep RL | Python, XGBoost, LSTM, PPO, CCXT, MT5 | **73+ engineered alpha features**, 0 lookahead bias via strict purged walk-forward cross-validation |
-| **Recommendation & Ranking** | Applied Predictive ML | LightGBM, Scikit-learn, Optuna, TreeSHAP | **Top-K ranking optimization**, Bayesian hyperparameter search, SHAP feature explainability |
-| **Network IDS & Telemetry** | Cybersecurity & Systems | SNORT IDS, TCP/IP, UDP, ICMP, Linux, Bash | **20% false-positive alert reduction** through custom heuristic traffic classification rules |
+| **Autonomous Multi-Agent Swarm** | Agentic AI / Python | Ollama, Playwright (HITL), SQLite, IMAP | Local RTX 3060 multi-agent ATS extraction & 1-page LaTeX/PDF generation |
+| **French Security RAG (ANSSI/CNIL)** | GenAI / RAG / CI | FastAPI, PostgreSQL/pgvector, BM25+RRF, Docker | **`hit@5 = 0.78`**, **`MRR = 0.80`**, **`92%` faithfulness**, prompt-injection CI tests |
+| **Airline Demand Forecasting** | Distributed ML & MLOps | Apache Spark, Scala, PySpark, AWS EMR, S3, Jenkins | **-35% ETL latency**, **-50% manual CI/CD ops**, 300+ PNR attributes |
+| **Financial Time-Series & RL** | Quant & Deep RL | Python, XGBoost, LSTM, RL (PPO), MLflow, CCXT, MT5 | **73+ engineered features**, 0 leakage via purged walk-forward CV |
+| **Book Rating & RecSys** | Applied ML / RMSE | LightGBM, CatBoost, Scikit-learn, Optuna, TreeSHAP | **10,000+ records** ranked & explained with Bayesian search + SHAP |
+| **SNORT Network IDS Telemetry** | Cybersecurity & Systems | SNORT IDS, Wireshark, Nessus, TCP/IP, UDP, ICMP | **~20% false-positive alert reduction** across 30,000-word IEEE BSc thesis |
 
 ---
 

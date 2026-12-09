@@ -3,16 +3,16 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Aritra Mondal | Data Scientist & Machine Learning Engineer (France - Bac+5)",
   description:
-    "Data Scientist avec expérience de production chez Amadeus et titulaire d'un Applied MSc en Data Science & IA (Summa Cum Laude, Bac+5 Équivalent). Spécialisé dans les pipelines distribués (Spark/Scala/AWS), les séries temporelles et les architectures MLOps en France.",
+    "Data Scientist avec expérience en production chez Amadeus et Applied MSc en Data Science & IA (Summa Cum Laude / Major, Bac+5). Basé à Biarritz (64200) — mobile Paris, Nouvelle-Aquitaine & France entière.",
   keywords: [
     "Data Scientist France",
+    "Data Scientist Biarritz",
     "Data Scientist Paris",
     "Ingénieur Machine Learning France",
+    "Data Engineer Spark Scala",
     "Amadeus Data Science",
-    "Pipeline Spark Scala ML",
-    "Prévision Séries Temporelles",
-    "Bac+5 Data Science",
-    "MLOps Paris",
+    "GenAI RAG FastAPI pgvector",
+    "Cybersécurité SNORT IDS",
     "Aritra Mondal",
   ],
   authors: [{ name: "Aritra Mondal", url: "https://github.com/aritra-mondal-ds" }],

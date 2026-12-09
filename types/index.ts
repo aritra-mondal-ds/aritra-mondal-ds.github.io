@@ -30,6 +30,7 @@ export interface Profile {
     proficiency: string;
     levelTag: string;
   }[];
+  interests?: string[];
   socials: SocialLink[];
   recruiterSignals: RecruiterSignal[];
 }
@@ -58,7 +59,12 @@ export interface Project {
   id: string;
   title: string;
   tagline: string;
-  category: "MLOps & Systems" | "Time-Series & Forecasting" | "Applied Predictive Modeling" | "Cybersecurity & Graph AI";
+  category:
+    | "GenAI & Agentic AI"
+    | "MLOps & Systems"
+    | "Time-Series & Forecasting"
+    | "Applied Predictive Modeling"
+    | "Cybersecurity & Systems";
   liveBadge?: string;
   metrics: ProjectMetric[];
   problem: string;

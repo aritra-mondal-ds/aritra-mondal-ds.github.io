@@ -5,19 +5,26 @@ export const profileData: Profile = {
   preferredName: "Aritra",
   headline: "Building Production Machine Learning Systems & High-Throughput Data Products",
   subheadline:
-    "Data Scientist with production experience at Amadeus and an Applied MSc in Data Science & AI (Summa Cum Laude, Bac+5). Specializing in distributed ML pipelines (Spark/Scala/AWS), time-series forecasting, and predictive modeling.",
+    "Data Scientist with production experience at Amadeus and an Applied MSc in Data Science & AI (Summa Cum Laude / Rank 1, Bac+5). Specializing in distributed ML pipelines (Spark/Scala/AWS), time-series forecasting, GenAI/RAG, and cloud systems.",
   summary:
-    "Production-minded Data Scientist with direct experience engineering and scaling ML pipelines in high-throughput enterprise environments (Amadeus). Proven track record migrating PySpark ETL to Scala for a 35% performance gain, operationalizing airline demand forecasting models on AWS (EMR, S3), and designing resilient CI/CD pipelines. Strong foundations in statistical learning, network security (BSc Hons), and graph databases (Neo4j Certified).",
-  location: "Paris / Biarritz, France (Immediate Paris relocation ready / Hybrid & Onsite)",
+    "Production-focused Data Scientist with direct experience engineering and scaling ML and distributed data pipelines in enterprise environments (Amadeus). Proven track record migrating PySpark ETL to native Scala for a verified 35% latency reduction, building Jenkins/Bash CI/CD automation cutting manual interventions by 50%, and shipping hybrid RAG and agentic Python systems.",
+  location: "Biarritz (64200), France (Mobile Paris, Nouvelle-Aquitaine & Worldwide Remote)",
   email: "aritramondal100@gmail.com",
-  phone: "+33 (0)7 49 29 79 66",
-  availability: "Immediate Availability (0-day notice) · CDI (Statut Cadre)",
-  workAuthorization: "Eligible to work in France (Titre de séjour / Full Working Rights)",
-  educationLevel: "Applied MSc in DS & AI (Bac+5 / Summa Cum Laude) + BSc (Hons) Computer Security",
+  phone: "+33 7 49 29 79 66",
+  availability: "Immediate (No Notice Period) · CDI (Statut Cadre) / Full-Time",
+  workAuthorization: "Titre de séjour RECE (Full France & EU Work Rights — No Sponsorship Required)",
+  educationLevel: "Applied MSc in DS & AI (Bac+5 · Summa Cum Laude, Rank 1) + BSc (Hons) Computer Security",
   languages: [
-    { language: "English", proficiency: "Native / Bilingual", levelTag: "C2 / Native" },
-    { language: "French", proficiency: "Professional Working Proficiency", levelTag: "B1 / B2" },
+    { language: "English", proficiency: "Native / Bilingual", levelTag: "C2" },
+    { language: "French", proficiency: "Operational (Club des Langues, Bayonne & France Travail 2026)", levelTag: "B1 / B2" },
+    { language: "Spanish", proficiency: "Elementary Proficiency", levelTag: "A2" },
     { language: "Hindi & Bengali", proficiency: "Native", levelTag: "Native" },
+  ],
+  interests: [
+    "Strength training",
+    "Photography",
+    "Strategy games",
+    "Open Source & Homelab",
   ],
   socials: [
     {
@@ -49,84 +56,84 @@ export const profileData: Profile = {
     {
       icon: "Clock",
       label: "Availability",
-      value: "Immediate (0-Day Notice)",
-      badge: "No Notice Period",
-      detail: "Available immediately for hire — free of employment constraints",
+      value: "Immediate (No Notice)",
+      badge: "Immediate CDI",
+      detail: "Available immediately for full-time CDI or contract roles with no notice period",
     },
     {
       icon: "Briefcase",
-      label: "Contract Target",
+      label: "Target Roles",
       value: "CDI (Statut Cadre)",
-      badge: "Permanent Contract",
-      detail: "Targeting Entry-level, Junior to Mid-level Data Scientist & ML Engineer roles across France",
+      badge: "DS · DE · DA · Cyber",
+      detail: "Open to Data Science / AI, Data Engineering, Data Analytics & Cybersecurity / Systems",
     },
     {
       icon: "GraduationCap",
       label: "Education",
-      value: "MSc Bac+5 Equivalent",
+      value: "MSc Bac+5 (Rank 1)",
       badge: "Summa Cum Laude",
-      detail: "Applied MSc in Data Science & AI (DSTI France) + BSc (Hons) Computer Security",
+      detail: "Applied MSc in Data Science & AI (DSTI, Diploma Jan 2025) + BSc (Hons) Computer Security",
     },
     {
       icon: "MapPin",
-      label: "Location & Mobility",
-      value: "Paris & France-wide",
-      badge: "Relocation Ready",
-      detail: "Autonomous Paris relocation ready; available for 2-3 days hybrid or full onsite",
+      label: "Residence & Mobility",
+      value: "Biarritz (64200) · Paris",
+      badge: "France & Remote",
+      detail: "Based in Biarritz (64200); mobile across Nouvelle-Aquitaine, Paris, France-wide & Remote",
     },
     {
       icon: "ShieldCheck",
       label: "Work Authorization",
-      value: "Authorized in France",
-      badge: "Titre de Séjour",
-      detail: "Full legal right to work across France & European Union",
+      value: "Titre de séjour RECE",
+      badge: "No Sponsorship",
+      detail: "Full legal right to work across France & EU; immediate CDI hire without sponsorship",
     },
     {
       icon: "Cpu",
-      label: "Industry Track Record",
+      label: "Production Track Record",
       value: "Amadeus Production",
-      badge: "Scale-Up / Enterprise",
-      detail: "Airline demand forecasting, distributed Spark/Scala on AWS EMR, 35% speedup",
+      badge: "Enterprise Scale",
+      detail: "Airline demand forecasting on AWS EMR (Spark/Scala), 35% ETL speedup & 50% CI/CD ops drop",
     },
   ],
 };
 
 export const recruiterFastTrackEn: RecruiterFastTrack = {
   headline: "Executive Recruiter Synthesis",
-  badgeText: "Immediate Availability · CDI Cadre",
-  availability: "Immediate (Available to start without delay)",
-  noticePeriod: "No employment notice period / Immediate start",
-  contractType: "CDI (Permanent contract / Statut Cadre)",
-  targetRole: "Entry-level / Junior – Mid Data Scientist & Machine Learning Engineer",
-  locationShort: "Paris & France (Relocation Ready)",
-  locationDetails: "Paris & Île-de-France (Immediate autonomous relocation / Hybrid 2-3 days or Full Onsite), Biarritz, Sophia Antipolis, Lyon, or EU Remote",
-  workRightsShort: "Work Authorized (Titre de séjour)",
-  workAuthorization: "Titre de séjour / Full legal work authorization across France & EU (No complex visa sponsorship required)",
+  badgeText: "Immediate · No Notice · CDI Cadre",
+  availability: "Immediate (No notice period)",
+  noticePeriod: "No notice period — free to start immediately",
+  contractType: "CDI (Permanent contract / Statut Cadre) or Full-Time",
+  targetRole: "Data Science / AI, Data Engineering, Data Analytics & Cybersecurity / Systems",
+  locationShort: "Biarritz (64200) · Paris · Remote",
+  locationDetails: "Based in Biarritz (64200), France — mobile across Nouvelle-Aquitaine, Paris/Île-de-France, France-wide & Remote",
+  workRightsShort: "Titre de séjour RECE",
+  workAuthorization: "Full legal work authorization across France & EU (No visa sponsorship required)",
   salaryRangeShort: "€42k – €52k (Paris Market Aligned)",
-  salaryExpectation: "Aligned with Paris market standards (€42,000 – €52,000 base for Junior / Mid roles, bonus & hybrid package)",
-  languagesShort: "English (C2) · French (B1/B2)",
-  languages: "English (Native / C2), French (Professional B1/B2 — daily engineering syncs, technical documentation, written & oral communication)",
+  salaryExpectation: "Aligned with French market standards (€42,000 – €52,000 base depending on scope and location)",
+  languagesShort: "EN (C2) · FR (B1/B2) · ES (A2)",
+  languages: "English (Native/C2), French (B1/B2 — France Travail Mar–Jul 2026 & ongoing at Le Club des Langues, Bayonne since Nov 2026), Spanish (A2), Hindi & Bengali (Native)",
   topHighlights: [
     {
-      title: "Production ML at Amadeus (Enterprise Scale)",
-      description: "Shipped distributed airline passenger demand forecasting models on AWS EMR (Spark/Scala). Re-architected PySpark workflows to native Scala, delivering a verified 35% latency reduction."
+      title: "Production ML & Distributed Data at Amadeus",
+      description: "Engineered end-to-end passenger demand forecasting pipelines on AWS EMR (Spark/Scala) and Amazon S3 across 300+ PNR booking attributes, accelerating ETL latency by 35% and cutting manual CI/CD operations by 50%.",
     },
     {
-      title: "Dual Top-Tier Academic Credentials (Bac+5)",
-      description: "Applied MSc in Data Science & AI from Data ScienceTech Institute (DSTI France) with First Class / Summa Cum Laude honors (Félicitations du Jury), backed by a BSc (Hons) in Computer Security."
+      title: "Academic Rigor (Bac+5 Rank 1 + Security Systems BSc)",
+      description: "Applied MSc in Data Science & AI from DSTI (Oct 2022 – Oct 2024, Diploma Jan 2025, Summa Cum Laude / Rank 1 / First Class) backed by a BSc (Hons) Computer Security (Northumbria University) and MDIS Diploma & Adv. Diploma (Distinction).",
     },
     {
-      title: "End-to-End Autonomy (Data Science + MLOps)",
-      description: "Self-sufficient from statistical exploratory data analysis, time-series forecasting (XGBoost, LSTM), and graph analytics (Neo4j Certified) to containerized CI/CD deployment (Docker, Jenkins, AWS, Bash)."
-    }
+      title: "Modern GenAI, Agentic Systems & Multi-Track Execution",
+      description: "Shipped verified hybrid French RAG over ANSSI/CNIL guides (hit@5=0.78, MRR=0.80, 92% faithfulness) and local multi-agent Python workflows (Ollama, Playwright, pgvector, FastAPI) alongside AWS, Docker, and GitHub Actions CI.",
+    },
   ],
-  slackPitch: `*Candidate Synthesis : Aritra Mondal*
-• *Target Role* : Entry-level / Junior – Mid Data Scientist & Machine Learning Engineer
-• *Contract & Availability* : CDI (Statut Cadre) — *Immediate availability (0-day notice / Immediate start)*
-• *Education* : Applied MSc in Data Science & AI (DSTI France, Bac+5 Equivalent — Summa Cum Laude) + BSc (Hons) Computer Security
-• *Production Track Record* : Amadeus (Distributed airline demand forecasting on AWS EMR, Spark/Scala migration with 35% ETL speedup, Parquet, Jenkins CI/CD)
-• *Location & Mobility* : Paris & France (Immediate autonomous relocation ready / 2-3 days hybrid or full onsite)
-• *Work Rights* : Titre de séjour (Full legal authorization to work in France & EU)
-• *Languages* : English (Native/C2), French (Professional/B1-B2)
-• *Contact* : aritramondal100@gmail.com | +33 7 49 29 79 66 | https://www.linkedin.com/in/aritra-mondal-66702021`
+  slackPitch: `*Candidate Synthesis : Aritra MONDAL*
+• *Target Tracks* : Data Scientist / AI, Data Engineer, Data Analyst, Cybersecurity & Systems
+• *Contract & Availability* : CDI (Statut Cadre) — *Immediate (No notice period)*
+• *Education* : Applied MSc in Data Science & AI (DSTI France, Oct 2022 – Oct 2024, Summa Cum Laude / Rank 1) + BSc (Hons) Computer Security (Northumbria) + MDIS Diploma & Adv. Diploma (Distinction)
+• *Production Track Record* : Amadeus France (AWS EMR, Spark/Scala migration with -35% ETL latency, Jenkins/Bash CI/CD with -50% manual interventions, 300+ PNR attributes)
+• *Residence & Mobility* : Biarritz (64200), France — mobile Paris, Nouvelle-Aquitaine, France-wide & Remote
+• *Work Rights* : Titre de séjour RECE (Full France & EU work rights, no sponsorship)
+• *Languages* : English (C2), French (B1/B2 — France Travail & Club des Langues Bayonne), Spanish (A2), Hindi & Bengali (Native)
+• *Contact* : aritramondal100@gmail.com | +33 7 49 29 79 66 | https://linkedin.com/in/aritra-mondal-66702021`,
 };
