@@ -3,7 +3,7 @@ import { profileDataFr } from "@/data/fr/profile";
 
 /**
  * Generates Schema.org Person structured data for SEO rich snippets
- * tailored cleanly for the target English or French market.
+ * without exposing raw mobile numbers in scraped markup.
  */
 export function buildPersonJsonLd(locale: "en" | "fr") {
   const isFr = locale === "fr";
@@ -18,16 +18,15 @@ export function buildPersonJsonLd(locale: "en" | "fr") {
       : "https://aritra-mondal-ds.github.io/",
     image: "https://aritra-mondal-ds.github.io/aritra-mondal.jpg",
     jobTitle: isFr
-      ? "Data Scientist & Ingénieur Machine Learning"
-      : "Data Scientist & Machine Learning Engineer",
+      ? "Data Scientist — IA & Data Engineering"
+      : "Data Scientist — AI & Data Engineering",
     description: profile.subheadline,
     email: `mailto:${profile.email}`,
-    telephone: profile.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Biarritz",
-      postalCode: "64200",
-      addressRegion: "Nouvelle-Aquitaine",
+      addressLocality: isFr
+        ? "Secteur Bayonne / Biarritz"
+        : "Bayonne–Biarritz Area",
       addressCountry: "FR",
     },
     alumniOf: [
@@ -38,13 +37,12 @@ export function buildPersonJsonLd(locale: "en" | "fr") {
       },
       {
         "@type": "CollegeOrUniversity",
-        name: "Northumbria University",
+        name: "Northumbria University, Newcastle",
         sameAs: "https://www.northumbria.ac.uk",
       },
       {
         "@type": "EducationalOrganization",
-        name: "Management Development Institute of Singapore (MDIS)",
-        sameAs: "https://www.mdis.edu.sg",
+        name: "MDIS, Singapore",
       },
     ],
     worksFor: {
@@ -55,17 +53,22 @@ export function buildPersonJsonLd(locale: "en" | "fr") {
     knowsAbout: [
       "Data Science",
       "Machine Learning",
-      "GenAI & Hybrid RAG",
+      "Data Engineering",
       "Apache Spark",
-      "Scala",
       "PySpark",
+      "Scala",
       "AWS EMR",
+      "AWS S3",
+      "Jenkins",
+      "SQL",
+      "Python",
       "FastAPI",
-      "PostgreSQL / pgvector",
+      "PostgreSQL",
+      "pgvector",
       "XGBoost",
       "LightGBM",
       "CatBoost",
-      "Network Security (SNORT IDS)",
+      "SNORT IDS",
     ],
     sameAs: [
       "https://github.com/aritra-mondal-ds",

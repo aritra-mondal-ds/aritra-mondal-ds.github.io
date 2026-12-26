@@ -102,16 +102,12 @@ export function Navbar({ locale = "en" }: NavbarProps) {
     { name: currentUi.nav.contact, href: "#contact" },
   ];
 
-  const targetEnHref = "/";
-  const targetFrHref = "/fr/";
+  const targetEnHref = `/${currentHash}`;
+  const targetFrHref = `/fr/${currentHash}`;
 
-  const handleLanguageSwitch = () => {
-    if (typeof window !== "undefined") {
-      if (window.location.hash) {
-        window.history.replaceState(null, "", window.location.pathname);
-      }
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
+  const handleLanguageSwitch = (targetLocale: "en" | "fr") => {
+    const liveHash = typeof window !== "undefined" ? window.location.hash : currentHash;
+    trackEvent("language_switch", { from: locale, to: targetLocale, hash: liveHash }, locale);
   };
 
   return (
@@ -138,7 +134,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               </span>
               <span className="hidden sm:block text-[10px] sm:text-[11px] text-muted-foreground font-mono whitespace-nowrap">
-                Data Scientist · France
+                {locale === "fr" ? "Data Science & IA · France" : "Data Science & AI · France"}
               </span>
             </div>
           </Link>
@@ -175,7 +171,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             <div className="inline-flex items-center p-0.5 rounded-lg border border-border bg-card/60 backdrop-blur-md shadow-sm text-xs font-mono shrink-0">
               <Link
                 href={targetEnHref}
-                onClick={handleLanguageSwitch}
+                onClick={() => handleLanguageSwitch("en")}
                 className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md transition-all ${
                   locale === "en"
                     ? "bg-indigo-600 text-white font-bold shadow-sm"
@@ -187,7 +183,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
               </Link>
               <Link
                 href={targetFrHref}
-                onClick={handleLanguageSwitch}
+                onClick={() => handleLanguageSwitch("fr")}
                 className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md transition-all ${
                   locale === "fr"
                     ? "bg-indigo-600 text-white font-bold shadow-sm"
@@ -253,7 +249,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
 
         {/* Mobile & Tablet Dropdown Drawer (xl:hidden) */}
         {mobileMenuOpen && (
-          <div className="xl:hidden mt-3 p-4 rounded-xl border border-border bg-card/95 backdrop-blur-xl shadow-lg animate-accordion-down">
+          <div className="xl:hidden mt-3 p-4 rounded-xl border border-border bg-card shadow-xl animate-accordion-down">
             <nav className="flex flex-col gap-2">
               {/* Command Palette Trigger inside menu */}
               <button
@@ -277,7 +273,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                  className="px-3 py-2 text-sm font-medium text-foreground/90 hover:text-foreground hover:bg-muted rounded-lg transition-colors"
                 >
                   {link.name}
                 </a>

@@ -16,13 +16,11 @@ import {
   Briefcase,
   MapPin,
   ShieldCheck,
-  Coins,
   Languages,
   Check,
   Copy,
   FileDown,
   Mail,
-  Phone,
   Sparkles,
   Award,
   Eye,
@@ -163,7 +161,7 @@ export function RecruiterFastTrackModal({
           </button>
         </div>
 
-        {/* 6 Essential French Hiring Criteria Grid */}
+        {/* 5 Hiring Criteria Cards (No Public Salary Range) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-6 text-xs font-mono cursor-default select-text">
           {/* Availability */}
           <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-start gap-3">
@@ -219,42 +217,6 @@ export function RecruiterFastTrackModal({
             </div>
           </div>
 
-          {/* Work Authorization */}
-          <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
-              <ShieldCheck className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="text-[11px] text-zinc-400 block mb-0.5">
-                {currentUi.recruiterFastTrack.workRightsLabel}
-              </span>
-              <span className="font-semibold text-white block">
-                {currentData.workRightsShort}
-              </span>
-              <span className="text-[10px] text-zinc-400 mt-0.5 block">
-                {currentData.workAuthorization}
-              </span>
-            </div>
-          </div>
-
-          {/* Salary Expectation */}
-          <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400 shrink-0">
-              <Coins className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="text-[11px] text-zinc-400 block mb-0.5">
-                {currentUi.recruiterFastTrack.salaryLabel}
-              </span>
-              <span className="font-semibold text-white block">
-                {currentData.salaryRangeShort}
-              </span>
-              <span className="text-[10px] text-zinc-400 mt-0.5 block">
-                {currentData.salaryExpectation}
-              </span>
-            </div>
-          </div>
-
           {/* Languages */}
           <div className="p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-start gap-3">
             <div className="p-2 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">
@@ -269,6 +231,27 @@ export function RecruiterFastTrackModal({
               </span>
               <span className="text-[10px] text-zinc-400 mt-0.5 block">
                 {currentData.languages}
+              </span>
+            </div>
+          </div>
+
+          {/* Work Authorization (Full Width for RECE + EU Blue Card Clarity) */}
+          <div className="sm:col-span-2 p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/60 flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 shrink-0">
+              <ShieldCheck className="h-4 w-4" />
+            </div>
+            <div>
+              <span className="text-[11px] text-zinc-400 block mb-0.5">
+                {currentUi.recruiterFastTrack.workRightsLabel}
+              </span>
+              <span className="font-semibold text-white block">
+                {currentData.workRightsShort}
+              </span>
+              <span className="text-[10px] text-zinc-300 mt-0.5 block">
+                {currentData.workAuthorization}
+              </span>
+              <span className="text-[10px] text-zinc-400 mt-0.5 block">
+                {currentData.relocationNote}
               </span>
             </div>
           </div>
@@ -378,15 +361,6 @@ export function RecruiterFastTrackModal({
               <Eye className="h-3.5 w-3.5 text-indigo-400" />
               <span>{currentUi.hero.previewCv}</span>
             </button>
-
-            <a
-              href="tel:+33749297966"
-              onClick={() => trackEvent("contact_click", { target: "phone", source: "recruiter_modal" }, locale)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-700 hover:bg-zinc-800 text-zinc-200 transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95"
-            >
-              <Phone className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">+33 7 49 29 79 66</span>
-            </a>
           </div>
 
           <a

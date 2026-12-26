@@ -15,6 +15,7 @@ import {
   Award,
   Languages,
   CheckCircle2,
+  Clock,
   ExternalLink,
   Layers,
 } from "lucide-react";
@@ -171,7 +172,11 @@ export function BentoSkills({ locale = "en" }: BentoSkillsProps) {
                     <>
                       <div className="font-semibold text-foreground flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                          {cert.verified ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                          ) : (
+                            <Clock className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                          )}
                           <span>{cert.name}</span>
                         </div>
                         {isClickable && (

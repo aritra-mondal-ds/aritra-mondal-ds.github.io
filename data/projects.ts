@@ -2,130 +2,66 @@ import { Project } from "@/types";
 
 export const projectsData: Project[] = [
   {
-    id: "autonomous-recruiter-swarm",
-    title: "Autonomous Multi-Agent Recruiter Swarm",
-    tagline:
-      "Privacy-preserving local multi-agent orchestration (Scout, Tailor, Apply, Tracker) running offline with HITL Playwright automation.",
-    category: "GenAI & Agentic AI",
-    liveBadge: "Agentic AI / Local LLM",
-    metrics: [
-      { value: "4 Agents", label: "Scout · Tailor · Apply · Tracker" },
-      { value: "100% Local", label: "Ollama on RTX 3060 (12GB)" },
-      { value: "HITL Gate", label: "Playwright + SQLite + IMAP" },
-    ],
-    problem:
-      "Manual ATS keyword tailoring, formatting 1-page LaTeX resumes cleanly, and tracking application threads across portals wastes hours while cloud AI tools expose sensitive personal CV data externally.",
-    solution:
-      "Designed an end-to-end 4-agent Python pipeline powered by local Ollama models (qwen2.5:14b / llama3.1:8b + local embeddings) that performs ATS keyword gap extraction and compiles tailored 1-page LaTeX/PDF CVs and cover letters.",
-    production:
-      "Runs fully offline on a local NVIDIA RTX 3060 (12GB VRAM) with Playwright/CDP form automation gated by strict Human-in-the-Loop (HITL) approval before submission and SQLite + IMAP application telemetry tracking.",
-    businessImpact:
-      "Eliminated external LLM data exposure and ATS layout regressions while keeping full candidate control via an auditable HITL approval checkpoint.",
-    techStack: [
-      "Python",
-      "Ollama (qwen2.5 / llama3.1)",
-      "Playwright / CDP",
-      "SQLite + IMAP",
-      "LaTeX (tectonic / pdflatex)",
-      "Local Embeddings",
-    ],
-    links: {},
-    featured: true,
-  },
-  {
     id: "french-security-rag",
     title: "French Security & Compliance RAG Assistant (ANSSI / CNIL)",
     tagline:
-      "Cited French regulatory RAG over ANSSI & CNIL guides using hybrid BM25 + pgvector search, reranking, and prompt-injection tests.",
-    category: "GenAI & Agentic AI",
-    liveBadge: "hit@5=0.78 · 92% Faithfulness",
+      "Containerized FastAPI and PostgreSQL/pgvector hybrid RAG service over French ANSSI and CNIL guides with BM25, RRF, cross-encoder reranking, and refusal filtering.",
+    category: "GenAI & RAG",
+    liveBadge: "GenAI & RAG",
     metrics: [
-      { value: "0.78", label: "hit@5 (50 Annotated Q&A)" },
-      { value: "0.80", label: "Mean Reciprocal Rank (MRR)" },
-      { value: "92%", label: "Answer Faithfulness Score" },
+      { value: "BM25 + Dense", label: "Hybrid RRF Retrieval" },
+      { value: "Reranked", label: "Cross-Encoder Scoring" },
+      { value: "Dockerized", label: "FastAPI + pgvector" },
     ],
     problem:
-      "Security teams querying dense French ANSSI and CNIL regulatory PDFs face unverified LLM hallucinations, missing page citations, and exposure to indirect prompt-injection attacks hidden inside ingested documents.",
+      "Dense French ANSSI and CNIL regulatory documents are difficult to search reliably, and ungrounded LLM answers risk fabricating guidance or answering out-of-scope questions.",
     solution:
-      "Built a containerized FastAPI + PostgreSQL/pgvector French RAG service combining BM25 lexical search and dense embeddings via Reciprocal Rank Fusion (RRF), cross-encoder reranking, and anti-hallucination refusal filtering.",
+      "Built a containerized FastAPI and PostgreSQL/pgvector French RAG service combining BM25 lexical search and dense embeddings via Reciprocal Rank Fusion (RRF), cross-encoder reranking, and anti-hallucination refusal filtering.",
     production:
-      "Packaged via Docker Compose with structured telemetry logging and an automated GitHub Actions CI suite evaluating a 50-question annotated benchmark alongside poisoned-document indirect prompt-injection resistance tests.",
+      "Packaged with Docker Compose for reproducible local deployment, separating ingestion, hybrid retrieval, reranking, and refusal logic cleanly inside FastAPI services.",
     businessImpact:
-      "Delivers verifiable regulatory answers grounded in exact document and page citations while enforcing refusal on out-of-scope queries and adversarial document payloads.",
+      "Improves traceability when querying French security and compliance guidelines by pairing retrieved context with explicit refusal filtering on unsupported questions.",
     techStack: [
-      "Python",
-      "FastAPI",
-      "PostgreSQL / pgvector",
-      "BM25 + RRF Hybrid Search",
-      "Cross-Encoder Reranker",
       "Docker Compose",
-      "GitHub Actions CI",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "BM25",
+      "RRF",
     ],
     links: {},
     featured: true,
   },
   {
-    id: "airline-demand-forecasting",
-    title: "Production Airline Demand Forecasting & Distributed ML",
+    id: "alpha-research-platform",
+    title: "Alpha Research Platform",
     tagline:
-      "Large-scale Spark & Scala distributed forecasting and ETL pipeline across 300+ PNR booking attributes on AWS EMR.",
-    category: "MLOps & Systems",
-    liveBadge: "Production at Amadeus",
+      "Decoupled research platform ingesting CCXT, yfinance, and MT5 feeds with 73+ volatility-scaled alpha indicators for XGBoost, LSTM, LightGBM, and PPO agents tracked in MLflow.",
+    category: "Quant ML & Deep RL",
+    liveBadge: "Open Source",
     metrics: [
-      { value: "35%", label: "ETL Latency Drop (PySpark → Scala)" },
-      { value: "50%", label: "Manual Ops Drop (Jenkins CI/CD)" },
-      { value: "300+", label: "PNR Attributes (History to 2010)" },
+      { value: "73+", label: "Volatility-Scaled Indicators" },
+      { value: "3 Feeds", label: "CCXT · yfinance · MT5" },
+      { value: "MLflow", label: "XGB · LSTM · LGBM · PPO" },
     ],
     problem:
-      "Global airline demand forecasting exhibits complex route seasonality and massive PNR dataset cardinality. Legacy PySpark jobs incurred heavy JVM-Python IPC serialization bottlenecks and manual release steps on AWS EMR.",
+      "Monolithic research scripts mix data ingestion, indicator engineering, and model training, making multi-feed experiments hard to reproduce across tabular and reinforcement learning models.",
     solution:
-      "Re-architected critical PySpark feature and demand forecasting transformations into compiled Scala on AWS EMR, optimizing Catalyst physical execution plans and partitioned Amazon S3 Parquet data lakes.",
+      "Built a decoupled research platform ingesting CCXT, yfinance, and MT5 feeds and computing 73+ volatility-scaled alpha indicators for XGBoost, LSTM, LightGBM, and PPO reinforcement learning agents tracked with MLflow.",
     production:
-      "Automated end-to-end build, regression tests, artifact deployment, and predictions-vs-actuals monitoring via Jenkins and Bash workflows while upholding enterprise MCO production SLAs.",
+      "Separated offline experiment tracking in MLflow from the companion MT5 execution gateway repository so research code and execution routing remain independent.",
     businessImpact:
-      "Verified 35% reduction in batch ETL latency and 50% reduction in manual operational interventions, delivering reliable demand forecasts on schedule for airline revenue management.",
-    techStack: [
-      "Apache Spark",
-      "Scala",
-      "PySpark",
-      "AWS EMR",
-      "AWS S3 / Parquet",
-      "Jenkins CI/CD",
-      "Bash",
-      "Python",
-    ],
-    links: {},
-    featured: true,
-  },
-  {
-    id: "financial-time-series-forecasting",
-    title: "Financial Time-Series, RL (PPO) & Alpha Platform",
-    tagline:
-      "Multi-source ingestion (CCXT, yfinance, MT5), 73+ alpha features, XGBoost/LSTM/PPO modeling, and purged walk-forward CV.",
-    category: "Time-Series & Forecasting",
-    liveBadge: "Open Source / Quant & RL",
-    metrics: [
-      { value: "73+", label: "Engineered Alpha Features" },
-      { value: "XGB / LSTM / PPO", label: "Purged Walk-Forward CV" },
-      { value: "0 Leakage", label: "Strict Temporal Validation" },
-    ],
-    problem:
-      "Financial series suffer from severe non-stationarity, regime shifts, and overlapping prediction labels; standard k-fold cross-validation introduces subtle lookahead bias while monolithic research scripts complicate live execution.",
-    solution:
-      "Engineered a decoupled research platform ingesting CCXT, yfinance, and MT5 feeds, computing 73+ volatility-scaled alpha indicators for XGBoost, LSTM, LightGBM, and PPO reinforcement learning agents tracked with MLflow.",
-    production:
-      "Enforced strict purged walk-forward cross-validation paired with an independent execution gateway repository handling reproducible model contracts and live risk guards.",
-    businessImpact:
-      "Eliminated temporal lookahead leakage during strategy evaluation and cleanly separated offline MLflow experimentation from execution routing.",
+      "Standardizes multi-source market feature computation and reproducible MLflow comparisons across gradient-boosted, deep sequence, and PPO models.",
     techStack: [
       "Python",
+      "CCXT",
+      "yfinance",
+      "MT5",
       "XGBoost",
+      "LSTM",
       "LightGBM",
-      "PyTorch / LSTM",
-      "RL (PPO)",
+      "PPO",
       "MLflow",
-      "CCXT / yfinance / MT5",
-      "Parquet",
     ],
     links: {
       github: "https://github.com/aritra-mondal-ds/alpha-research-platform",
@@ -135,66 +71,84 @@ export const projectsData: Project[] = [
     featured: true,
   },
   {
-    id: "book-rating-prediction",
-    title: "Book Rating Prediction & RecSys Ranking Pipeline",
+    id: "autonomous-recruiter-swarm",
+    title: "Autonomous Multi-Agent Recruiter Swarm",
     tagline:
-      "Applied regression & recommendation across 10,000+ items with Optuna hyperparameter tuning and TreeSHAP explainability.",
-    category: "Applied Predictive Modeling",
-    liveBadge: "Applied ML / RMSE",
+      "Privacy-first local 4-agent Python pipeline running Ollama models and local embeddings for ATS gap extraction and deterministic 1-page LaTeX/PDF CV compilation.",
+    category: "Agentic AI",
+    liveBadge: "Local Privacy-First AI",
     metrics: [
-      { value: "10,000+", label: "Catalog Records Modeled" },
-      { value: "Optuna", label: "Bayesian Search Optimization" },
-      { value: "TreeSHAP", label: "Feature Attribution Vectors" },
+      { value: "4 Agents", label: "Python Orchestration" },
+      { value: "Ollama", label: "Local Models & Embeddings" },
+      { value: "1-Page PDF", label: "Deterministic LaTeX" },
     ],
     problem:
-      "High-dimensional catalog recommendation and rating prediction struggle with cold-start metadata gaps, noisy user preferences, and opaque black-box scoring decisions.",
+      "Tailoring CVs and cover letters manually takes hours and risks breaking 1-page layouts, while cloud LLM tools require uploading personal resume data to external APIs.",
+    solution:
+      "Built an end-to-end 4-agent Python pipeline powered by local Ollama models (qwen3.5:9b / qwen2.5:14b / llama3.1:8b plus local embeddings) that performs ATS keyword gap extraction and compiles tailored 1-page LaTeX/PDF CVs and cover letters.",
+    production:
+      "Executes locally via Ollama with deterministic LaTeX compilation templates to enforce consistent single-page PDF formatting without sending personal documents to external cloud LLM APIs.",
+    businessImpact:
+      "Keeps personal application data on-device while reducing repetitive tailoring friction and maintaining reliable 1-page PDF output.",
+    techStack: ["Python", "Ollama", "Local Embeddings", "LaTeX"],
+    links: {},
+    featured: true,
+  },
+  {
+    id: "book-rating-prediction",
+    title: "Book Rating Prediction & RecSys Ranking Pipeline (DSTI MSc Coursework)",
+    tagline:
+      "Applied ML pipeline combining collaborative interaction signals and item metadata across LightGBM, CatBoost, and Scikit-learn tuned with Optuna.",
+    category: "Applied ML",
+    liveBadge: "DSTI MSc Coursework",
+    metrics: [
+      { value: "3 Families", label: "LightGBM · CatBoost · sklearn" },
+      { value: "Optuna", label: "Bayesian Search Tuning" },
+      { value: "RecSys", label: "Collaborative + Metadata" },
+    ],
+    problem:
+      "Rating prediction and catalog ranking degrade when relying solely on sparse interactions or untuned default hyperparameters.",
     solution:
       "Built an applied ML pipeline combining collaborative interaction signals and item metadata across gradient-boosted ensembles (LightGBM, CatBoost, Scikit-learn) tuned via Bayesian Optuna search.",
     production:
-      "Evaluated strictly on held-out validation splits using MSE and RMSE benchmarks, integrating TreeSHAP attribution plots to verify feature impact and mitigate cold-start degradation.",
+      "Structured as reproducible DSTI MSc coursework scripts comparing feature pipelines and tuned model families under consistent evaluation splits.",
     businessImpact:
-      "Improved ranking transparency and prediction consistency across sparse 10,000+ record catalogs with auditable feature importance.",
-    techStack: [
-      "Python",
-      "LightGBM",
-      "CatBoost",
-      "Scikit-learn",
-      "Optuna",
-      "TreeSHAP",
-      "Pandas / NumPy",
-    ],
-    links: {},
+      "Demonstrates systematic feature blending and Bayesian hyperparameter tuning for recommendation and rating prediction tasks.",
+    techStack: ["Python", "LightGBM", "CatBoost", "Scikit-learn", "Optuna"],
+    links: {
+      github: "https://github.com/aritra-mondal-ds/BooksRatingPredictionModel",
+    },
     featured: true,
   },
   {
     id: "snort-intrusion-detection",
     title: "SNORT Network IDS & Telemetry Optimization",
     tagline:
-      "Real-time TCP/IP, UDP & ICMP packet inspection, heuristic rule pruning, and Wireshark/Nessus validation (BSc IEEE Thesis).",
-    category: "Cybersecurity & Systems",
-    liveBadge: "~20% Fewer False Alerts",
+      "Northumbria BSc thesis: SNORT IDS configuration and heuristic rule tuning in a SOHO environment across TCP/IP, UDP, and ICMP (approx. -20% false positives).",
+    category: "Cybersecurity & IDS",
+    liveBadge: "Northumbria BSc Thesis",
     metrics: [
-      { value: "~20%", label: "False Positive Reduction" },
-      { value: "TCP/UDP/ICMP", label: "Deep Packet Inspection" },
-      { value: "BSc Thesis", label: "30,000-Word IEEE Study" },
+      { value: "≈ -20%", label: "False Positives" },
+      { value: "30,000 Words", label: "BSc Honours Thesis" },
+      { value: "SOHO", label: "Wireshark & Nessus" },
     ],
     problem:
-      "Enterprise network sensors inspect high volumes of raw traffic where overly broad default signatures flood analysts with false-positive alerts without improving real threat visibility.",
+      "Default intrusion detection signatures generate noisy false-positive alerts on small office and home office (SOHO) traffic, obscuring real anomalies.",
     solution:
-      "Deployed and tuned a SNORT Intrusion Detection System across TCP/IP, UDP, and ICMP streams, authoring custom heuristic detection rules validated against Wireshark PCAP captures and Nessus scans.",
+      "Deployed and tuned a SNORT Intrusion Detection System in a SOHO environment across TCP/IP, UDP, and ICMP streams, authoring custom heuristic detection rules validated against Wireshark PCAP captures and Nessus scans.",
     production:
-      "Evaluated across segmented GNS3 and Cisco Packet Tracer VLAN/routing topologies under simulated scan and volumetric traffic scenarios as part of a 30,000-word IEEE BSc research thesis.",
+      "Documented configuration steps, packet-capture validation, and comparative alert counts inside a 30,000-word BSc (Hons) Computer Security thesis at Northumbria University, Newcastle.",
     businessImpact:
-      "Reduced false-positive alarms by ~20% while preserving detection coverage for reconnaissance scans and anomalous packet payloads.",
+      "Achieved approx. -20% false positives while keeping visibility into targeted network scan and packet anomalies.",
     techStack: [
       "SNORT IDS",
-      "Wireshark (PCAP)",
-      "TCP/IP / UDP / ICMP",
+      "TCP/IP",
+      "UDP",
+      "ICMP",
+      "Wireshark",
       "Nessus",
-      "GNS3 / Packet Tracer",
-      "Linux / Bash",
     ],
     links: {},
-    featured: true,
+    featured: false,
   },
 ];

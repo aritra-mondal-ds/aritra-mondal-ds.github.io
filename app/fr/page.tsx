@@ -10,34 +10,32 @@ import { Footer } from "@/components/footer";
 import { buildPersonJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Aritra Mondal | Data Scientist & Ingénieur Machine Learning (France)",
+  title: "Aritra Mondal | Data Science, IA & Data Engineering (France)",
   description:
-    "Data Scientist avec expérience en production chez Amadeus et Applied MSc en Data Science & IA (Summa Cum Laude / Major, Bac+5). Basé à Biarritz (64200), mobile Paris, Nouvelle-Aquitaine & France entière.",
+    "Data Scientist avec 14 mois chez Amadeus (Nice) et Applied MSc en Data Science & IA à DSTI (Summa Cum Laude / First Class). Secteur Bayonne / Biarritz, France — mobile France & Europe.",
   keywords: [
     "Data Scientist France",
-    "Data Scientist Biarritz",
-    "Data Scientist Paris",
-    "Ingénieur Machine Learning",
+    "Data Science IA France",
+    "Data Engineering Spark Scala",
     "Alternance Amadeus Data Science",
-    "Spark Scala AWS EMR",
-    "GenAI RAG FastAPI pgvector",
-    "Bac+5 Data Science DSTI",
+    "RAG français FastAPI pgvector",
+    "Applied MSc DSTI",
     "Aritra Mondal",
   ],
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: "https://aritra-mondal-ds.github.io/fr/",
-    title: "Aritra Mondal | Data Scientist & Architectures Distribuées",
+    title: "Aritra Mondal | Data Science, IA & Data Engineering",
     description:
-      "Pipelines ML en production (Spark/Scala/AWS), prévision de séries temporelles et modélisation prédictive. Basé en France.",
+      "Data Scientist (Amadeus, 14 mois) : pipelines Spark/Scala sur AWS, RAG hybride et modélisation prédictive. Secteur Bayonne / Biarritz, France.",
     siteName: "Portfolio Aritra Mondal",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aritra Mondal | Data Scientist & Architectures Distribuées",
+    title: "Aritra Mondal | Data Science, IA & Data Engineering",
     description:
-      "Data Scientist (Amadeus Production) & Applied MSc Data Science IA (Summa Cum Laude, Bac+5) disponible en CDI.",
+      "Data Scientist (Amadeus) & Applied MSc DSTI (Summa Cum Laude / First Class). Disponibilité immédiate (aucun préavis).",
   },
   alternates: {
     canonical: "/fr/",
@@ -45,6 +43,10 @@ export const metadata: Metadata = {
       "en-FR": "/",
       "fr-FR": "/fr/",
     },
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -70,4 +72,3 @@ export default function FrenchHomePage() {
     </>
   );
 }
-

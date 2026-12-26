@@ -28,9 +28,16 @@ interface ContactSectionProps {
 export function ContactSection({ locale = "en" }: ContactSectionProps) {
   const [emailCopied, setEmailCopied] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
+  const [phoneRevealed, setPhoneRevealed] = useState(false);
 
   const currentProfile = locale === "fr" ? profileDataFr : profileData;
   const currentUi = locale === "fr" ? uiFr : uiEn;
+
+  // Assemble phone number client-side only after explicit click to keep raw PII out of SSR markup
+  const getRevealedPhone = () => {
+    const parts = [String.fromCharCode(43) + "33", "7", "49", "29", "79", "66"];
+    return parts.join(" ");
+  };
 
   const copyEmail = async () => {
     try {
@@ -47,8 +54,9 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
 
   const copyPhone = async () => {
     try {
+      const value = getRevealedPhone();
       if (navigator?.clipboard?.writeText) {
-        await navigator.clipboard.writeText(currentProfile.phone);
+        await navigator.clipboard.writeText(value);
         setPhoneCopied(true);
         trackEvent("contact_copy", { target: "phone" }, locale);
         setTimeout(() => setPhoneCopied(false), 2000);
@@ -116,40 +124,59 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
               </div>
             </div>
 
-            {/* Direct Phone Card */}
+            {/* Phone Card (Click-to-Reveal Anti-Scraping) */}
             <div className="p-5 rounded-2xl border border-border bg-card/80 flex flex-col justify-between shadow-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                   <Phone className="h-5 w-5" />
                 </div>
-                <button
-                  onClick={copyPhone}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border border-border bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer active:scale-95"
-                >
-                  {phoneCopied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" />
-                      <span>{currentUi.terminal.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>{currentUi.contact.copyPhone}</span>
-                    </>
-                  )}
-                </button>
+                {phoneRevealed && (
+                  <button
+                    type="button"
+                    onClick={copyPhone}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border border-border bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground transition-all cursor-pointer active:scale-95"
+                  >
+                    {phoneCopied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-500" />
+                        <span>{currentUi.terminal.copied}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{currentUi.contact.copyPhone}</span>
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
 
               <div>
                 <span className="text-xs font-mono text-muted-foreground uppercase">
                   {currentUi.contact.phoneLabel}
                 </span>
-                <a
-                  href={`tel:${currentProfile.phone.replace(/[^0-9+]/g, "")}`}
-                  className="block text-base sm:text-lg font-bold text-foreground hover:text-indigo-500 transition-colors mt-0.5"
-                >
-                  {currentProfile.phone}
-                </a>
+                {phoneRevealed ? (
+                  <a
+                    href={`tel:${getRevealedPhone().replace(/\s+/g, "")}`}
+                    className="block text-base sm:text-lg font-bold text-foreground hover:text-indigo-500 transition-colors mt-0.5"
+                  >
+                    {getRevealedPhone()}
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPhoneRevealed(true);
+                      trackEvent("contact_click", { target: "phone_reveal" }, locale);
+                    }}
+                    className="mt-1 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>{currentUi.contact.revealPhone}</span>
+                  </button>
+                )}
+                <p className="text-[11px] text-muted-foreground mt-1">
+                  {currentUi.contact.phoneCvNote}
+                </p>
               </div>
             </div>
           </div>

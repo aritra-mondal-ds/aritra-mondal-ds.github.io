@@ -64,7 +64,7 @@ export function RecruiterCompanyBanner({ locale = "en" }: RecruiterCompanyBanner
                 </>
               ) : (
                 <>
-                  Welcome to the <span className="text-indigo-600 dark:text-indigo-400 font-bold">{formattedCompany}</span> Team! Profile calibrated for your Production ML & Distributed Data challenges.
+                  Welcome to the <span className="text-indigo-600 dark:text-indigo-400 font-bold">{formattedCompany}</span> Team! Profile focused on Data Science, AI &amp; Data Engineering.
                 </>
               )}
             </p>

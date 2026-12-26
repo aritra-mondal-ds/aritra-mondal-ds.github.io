@@ -1,4 +1,4 @@
-export const CV_ASSET_VERSION = "20261209";
+export const CV_ASSET_VERSION = "20261226";
 
 export type CvTrackId =
   | "flagship"
@@ -27,8 +27,8 @@ export const CV_TRACKS: CvTrackMeta[] = [
     labelFr: "Profil Général (Principal)",
     shortEn: "General DS",
     shortFr: "Général DS",
-    roleHintEn: "Flagship Data Scientist & ML Distributed Systems CV",
-    roleHintFr: "CV principal Data Scientist & Architectures Distribuées",
+    roleHintEn: "Flagship Data Scientist & Applied AI CV",
+    roleHintFr: "CV principal Data Scientist & IA Appliquée",
     files: {
       fr: { path: "/cv-fr.pdf", filename: "Aritra_MONDAL_Data_Scientist_CV_FR.pdf" },
       "en-france": { path: "/cv.pdf", filename: "Aritra_MONDAL_Data_Scientist_CV_EN.pdf" },
@@ -41,8 +41,8 @@ export const CV_TRACKS: CvTrackMeta[] = [
     labelFr: "Data Science & IA",
     shortEn: "DS & AI",
     shortFr: "DS & IA",
-    roleHintEn: "Predictive ML, GenAI / RAG, Agentic Workflows, Time-Series",
-    roleHintFr: "ML Prédictif, GenAI / RAG, Systèmes Agentiques, Séries Temporelles",
+    roleHintEn: "Predictive ML, GenAI / RAG, Agentic AI, Alpha Research",
+    roleHintFr: "ML Prédictif, GenAI / RAG, IA Agentique, Recherche Alpha",
     files: {
       fr: {
         path: "/tracks/Aritra_MONDAL_Data_Scientist_AI_FR.pdf",
@@ -64,8 +64,8 @@ export const CV_TRACKS: CvTrackMeta[] = [
     labelFr: "Data Engineering",
     shortEn: "Data Eng",
     shortFr: "Data Eng",
-    roleHintEn: "Spark, Scala, AWS EMR, S3 Parquet Lakes, CI/CD, pgvector",
-    roleHintFr: "Spark, Scala, AWS EMR, Data Lakes S3 Parquet, CI/CD, pgvector",
+    roleHintEn: "Apache Spark, Scala, PySpark, AWS EMR, AWS S3, Jenkins CI/CD",
+    roleHintFr: "Apache Spark, Scala, PySpark, AWS EMR, AWS S3, Jenkins CI/CD",
     files: {
       fr: {
         path: "/tracks/Aritra_MONDAL_Data_Engineer_FR.pdf",
@@ -87,8 +87,8 @@ export const CV_TRACKS: CvTrackMeta[] = [
     labelFr: "Data Analytics",
     shortEn: "Analytics",
     shortFr: "Analytics",
-    roleHintEn: "SQL, Python/R, KPIs, Forecasting, Statistical Modeling",
-    roleHintFr: "SQL, Python/R, KPIs, Prévision, Modélisation Statistique",
+    roleHintEn: "SQL, Python, Pandas, NumPy, Excel, Data Visualisation",
+    roleHintFr: "SQL, Python, Pandas, NumPy, Excel, Visualisation",
     files: {
       fr: {
         path: "/tracks/Aritra_MONDAL_Data_Analyst_FR.pdf",
@@ -110,8 +110,8 @@ export const CV_TRACKS: CvTrackMeta[] = [
     labelFr: "Cybersécurité & Systèmes",
     shortEn: "Cyber / Sys",
     shortFr: "Cyber / Sys",
-    roleHintEn: "SNORT IDS, PCAP/Nessus, Fortinet NSE 1-3, Linux, DevSecOps",
-    roleHintFr: "SNORT IDS, PCAP/Nessus, Fortinet NSE 1-3, Linux, DevSecOps",
+    roleHintEn: "SNORT IDS, Wireshark, Nessus, Fortinet NSE 1-3, CEH v10",
+    roleHintFr: "SNORT IDS, Wireshark, Nessus, Fortinet NSE 1-3, CEH v10",
     files: {
       fr: {
         path: "/tracks/Aritra_MONDAL_Cybersecurity_FR.pdf",

@@ -100,7 +100,7 @@ export function CvPreviewModal({ locale = "en" }: CvPreviewModalProps) {
       ? "Version Française (CDI Cadre · Titre de séjour RECE)"
       : effectiveEdition === "en-global"
         ? "English — Global ATS (No photo, international format)"
-        : "English — France / EU (Photo & Titre de séjour RECE)";
+        : "English — France (Photo & French Titre de séjour RECE)";
 
   const editionOptions: { id: CvEdition; label: string }[] =
     selectedTrack === "flagship"

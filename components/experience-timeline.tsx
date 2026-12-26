@@ -18,7 +18,10 @@ import {
   FlaskConical,
   ChevronDown,
   ChevronUp,
+  Layers,
 } from "lucide-react";
+import { openPipelineModal } from "./pipeline-visualizer-modal";
+import { trackEvent } from "@/lib/telemetry";
 
 interface ExperienceTimelineProps {
   locale?: "en" | "fr";
@@ -58,6 +61,7 @@ export function ExperienceTimeline({ locale = "en" }: ExperienceTimelineProps) {
   const handleTabChange = (tab: "experience" | "education") => {
     setActiveTab(tab);
     window.history.replaceState(null, "", `#${tab}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
   };
 
   const toggleModules = (id: string) =>
@@ -150,18 +154,11 @@ export function ExperienceTimeline({ locale = "en" }: ExperienceTimelineProps) {
                         <Building2 className="h-3.5 w-3.5" />
                         <span>{exp.company}</span>
                         <span className="text-xs font-mono font-normal px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border cursor-default">
-                          {currentUi.experience.types[exp.type] || exp.type}
+                          {exp.typeDetail || currentUi.experience.types[exp.type] || exp.type}
                         </span>
-                        {(exp.location.toLowerCase().includes("hybrid") || exp.location.toLowerCase().includes("hybride")) && (
-                          <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 flex items-center gap-1 cursor-default">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            {locale === "fr" ? "Mode Hybride (Présentiel & Télétravail)" : "Hybrid (On-site & Remote)"}
-                          </span>
-                        )}
-                        {(exp.location.toLowerCase().includes("100% remote") || exp.location.toLowerCase().includes("100% télétravail")) && (
-                          <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/25 flex items-center gap-1 cursor-default">
-                            <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
-                            {locale === "fr" ? "100% Télétravail (Autonomie complète)" : "100% Autonomous Remote"}
+                        {exp.statusBadge && (
+                          <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 cursor-default">
+                            {exp.statusBadge}
                           </span>
                         )}
                       </div>
@@ -182,6 +179,27 @@ export function ExperienceTimeline({ locale = "en" }: ExperienceTimelineProps) {
                   <p className="text-sm text-muted-foreground mt-3 mb-4 leading-relaxed">
                     {exp.summary}
                   </p>
+
+                  {exp.id === "amadeus" && (
+                    <div className="mb-4">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackEvent("pipeline_modal_open", { source: "experience_amadeus_card" }, locale);
+                          openPipelineModal();
+                        }}
+                        className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-sky-500/10 hover:from-indigo-500/20 hover:to-sky-500/20 border border-indigo-500/30 hover:border-indigo-500/50 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold flex flex-wrap items-center justify-between gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-xs hover:shadow-md cursor-pointer"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Layers className="h-4 w-4 text-indigo-500" />
+                          <span>{currentUi.pipelineVisualizer.buttonLabel}</span>
+                        </span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                          {locale === "fr" ? "-35% AWS · -50% manuel" : "-35% AWS · -50% manual"}
+                        </span>
+                      </button>
+                    </div>
+                  )}
 
                   <div className="space-y-2.5 my-4">
                     <span className="text-xs font-mono font-semibold uppercase tracking-wider text-foreground">

@@ -20,10 +20,13 @@ export interface Profile {
   subheadline: string;
   summary: string;
   location: string;
+  mobility: string;
   email: string;
-  phone: string;
+  phoneNote: string;
   availability: string;
+  contractFlexibility: string;
   workAuthorization: string;
+  relocationAuthorization: string;
   educationLevel: string;
   languages: {
     language: string;
@@ -60,11 +63,11 @@ export interface Project {
   title: string;
   tagline: string;
   category:
-    | "GenAI & Agentic AI"
-    | "MLOps & Systems"
-    | "Time-Series & Forecasting"
-    | "Applied Predictive Modeling"
-    | "Cybersecurity & Systems";
+    | "GenAI & RAG"
+    | "Quant ML & Deep RL"
+    | "Agentic AI"
+    | "Applied ML"
+    | "Cybersecurity & IDS";
   liveBadge?: string;
   metrics: ProjectMetric[];
   problem: string;
@@ -87,7 +90,9 @@ export interface Experience {
   company: string;
   location: string;
   period: string;
-  type: "Full-Time" | "Apprenticeship" | "Internship" | "Contract";
+  type: "Apprenticeship" | "Internship" | "Freelance" | "Entrepreneurial";
+  typeDetail?: string;
+  statusBadge?: string;
   summary: string;
   achievements: string[];
   technologies: string[];
@@ -114,6 +119,7 @@ export interface Certification {
   name: string;
   issuer: string;
   dateOrStatus: string;
+  verified: boolean;
   badgeUrl?: string;
   verifyUrl?: string;
 }
@@ -129,8 +135,7 @@ export interface RecruiterFastTrack {
   locationDetails: string;
   workRightsShort: string;
   workAuthorization: string;
-  salaryRangeShort: string;
-  salaryExpectation: string;
+  relocationNote: string;
   languagesShort: string;
   languages: string;
   topHighlights: {
@@ -147,15 +152,15 @@ export interface PipelineNode {
   tech: string;
   specs: string;
   role: string;
-  bottleneckPySpark?: string;
-  optimizationScala?: string;
+  baselineNote: string;
+  optimizedNote: string;
   icon: string;
 }
 
 export interface PipelineBenchmark {
   metric: string;
-  pysparkValue: string;
-  scalaValue: string;
+  baselineValue: string;
+  optimizedValue: string;
   improvement: string;
   detail: string;
 }

@@ -10,10 +10,11 @@ import { openCvPreviewModal } from "./cv-preview-modal";
 import { CV_TRACKS, getCvAsset } from "@/lib/cv";
 import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
+import { projectsData } from "@/data/projects";
+import { projectsDataFr } from "@/data/fr/projects";
 import {
   Search,
   Command,
-  ArrowRight,
   Sparkles,
   Zap,
   Layers,
@@ -21,18 +22,14 @@ import {
   GraduationCap,
   Terminal,
   Mail,
-  Phone,
   FileDown,
   Moon,
   Sun,
   Globe,
-  ExternalLink,
   Copy,
   Check,
   X,
   Rocket,
-  Shield,
-  Activity,
   CornerDownLeft,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
@@ -45,8 +42,20 @@ export const openCommandPalette = () => {
 
 interface CommandItem {
   id: string;
-  category: "Navigation" | "Interactive Demos" | "CV Tracks" | "Featured Projects" | "Quick Actions" | "Theme & Language";
-  categoryFr: "Navigation" | "Démos Interactives" | "CV Spécialisés" | "Projets Clés" | "Actions Rapides" | "Thème & Langue";
+  category:
+    | "Navigation"
+    | "Interactive Tools"
+    | "CV Tracks"
+    | "Projects"
+    | "Quick Actions"
+    | "Theme & Language";
+  categoryFr:
+    | "Navigation"
+    | "Outils interactifs"
+    | "Variantes CV"
+    | "Projets"
+    | "Actions rapides"
+    | "Thème & langue";
   title: string;
   titleFr: string;
   subtitle: string;
@@ -79,7 +88,6 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
     setMounted(true);
   }, []);
 
-  // Lock body scroll when palette is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -91,7 +99,6 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
     };
   }, [isOpen]);
 
-  // Global Keyboard Listener for Cmd+K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -116,7 +123,6 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
     };
   }, [isOpen]);
 
-  // Focus input when opened
   useEffect(() => {
     if (isOpen) {
       setQuery("");
@@ -144,13 +150,15 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
 
   const navigateTo = (hash: string) => {
     setIsOpen(false);
-    const target = locale === "fr" ? `/fr${hash}` : `/${hash}`;
-    if (window.location.pathname.startsWith("/fr") && locale === "fr") {
+    const target = locale === "fr" ? `/fr/${hash}` : `/${hash}`;
+    if (
+      (window.location.pathname.startsWith("/fr") && locale === "fr") ||
+      (!window.location.pathname.startsWith("/fr") && locale === "en")
+    ) {
+      window.history.replaceState(null, "", hash);
       const el = document.querySelector(hash);
       el?.scrollIntoView({ behavior: "smooth" });
-    } else if (!window.location.pathname.startsWith("/fr") && locale === "en") {
-      const el = document.querySelector(hash);
-      el?.scrollIntoView({ behavior: "smooth" });
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
     } else {
       router.push(target);
     }
@@ -158,50 +166,65 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
 
   const commandItems: CommandItem[] = useMemo(
     () => [
-      // ─── Interactive Demos & Tools ───
+      // ─── Interactive Tools ───
       {
         id: "recruiter-sheet",
-        category: "Interactive Demos",
-        categoryFr: "Démos Interactives",
-        title: "Fast-Track Recruiter Sheet (1-Min Read)",
-        titleFr: "Fiche Express Recruteur (Lecture 1 min)",
-        subtitle: "Contract terms, salary expectations, CDI availability & 1-click ATS summary",
-        subtitleFr: "Conditions CDI, rémunération, disponibilité immédiate et pitch Slack/ATS",
+        category: "Interactive Tools",
+        categoryFr: "Outils interactifs",
+        title: "Recruiter Brief (1-Min Summary)",
+        titleFr: "Fiche recruteur (1 min)",
+        subtitle: "Work auth (RECE France), availability, Amadeus outcomes & ATS/Slack pitch",
+        subtitleFr: "Droit au travail (RECE France), disponibilité, Amadeus et synthèse ATS/Slack",
         icon: <Zap className="h-4 w-4 text-emerald-500" />,
-        keywords: ["recruiter", "fiche", "hr", "ats", "salary", "contract", "cdi", "hire", "fast track"],
+        keywords: ["recruiter", "fiche", "hr", "ats", "contract", "cdi", "rece", "brief"],
         action: () => {
           setIsOpen(false);
           openRecruiterModal();
         },
-        shortcut: "⚡",
+        shortcut: "Brief",
       },
       {
         id: "pipeline-modal",
-        category: "Interactive Demos",
-        categoryFr: "Démos Interactives",
-        title: "Interactive Spark/Scala Pipeline Visualizer",
-        titleFr: "Visualiseur d'Architecture Spark & Scala",
-        subtitle: "Inspect AWS EMR data flow, Catalyst optimizations & 35% speedup",
-        subtitleFr: "Inspection interactive du cluster AWS EMR, Catalyst et gain de 35%",
+        category: "Interactive Tools",
+        categoryFr: "Outils interactifs",
+        title: "Amadeus Spark & Scala Pipeline Visualizer",
+        titleFr: "Schéma du pipeline Spark & Scala (Amadeus)",
+        subtitle: "AWS EMR & S3, 35% resource optimisation (AWS cost) & 50% manual effort reduction",
+        subtitleFr: "AWS EMR & S3, 35% optimisation ressources AWS et -50% effort manuel",
         icon: <Layers className="h-4 w-4 text-indigo-500" />,
         keywords: ["pipeline", "spark", "scala", "architecture", "visualizer", "amadeus", "emr", "aws"],
         action: () => {
           setIsOpen(false);
           openPipelineModal();
         },
-        shortcut: "⌘P",
       },
       {
         id: "terminal-cli",
-        category: "Interactive Demos",
-        categoryFr: "Démos Interactives",
-        title: "Interactive Developer Terminal",
-        titleFr: "Terminal Développeur Interactif",
-        subtitle: "Query production metrics via CLI (`curl -s /profile | jq .`)",
-        subtitleFr: "Interroger les métadonnées et métriques via CLI",
+        category: "Interactive Tools",
+        categoryFr: "Outils interactifs",
+        title: "Interactive CLI Summary",
+        titleFr: "Résumé CLI interactif",
+        subtitle: "Query profile, Amadeus outcomes, stack & education JSON",
+        subtitleFr: "Interroger le profil, Amadeus, la stack et les formations en JSON",
         icon: <Terminal className="h-4 w-4 text-amber-500" />,
-        keywords: ["terminal", "cli", "curl", "bash", "shell", "jq", "query"],
+        keywords: ["terminal", "cli", "curl", "json", "jq", "query"],
         action: () => navigateTo("#terminal"),
+      },
+      {
+        id: "preview-cv-modal",
+        category: "Interactive Tools",
+        categoryFr: "Outils interactifs",
+        title: "Preview CV & Role Variants",
+        titleFr: "Aperçu du CV & variantes",
+        subtitle: "View and download EN / FR flagship and role-specific PDFs",
+        subtitleFr: "Consulter et télécharger les CV PDF EN / FR et variantes métiers",
+        icon: <FileDown className="h-4 w-4 text-sky-500" />,
+        keywords: ["cv", "resume", "pdf", "preview", "ats", "download", "tracks"],
+        action: () => {
+          setIsOpen(false);
+          openCvPreviewModal(locale);
+        },
+        shortcut: "PDF",
       },
 
       // ─── Navigation ───
@@ -209,10 +232,10 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         id: "nav-projects",
         category: "Navigation",
         categoryFr: "Navigation",
-        title: "Go to Featured Projects",
-        titleFr: "Accéder aux Projets en Production",
-        subtitle: "Production ML, Time-Series Forecasting & Graph AI",
-        subtitleFr: "Systèmes ML en production, séries temporelles et IA graphe",
+        title: "Go to Projects",
+        titleFr: "Aller aux projets",
+        subtitle: "RAG (ANSSI/CNIL), Alpha Research, Ollama Swarm, RecSys & SNORT IDS",
+        subtitleFr: "RAG (ANSSI/CNIL), Alpha Research, Ollama Swarm, RecSys & SNORT IDS",
         icon: <Rocket className="h-4 w-4 text-indigo-500" />,
         keywords: ["projects", "projets", "work", "portfolio", "code"],
         action: () => navigateTo("#projects"),
@@ -221,36 +244,58 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         id: "nav-skills",
         category: "Navigation",
         categoryFr: "Navigation",
-        title: "Go to Skills & Architecture",
-        titleFr: "Accéder aux Compétences & Technologies",
-        subtitle: "Spark, Scala, Python, AWS EMR, Neo4j, Docker, CI/CD",
-        subtitleFr: "Compétences clés, certifications vérifiées et mobilité",
+        title: "Go to Skills & Certifications",
+        titleFr: "Aller aux compétences & certifications",
+        subtitle: "Spark, Scala, Python, AWS EMR/S3, Fortinet NSE 1-3, CEH v10, Neo4j",
+        subtitleFr: "Spark, Scala, Python, AWS EMR/S3, Fortinet NSE 1-3, CEH v10, Neo4j",
         icon: <Layers className="h-4 w-4 text-cyan-500" />,
         keywords: ["skills", "stack", "tools", "competences", "certifications"],
         action: () => navigateTo("#skills"),
       },
       {
-        id: "preview-cv-modal",
-        category: "Interactive Demos",
-        categoryFr: "Démos Interactives",
-        title: "Preview 1-Page ATS CV & Specialized Tracks",
-        titleFr: "Aperçu du CV ATS 1 Page & Profils Spécialisés",
-        subtitle: "Switch between General, DS & AI, Data Eng, Analytics, and Cybersecurity CVs",
-        subtitleFr: "Basculer entre Général, DS & IA, Data Eng, Analytics et Cybersécurité",
-        icon: <FileDown className="h-4 w-4 text-sky-500" />,
-        keywords: ["cv", "resume", "pdf", "preview", "ats", "download", "tracks", "cybersecurity", "data engineer", "data analyst"],
-        action: () => {
-          setIsOpen(false);
-          openCvPreviewModal(locale);
-        },
-        shortcut: "PDF",
+        id: "nav-experience",
+        category: "Navigation",
+        categoryFr: "Navigation",
+        title: "Go to Work Experience",
+        titleFr: "Aller à l'expérience professionnelle",
+        subtitle: "Mercor, Independent PropTech Venture, Amadeus & Jungleworks",
+        subtitleFr: "Mercor, Projet PropTech Indépendant, Amadeus & Jungleworks",
+        icon: <Briefcase className="h-4 w-4 text-violet-500" />,
+        keywords: ["experience", "amadeus", "jungleworks", "mercor", "proptech", "work", "parcours"],
+        action: () => navigateTo("#experience"),
       },
+      {
+        id: "nav-education",
+        category: "Navigation",
+        categoryFr: "Navigation",
+        title: "Go to Education & FLE",
+        titleFr: "Aller à la formation & FLE",
+        subtitle: "DSTI Applied MSc, Northumbria BSc, MDIS Diplomas & FLE",
+        subtitleFr: "Applied MSc DSTI, BSc Northumbria, MDIS & FLE",
+        icon: <GraduationCap className="h-4 w-4 text-sky-500" />,
+        keywords: ["education", "degrees", "formation", "dsti", "northumbria", "mdis", "fle"],
+        action: () => navigateTo("#education"),
+      },
+      {
+        id: "nav-contact",
+        category: "Navigation",
+        categoryFr: "Navigation",
+        title: "Go to Contact",
+        titleFr: "Aller au contact",
+        subtitle: "Email, click-to-reveal phone, LinkedIn & GitHub",
+        subtitleFr: "E-mail, téléphone à afficher, LinkedIn & GitHub",
+        icon: <Mail className="h-4 w-4 text-pink-500" />,
+        keywords: ["contact", "hire", "recruter", "email", "phone", "entretien"],
+        action: () => navigateTo("#contact"),
+      },
+
+      // ─── CV Tracks ───
       ...CV_TRACKS.filter((t) => t.id !== "flagship").map((track) => ({
         id: `cv-track-${track.id}`,
         category: "CV Tracks" as const,
-        categoryFr: "CV Spécialisés" as const,
-        title: `CV Track: ${track.labelEn} (FR / EN France / Global ATS)`,
-        titleFr: `CV Spécialisé : ${track.labelFr} (FR / EN France / Global ATS)`,
+        categoryFr: "Variantes CV" as const,
+        title: `CV Track: ${track.labelEn}`,
+        titleFr: `CV : ${track.labelFr}`,
         subtitle: track.roleHintEn,
         subtitleFr: track.roleHintFr,
         icon: <FileDown className="h-4 w-4 text-emerald-500" />,
@@ -260,126 +305,37 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
           openCvPreviewModal(locale, track.id);
         },
       })),
-      {
-        id: "nav-experience",
-        category: "Navigation",
-        categoryFr: "Navigation",
-        title: "Go to Work Experience",
-        titleFr: "Accéder à l'Expérience Professionnelle",
-        subtitle: "Mercor, PropTech Sabbatical, Amadeus (Spark/Scala) & Jungleworks",
-        subtitleFr: "Mercor, Projet PropTech (Sabbatique), Amadeus (Spark/Scala) & Jungleworks",
-        icon: <Briefcase className="h-4 w-4 text-violet-500" />,
-        keywords: ["experience", "amadeus", "jungleworks", "mercor", "proptech", "work", "career", "parcours"],
-        action: () => navigateTo("#experience"),
-      },
-      {
-        id: "nav-education",
-        category: "Navigation",
-        categoryFr: "Navigation",
-        title: "Go to Education & French FLE",
-        titleFr: "Accéder à la Formation & FLE",
-        subtitle: "DSTI MSc Bac+5 (Summa Cum Laude, Rank 1) + Northumbria BSc + MDIS + FLE",
-        subtitleFr: "DSTI MSc Bac+5 (Summa Cum Laude, Major) + Northumbria BSc + MDIS + FLE",
-        icon: <GraduationCap className="h-4 w-4 text-sky-500" />,
-        keywords: ["education", "degrees", "formation", "dsti", "bac+5", "northumbria", "mdis", "fle"],
-        action: () => navigateTo("#education"),
-      },
-      {
-        id: "nav-contact",
-        category: "Navigation",
-        categoryFr: "Navigation",
-        title: "Go to Contact & Direct Recruitment",
-        titleFr: "Accéder au Contact & Recrutement Direct",
-        subtitle: "Direct email, phone, LinkedIn & scheduling",
-        subtitleFr: "E-mail direct, téléphone France, LinkedIn et prise de rendez-vous",
-        icon: <Mail className="h-4 w-4 text-pink-500" />,
-        keywords: ["contact", "hire", "recruter", "email", "phone", "entretien"],
-        action: () => navigateTo("#contact"),
-      },
 
-      // ─── Featured Projects Direct Links ───
-      {
-        id: "project-swarm",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "Autonomous Multi-Agent Recruiter Swarm",
-        titleFr: "Autonomous Multi-Agent Recruiter Swarm",
-        subtitle: "Local Ollama multi-agent Python + Playwright HITL pipeline",
-        subtitleFr: "Système multi-agents local Python, Ollama, SQLite & Playwright HITL",
-        icon: <Sparkles className="h-4 w-4 text-emerald-400" />,
-        keywords: ["swarm", "agent", "ollama", "playwright", "hitl", "ai"],
-        action: () => navigateTo("#projects"),
-      },
-      {
-        id: "project-rag",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "French Security & Compliance RAG (ANSSI / CNIL)",
-        titleFr: "Assistant RAG Sécurité (ANSSI / CNIL)",
-        subtitle: "FastAPI, pgvector, BM25+RRF hybrid RAG (hit@5=0.78, MRR=0.80, 92% faithfulness)",
-        subtitleFr: "FastAPI, pgvector, BM25+RRF (hit@5=0,78, MRR=0,80, 92% fidélité)",
-        icon: <Shield className="h-4 w-4 text-indigo-400" />,
-        keywords: ["rag", "anssi", "cnil", "pgvector", "fastapi", "genai", "security"],
-        action: () => navigateTo("#projects"),
-      },
-      {
-        id: "project-airline",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "Airline Demand Forecasting & Distributed ML (Amadeus)",
-        titleFr: "Prévision de Demande Aérienne & ML Distribué (Amadeus)",
-        subtitle: "AWS EMR, Spark/Scala (-35% ETL latency, -50% CI/CD ops, 300+ PNR attributes)",
-        subtitleFr: "AWS EMR, Spark/Scala (-35% latence ETL, -50% ops CI/CD, 300+ attributs PNR)",
-        icon: <Activity className="h-4 w-4 text-indigo-400" />,
-        keywords: ["airline", "amadeus", "demand", "forecasting", "flight", "scala", "spark"],
-        action: () => navigateTo("#projects"),
-      },
-      {
-        id: "project-financial",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "Financial Time-Series, RL (PPO) & Alpha Platform",
-        titleFr: "Moteur Séries Temporelles, RL (PPO) & Alpha",
-        subtitle: "73+ alpha features, XGBoost / LSTM / PPO, purged walk-forward CV, MLflow",
-        subtitleFr: "73+ indicateurs alpha, XGBoost / LSTM / PPO, walk-forward CV purgée, MLflow",
-        icon: <Sparkles className="h-4 w-4 text-amber-400" />,
-        keywords: ["finance", "quant", "alpha", "mt5", "ppo", "lstm", "xgboost", "mlflow"],
-        action: () => navigateTo("#projects"),
-      },
-      {
-        id: "project-recsys",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "Book Rating Prediction & RecSys Pipeline",
-        titleFr: "Prédiction Notes Livres & RecSys ML",
-        subtitle: "10,000+ records (LightGBM, CatBoost, MSE/RMSE), Optuna & TreeSHAP",
-        subtitleFr: "10 000+ enregistrements (LightGBM, CatBoost, MSE/RMSE), Optuna & TreeSHAP",
-        icon: <Layers className="h-4 w-4 text-cyan-400" />,
-        keywords: ["recsys", "book", "recommendation", "lightgbm", "catboost", "shap", "optuna"],
-        action: () => navigateTo("#projects"),
-      },
-      {
-        id: "project-ids",
-        category: "Featured Projects",
-        categoryFr: "Projets Clés",
-        title: "SNORT Network IDS & Telemetry Optimization",
-        titleFr: "Optimisation SNORT IDS & Télémétrie Réseau",
-        subtitle: "~20% fewer false alerts across TCP/IP, UDP & ICMP (Wireshark / Nessus)",
-        subtitleFr: "~20% de faux positifs en moins sur TCP/IP, UDP & ICMP (Wireshark / Nessus)",
-        icon: <Shield className="h-4 w-4 text-emerald-400" />,
-        keywords: ["snort", "ids", "security", "network", "cybersecurity", "wireshark", "nessus"],
-        action: () => navigateTo("#projects"),
-      },
+      // ─── Projects (Pulled Dynamically from data/projects.ts & data/fr/projects.ts) ───
+      ...projectsData.map((proj, idx) => {
+        const projFr = projectsDataFr[idx] ?? proj;
+        return {
+          id: `project-${proj.id}`,
+          category: "Projects" as const,
+          categoryFr: "Projets" as const,
+          title: proj.title,
+          titleFr: projFr.title,
+          subtitle: proj.techStack.join(" · "),
+          subtitleFr: projFr.techStack.join(" · "),
+          icon: <Sparkles className="h-4 w-4 text-indigo-400" />,
+          keywords: [
+            proj.id,
+            proj.category.toLowerCase(),
+            ...proj.techStack.map((t) => t.toLowerCase()),
+          ],
+          action: () => navigateTo("#projects"),
+        };
+      }),
 
-      // ─── Quick Actions & Communication ───
+      // ─── Quick Actions ───
       {
         id: "action-download-cv",
         category: "Quick Actions",
-        categoryFr: "Actions Rapides",
-        title: "Download Full CV (PDF)",
-        titleFr: "Télécharger le CV Complet (PDF)",
-        subtitle: `${getCvAsset("en").filename} (A4 Executive 1-Page)`,
-        subtitleFr: `${getCvAsset("fr").filename} (Format A4 Synthétique 1-Page)`,
+        categoryFr: "Actions rapides",
+        title: "Download Flagship CV (PDF)",
+        titleFr: "Télécharger le CV principal (PDF)",
+        subtitle: getCvAsset("en").filename,
+        subtitleFr: getCvAsset("fr").filename,
         icon: <FileDown className="h-4 w-4 text-indigo-500" />,
         keywords: ["cv", "resume", "pdf", "download", "telecharger"],
         action: () => {
@@ -395,94 +351,89 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
       {
         id: "action-copy-email",
         category: "Quick Actions",
-        categoryFr: "Actions Rapides",
+        categoryFr: "Actions rapides",
         title: `Copy Email (${currentProfile.email})`,
         titleFr: `Copier l'e-mail (${currentProfile.email})`,
-        subtitle: "Direct primary recruitment channel (< 24h response time)",
-        subtitleFr: "Canal direct prioritaire (réponse garantie sous 24h)",
-        icon: copiedText === "email" ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4 text-indigo-400" />,
+        subtitle: "Primary contact channel",
+        subtitleFr: "Canal de contact principal",
+        icon:
+          copiedText === "email" ? (
+            <Check className="h-4 w-4 text-emerald-500" />
+          ) : (
+            <Copy className="h-4 w-4 text-indigo-400" />
+          ),
         keywords: ["email", "copy", "copier", "mail", "contact"],
         action: () => copyToClipboard(currentProfile.email, "email"),
       },
       {
-        id: "action-copy-phone",
-        category: "Quick Actions",
-        categoryFr: "Actions Rapides",
-        title: `Copy Phone (${currentProfile.phone})`,
-        titleFr: `Copier le téléphone (${currentProfile.phone})`,
-        subtitle: "Direct French mobile line for recruiter phone screens",
-        subtitleFr: "Ligne directe mobile France pour préqualifications téléphoniques",
-        icon: copiedText === "phone" ? <Check className="h-4 w-4 text-emerald-500" /> : <Phone className="h-4 w-4 text-emerald-400" />,
-        keywords: ["phone", "telephone", "call", "mobile", "copy"],
-        action: () => copyToClipboard(currentProfile.phone, "phone"),
-      },
-      {
         id: "action-linkedin",
         category: "Quick Actions",
-        categoryFr: "Actions Rapides",
+        categoryFr: "Actions rapides",
         title: "Open LinkedIn Profile",
-        titleFr: "Ouvrir le Profil LinkedIn",
+        titleFr: "Ouvrir LinkedIn",
         subtitle: "linkedin.com/in/aritra-mondal-66702021",
-        subtitleFr: "Profil professionnel vérifié et recommandations",
+        subtitleFr: "linkedin.com/in/aritra-mondal-66702021",
         icon: <Linkedin className="h-4 w-4 text-sky-500" />,
         keywords: ["linkedin", "social", "profile"],
         action: () => {
           setIsOpen(false);
-          window.open("https://www.linkedin.com/in/aritra-mondal-66702021", "_blank");
+          window.open("https://www.linkedin.com/in/aritra-mondal-66702021", "_blank", "noopener,noreferrer");
         },
       },
       {
         id: "action-github",
         category: "Quick Actions",
-        categoryFr: "Actions Rapides",
+        categoryFr: "Actions rapides",
         title: "Open GitHub Profile",
-        titleFr: "Ouvrir le Profil GitHub",
+        titleFr: "Ouvrir GitHub",
         subtitle: "github.com/aritra-mondal-ds",
-        subtitleFr: "Dépôts open-source, pipelines et architectures de code",
+        subtitleFr: "github.com/aritra-mondal-ds",
         icon: <Github className="h-4 w-4 text-muted-foreground" />,
         keywords: ["github", "git", "code", "repos"],
         action: () => {
           setIsOpen(false);
-          window.open("https://github.com/aritra-mondal-ds", "_blank");
+          window.open("https://github.com/aritra-mondal-ds", "_blank", "noopener,noreferrer");
         },
       },
 
-      // ─── Theme & Language ───
+      // ─── Theme & Language (Preserves Deep-Link Hash) ───
       {
         id: "toggle-language",
         category: "Theme & Language",
-        categoryFr: "Thème & Langue",
-        title: locale === "fr" ? "Switch to English Version" : "Passer en Français",
-        titleFr: locale === "fr" ? "Switch to English Version" : "Passer en Français",
-        subtitle: locale === "fr" ? "Read English version of portfolio" : "Consulter la version française avec signaux recruteurs",
-        subtitleFr: locale === "fr" ? "Read English version of portfolio" : "Consulter la version française avec signaux recruteurs",
+        categoryFr: "Thème & langue",
+        title: locale === "fr" ? "Switch to English" : "Passer en Français",
+        titleFr: locale === "fr" ? "Switch to English" : "Passer en Français",
+        subtitle:
+          locale === "fr"
+            ? "Preserves the current section anchor"
+            : "Conserve l'ancre de section courante",
+        subtitleFr:
+          locale === "fr"
+            ? "Preserves the current section anchor"
+            : "Conserve l'ancre de section courante",
         icon: <Globe className="h-4 w-4 text-indigo-400" />,
         keywords: ["language", "langue", "french", "english", "traduire", "switch"],
         action: () => {
           setIsOpen(false);
-          if (typeof window !== "undefined") {
-            if (window.location.hash) {
-              window.history.replaceState(null, "", window.location.pathname);
-            }
-            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-          }
-          if (locale === "fr") {
-            router.push("/");
-          } else {
-            router.push("/fr/");
-          }
+          const hash = typeof window !== "undefined" ? window.location.hash : "";
+          router.push(locale === "fr" ? `/${hash}` : `/fr/${hash}`);
         },
         shortcut: locale === "fr" ? "EN" : "FR",
       },
       {
         id: "toggle-theme",
         category: "Theme & Language",
-        categoryFr: "Thème & Langue",
+        categoryFr: "Thème & langue",
         title: theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
-        titleFr: theme === "dark" ? "Activer le Mode Clair" : "Activer le Mode Sombre",
-        subtitle: theme === "dark" ? "High-contrast clean light theme" : "Cinematic developer dark palette",
-        subtitleFr: theme === "dark" ? "Thème clair épuré à fort contraste" : "Palette sombre cinématographique",
-        icon: theme === "dark" ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-indigo-400" />,
+        titleFr: theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre",
+        subtitle: theme === "dark" ? "Light appearance" : "Dark appearance",
+        subtitleFr: theme === "dark" ? "Thème clair" : "Thème sombre",
+        icon:
+          theme === "dark" ? (
+            <Sun className="h-4 w-4 text-amber-400" />
+          ) : (
+            <Moon className="h-4 w-4 text-indigo-400" />
+          ),
         keywords: ["theme", "dark", "light", "sombre", "clair", "mode"],
         action: () => {
           setTheme(theme === "dark" ? "light" : "dark");
@@ -490,47 +441,55 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         },
       },
     ],
-    [locale, currentProfile, theme, setTheme, router]
+    [locale, currentProfile, theme, setTheme, router, copiedText]
   );
 
-  // Filter commands by query
   const filteredCommands = useMemo(() => {
     if (!query.trim()) return commandItems;
     const cleanQuery = query.toLowerCase().trim();
 
     return commandItems.filter((item) => {
-      const matchTitle = (locale === "fr" ? item.titleFr : item.title).toLowerCase().includes(cleanQuery);
-      const matchSub = (locale === "fr" ? item.subtitleFr : item.subtitle).toLowerCase().includes(cleanQuery);
-      const matchCategory = (locale === "fr" ? item.categoryFr : item.category).toLowerCase().includes(cleanQuery);
-      const matchKeywords = item.keywords.some((kw) => kw.toLowerCase().includes(cleanQuery));
+      const matchTitle = (locale === "fr" ? item.titleFr : item.title)
+        .toLowerCase()
+        .includes(cleanQuery);
+      const matchSub = (locale === "fr" ? item.subtitleFr : item.subtitle)
+        .toLowerCase()
+        .includes(cleanQuery);
+      const matchCategory = (locale === "fr" ? item.categoryFr : item.category)
+        .toLowerCase()
+        .includes(cleanQuery);
+      const matchKeywords = item.keywords.some((kw) =>
+        kw.toLowerCase().includes(cleanQuery)
+      );
 
       return matchTitle || matchSub || matchCategory || matchKeywords;
     });
   }, [query, commandItems, locale]);
 
-  // Keep selectedIndex in bounds
   useEffect(() => {
     setSelectedIndex(0);
   }, [query]);
 
-  // Keyboard navigation within the palette
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredCommands.length));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length));
+      setSelectedIndex(
+        (prev) => (prev - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length)
+      );
     } else if (e.key === "Enter" && filteredCommands.length > 0) {
       e.preventDefault();
       filteredCommands[selectedIndex]?.action();
     }
   };
 
-  // Scroll active item into view
   useEffect(() => {
     if (listRef.current) {
-      const activeEl = listRef.current.querySelector(`[data-index="${selectedIndex}"]`) as HTMLElement;
+      const activeEl = listRef.current.querySelector(
+        `[data-index="${selectedIndex}"]`
+      ) as HTMLElement;
       if (activeEl) {
         activeEl.scrollIntoView({ block: "nearest" });
       }
@@ -543,21 +502,18 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={locale === "fr" ? "Palette de commandes globale" : "Global Command Palette"}
+      aria-label={locale === "fr" ? "Palette de commandes" : "Command Palette"}
       className="fixed inset-0 z-[9999] flex items-start justify-center pt-16 sm:pt-24 px-4 overflow-y-auto"
     >
-      {/* Backdrop */}
       <div
         onClick={() => setIsOpen(false)}
         className="fixed inset-0 bg-black/70 dark:bg-black/85 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
       />
 
-      {/* Palette Modal */}
       <div
         onKeyDown={handleKeyDown}
         className="relative w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0f141c] text-zinc-900 dark:text-zinc-100 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col my-4 z-10"
       >
-        {/* Search Input Bar */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60">
           <Search className="h-5 w-5 text-indigo-500 shrink-0" />
           <input
@@ -567,8 +523,8 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               locale === "fr"
-                ? "Tapez une commande ou recherchez (ex: projects, spark, amadeus, cv)..."
-                : "Type a command or search (e.g. projects, spark, amadeus, cv)..."
+                ? "Rechercher (ex : projects, spark, amadeus, cv)..."
+                : "Search (e.g. projects, spark, amadeus, cv)..."
             }
             className="flex-1 bg-transparent text-sm sm:text-base outline-none placeholder:text-muted-foreground font-sans text-zinc-900 dark:text-zinc-100"
           />
@@ -585,14 +541,14 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
           </kbd>
         </div>
 
-        {/* Results List */}
         <div ref={listRef} className="max-h-[380px] overflow-y-auto p-2 scrollbar-thin">
           {filteredCommands.length === 0 ? (
             <div className="py-12 text-center text-sm text-muted-foreground font-mono">
               <Command className="h-8 w-8 mx-auto mb-3 opacity-40" />
-              <p>{locale === "fr" ? "Aucune commande trouvée pour cette recherche." : "No matching commands found."}</p>
-              <p className="text-xs text-muted-foreground/70 mt-1">
-                {locale === "fr" ? "Essayez « projects », « spark », « cv » ou « contact »" : "Try searching 'projects', 'spark', 'cv', or 'contact'"}
+              <p>
+                {locale === "fr"
+                  ? "Aucune commande trouvée."
+                  : "No matching commands found."}
               </p>
             </div>
           ) : (
@@ -631,7 +587,7 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
                             {title}
                           </span>
                           <span
-                            className={`text-[10px] font-mono px-1.5 py-0.2 rounded border ${
+                            className={`text-[10px] font-mono px-1.5 py-0.2 rounded border shrink-0 ${
                               isSelected
                                 ? "bg-white/15 text-white/90 border-white/20"
                                 : "bg-zinc-100 dark:bg-zinc-800 text-muted-foreground border-zinc-200 dark:border-zinc-700"
@@ -675,7 +631,6 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
           )}
         </div>
 
-        {/* Footer shortcuts */}
         <div className="px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/60 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5">
@@ -689,14 +644,10 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span>{locale === "fr" ? "Scale-up Palette" : "Scale-up Palette"}</span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
+          <span className="text-muted-foreground">⌘K</span>
         </div>
       </div>
     </div>,
     document.body
   );
 }
-

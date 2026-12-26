@@ -65,16 +65,16 @@ export function Hero({ locale = "en" }: HeroProps) {
             trackEvent("recruiter_modal_open", { source: "hero_availability_pill" }, locale);
             openRecruiterModal();
           }}
-          className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-medium hover:bg-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-sm mb-6"
-          title={locale === "fr" ? "Ouvrir la fiche express recruteur" : "Open executive recruiter synthesis"}
+          className="group inline-flex flex-wrap items-center gap-x-2 gap-y-1.5 max-w-full text-left px-3.5 py-2 sm:py-1.5 rounded-2xl sm:rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-medium hover:bg-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-sm mb-6"
+          title={locale === "fr" ? "Ouvrir la fiche recruteur" : "Open recruiter brief"}
         >
-          <span className="relative flex h-2 w-2">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>{currentUi.hero.badge}</span>
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-white transition-all ml-1">
-            {locale === "fr" ? "Fiche Recruteur ⚡" : "Fast-Track ⚡"}
+          <span className="leading-snug">{currentUi.hero.badge}</span>
+          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 group-hover:bg-emerald-500 group-hover:text-white transition-all whitespace-nowrap shrink-0">
+            {locale === "fr" ? "Fiche recruteur ⚡" : "Recruiter Brief ⚡"}
           </span>
         </button>
 
@@ -90,25 +90,7 @@ export function Hero({ locale = "en" }: HeroProps) {
             </h1>
 
             <p className="text-lg sm:text-xl text-muted-foreground font-normal leading-relaxed">
-              {locale === "fr" ? (
-                <>
-                  Bonjour, je suis{" "}
-                  <span className="font-semibold text-foreground">{currentProfile.name}</span>. Data Scientist avec une expérience de production chez{" "}
-                  <span className="text-foreground font-medium underline decoration-indigo-400/50 underline-offset-4">
-                    Amadeus
-                  </span>{" "}
-                  et titulaire d&apos;un Applied MSc en Data Science & IA (Summa Cum Laude / Major, Bac+5). Je conçois des modèles prédictifs scalables, des pipelines Spark/Scala sur AWS et des systèmes RAG/agents.
-                </>
-              ) : (
-                <>
-                  Hi, I&apos;m{" "}
-                  <span className="font-semibold text-foreground">{currentProfile.name}</span>. Data Scientist with production experience at{" "}
-                  <span className="text-foreground font-medium underline decoration-indigo-400/50 underline-offset-4">
-                    Amadeus
-                  </span>{" "}
-                  and an Applied MSc in Data Science & AI (Summa Cum Laude / Rank 1, Bac+5). I build scalable predictive models, distributed Spark/Scala pipelines, and hybrid RAG/agentic systems.
-                </>
-              )}
+              {currentProfile.subheadline}
             </p>
           </div>
 
@@ -258,11 +240,11 @@ export function Hero({ locale = "en" }: HeroProps) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 bg-card/50 border border-emerald-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               title={
                 locale === "fr"
-                  ? "Consulter les 4 CV spécialisés (DS/IA, Data Eng, Data Analytics, Cybersécurité)"
+                  ? "Consulter les 4 variantes CV (DS/IA, Data Eng, Data Analytics, Cybersécurité)"
                   : "Browse 4 role-specific CVs (DS & AI, Data Eng, Data Analytics, Cybersecurity)"
               }
             >
-              <span>{locale === "fr" ? "4 CV Spécialisés (DS / DE / DA / Cyber)" : "4 Specialized CVs"}</span>
+              <span>{locale === "fr" ? "4 CV ciblés (DS / DE / DA / Cyber)" : "4 Specialized CVs"}</span>
             </button>
 
             <a

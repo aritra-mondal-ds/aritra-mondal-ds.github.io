@@ -45,7 +45,7 @@ export function PipelineVisualizerModal({
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [archMode, setArchMode] = useState<"scala" | "pyspark">("scala");
-  const [selectedNodeId, setSelectedNodeId] = useState<string>("scala-catalyst");
+  const [selectedNodeId, setSelectedNodeId] = useState<string>("resource-optimisation");
 
   useEffect(() => {
     setMounted(true);
@@ -184,7 +184,7 @@ export function PipelineVisualizerModal({
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/30">
                 <AlertTriangle className="h-3.5 w-3.5" />
-                <span>{locale === "fr" ? "Goulot IPC Python-JVM" : "Python-JVM IPC Overhead"}</span>
+                <span>{locale === "fr" ? "Allocation & étapes manuelles initiales" : "Baseline allocation & manual steps"}</span>
               </span>
             )}
           </div>
@@ -201,7 +201,7 @@ export function PipelineVisualizerModal({
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 relative">
             {currentNodes.map((node, idx) => {
               const isSelected = selectedNodeId === node.id;
-              const isSpeedupCore = node.id === "scala-catalyst";
+              const isCostCore = node.id === "resource-optimisation";
 
               return (
                 <button
@@ -231,9 +231,9 @@ export function PipelineVisualizerModal({
                     </div>
                   </div>
 
-                  {isSpeedupCore && archMode === "scala" && (
+                  {isCostCore && archMode === "scala" && (
                     <span className="mt-2 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 inline-block text-center">
-                      -35% Latency Core
+                      {locale === "fr" ? "-35% coûts AWS" : "-35% AWS cost"}
                     </span>
                   )}
                 </button>
@@ -295,7 +295,7 @@ export function PipelineVisualizerModal({
                     <span>{currentUi.pipelineVisualizer.bottleneckLabel}</span>
                   </div>
                   <p className="text-zinc-300 leading-relaxed font-sans text-xs">
-                    {selectedNode.bottleneckPySpark}
+                    {selectedNode.baselineNote}
                   </p>
                 </div>
               ) : (
@@ -305,7 +305,7 @@ export function PipelineVisualizerModal({
                     <span>{currentUi.pipelineVisualizer.optimizationLabel}</span>
                   </div>
                   <p className="text-zinc-300 leading-relaxed font-sans text-xs">
-                    {selectedNode.optimizationScala}
+                    {selectedNode.optimizedNote}
                   </p>
                 </div>
               )}
@@ -343,10 +343,10 @@ export function PipelineVisualizerModal({
                       </div>
                     </td>
                     <td className="py-3 px-4 text-amber-400/90 whitespace-nowrap">
-                      {bm.pysparkValue}
+                      {bm.baselineValue}
                     </td>
                     <td className="py-3 px-4 text-emerald-400 font-bold whitespace-nowrap">
-                      {bm.scalaValue}
+                      {bm.optimizedValue}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-bold text-[11px]">
@@ -364,7 +364,7 @@ export function PipelineVisualizerModal({
         {/* Footer */}
         <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
           <span className="text-[11px] font-mono text-zinc-400">
-            Amadeus Production Engineering · Spark Catalyst & Scala
+            Amadeus · Apache Spark, PySpark, Scala, AWS EMR &amp; S3, Jenkins
           </span>
 
           <button

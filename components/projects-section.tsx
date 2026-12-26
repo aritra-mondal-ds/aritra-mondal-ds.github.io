@@ -20,13 +20,13 @@ export function ProjectsSection({ locale = "en" }: ProjectsSectionProps) {
   const allCategoryLabel = currentUi.projects.filterAll;
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
+  const categoryKeys = Array.from(new Set(currentProjects.map((p) => p.category)));
   const categories = [
     { key: "ALL", label: allCategoryLabel },
-    { key: "GenAI & Agentic AI", label: currentUi.projects.categories["GenAI & Agentic AI"] },
-    { key: "MLOps & Systems", label: currentUi.projects.categories["MLOps & Systems"] },
-    { key: "Time-Series & Forecasting", label: currentUi.projects.categories["Time-Series & Forecasting"] },
-    { key: "Applied Predictive Modeling", label: currentUi.projects.categories["Applied Predictive Modeling"] },
-    { key: "Cybersecurity & Systems", label: currentUi.projects.categories["Cybersecurity & Systems"] },
+    ...categoryKeys.map((key) => ({
+      key,
+      label: currentUi.projects.categories[key] || key,
+    })),
   ];
 
   const filteredProjects =
@@ -71,7 +71,7 @@ export function ProjectsSection({ locale = "en" }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* 4-Card Showcase Grid */}
+        {/* 2-Column Verified Projects Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {filteredProjects.map((project, idx) => (
             <ProjectCard

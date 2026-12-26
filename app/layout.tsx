@@ -13,18 +13,16 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aritra-mondal-ds.github.io"),
-  title: "Aritra Mondal | Data Scientist & Machine Learning Engineer (France)",
+  title: "Aritra Mondal | Data Science, AI & Data Engineering (France)",
   description:
-    "Data Scientist with production experience at Amadeus and an Applied MSc in Data Science & AI (Summa Cum Laude / Rank 1, Bac+5). Based in Biarritz (64200) — mobile Paris, Nouvelle-Aquitaine, France & Remote.",
+    "Data Scientist with 14 months at Amadeus (Nice) and an Applied MSc in Data Science & AI from DSTI (Summa Cum Laude / First Class). Based in Bayonne–Biarritz Area, France — mobile across France & Europe.",
   keywords: [
     "Data Scientist France",
-    "Data Scientist Biarritz",
-    "Data Scientist Paris",
-    "Machine Learning Engineer France",
-    "Data Engineer Spark Scala",
-    "Amadeus Data Science",
-    "GenAI RAG FastAPI pgvector",
-    "Cybersecurity SNORT IDS",
+    "Data Science AI France",
+    "Data Engineering Spark Scala",
+    "Amadeus Data Scientist",
+    "French RAG FastAPI pgvector",
+    "SNORT IDS",
     "Aritra Mondal",
   ],
   authors: [{ name: "Aritra Mondal", url: "https://github.com/aritra-mondal-ds" }],
@@ -39,17 +37,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_FR",
-    url: "https://aritra-mondal-ds.github.io",
-    title: "Aritra Mondal | Data Scientist & ML Systems Engineer",
+    url: "https://aritra-mondal-ds.github.io/",
+    title: "Aritra Mondal | Data Science, AI & Data Engineering",
     description:
-      "Production ML pipelines (Spark/Scala/AWS), time-series forecasting, and predictive modeling. Based in France.",
+      "Data Scientist (Amadeus, 14 months) building Spark/Scala pipelines on AWS, hybrid RAG services, and predictive ML models. Based in Bayonne–Biarritz Area, France.",
     siteName: "Aritra Mondal Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aritra Mondal | Data Scientist & ML Systems Engineer",
+    title: "Aritra Mondal | Data Science, AI & Data Engineering",
     description:
-      "Data Scientist with Amadeus production experience and MSc in AI (Summa Cum Laude, Bac+5).",
+      "Data Scientist with Amadeus experience and DSTI Applied MSc (Summa Cum Laude / First Class). Available immediately (no notice period).",
   },
   robots: {
     index: true,
