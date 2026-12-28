@@ -115,9 +115,7 @@ export const projectsDataFr: Project[] = [
     businessImpact:
       "Illustre une démarche rigoureuse de fusion de variables et d'optimisation bayésienne pour les cas d'usage de recommandation et de prédiction de notes.",
     techStack: ["Python", "LightGBM", "CatBoost", "Scikit-learn", "Optuna"],
-    links: {
-      github: "https://github.com/aritra-mondal-ds/BooksRatingPredictionModel",
-    },
+    links: {},
     featured: true,
   },
   {

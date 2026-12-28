@@ -34,3 +34,8 @@ next-env.d.ts
 Resume_MONDAL_Aritra/
 Resume_MONDAL_Aritra*/
 *.log
+
+# local agent tooling & workspace instructions
+.agents/
+GEMINI.md
+AGENTS.md

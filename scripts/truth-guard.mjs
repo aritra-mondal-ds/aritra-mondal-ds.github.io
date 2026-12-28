@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -174,7 +175,25 @@ function scanPdfMetadata(publicDir) {
   return violations;
 }
 
-const filesToScan = [...new Set(SCAN_TARGETS.flatMap(walkFiles))].sort();
+function getTrackedRootMarkdownFiles() {
+  try {
+    const out = execFileSync("git", ["ls-files", "--", "*.md"], {
+      cwd: ROOT,
+      encoding: "utf8",
+    });
+    return out
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((rel) => rel && !rel.includes("/") && fs.existsSync(path.join(ROOT, rel)))
+      .map((rel) => path.join(ROOT, rel));
+  } catch {
+    return [];
+  }
+}
+
+const filesToScan = [
+  ...new Set([...SCAN_TARGETS.flatMap(walkFiles), ...getTrackedRootMarkdownFiles()]),
+].sort();
 const violations = [];
 
 for (const filePath of filesToScan) {

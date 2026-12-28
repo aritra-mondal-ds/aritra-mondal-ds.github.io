@@ -115,9 +115,7 @@ export const projectsData: Project[] = [
     businessImpact:
       "Demonstrates systematic feature blending and Bayesian hyperparameter tuning for recommendation and rating prediction tasks.",
     techStack: ["Python", "LightGBM", "CatBoost", "Scikit-learn", "Optuna"],
-    links: {
-      github: "https://github.com/aritra-mondal-ds/BooksRatingPredictionModel",
-    },
+    links: {},
     featured: true,
   },
   {
