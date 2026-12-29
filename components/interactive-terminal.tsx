@@ -9,7 +9,7 @@ import { skillCategories, certificationsData } from "@/data/skills";
 import { skillCategoriesFr, certificationsDataFr } from "@/data/fr/skills";
 import { uiEn } from "@/data/en/ui";
 import { uiFr } from "@/data/fr/ui";
-import { Terminal, Copy, Check, Play } from "lucide-react";
+import { Terminal, Copy, Check, Play, ChevronDown, ChevronUp } from "lucide-react";
 import { getTelemetrySnapshot, trackEvent } from "@/lib/telemetry";
 
 interface InteractiveTerminalProps {
@@ -17,17 +17,19 @@ interface InteractiveTerminalProps {
 }
 
 export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps) {
+  const [isOpen, setIsOpen] = useState(false);
   const [activeCommand, setActiveCommand] = useState<string>("curl -s /profile | jq .");
   const [copied, setCopied] = useState(false);
   const [telemetrySnapshot, setTelemetrySnapshot] = useState<ReturnType<typeof getTelemetrySnapshot> | null>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
     setTelemetrySnapshot(getTelemetrySnapshot(locale));
     const timer = setInterval(() => {
       setTelemetrySnapshot(getTelemetrySnapshot(locale));
     }, 3000);
     return () => clearInterval(timer);
-  }, [locale]);
+  }, [locale, isOpen]);
 
   const isFr = locale === "fr";
   const currentProfile = isFr ? profileDataFr : profileData;
@@ -217,91 +219,116 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
   ];
 
   return (
-    <section id="terminal" className="py-20 border-t border-border/60 relative">
+    <section id="terminal" className="py-12 md:py-16 border-t border-border/70 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-500 mb-2">
-            <Terminal className="h-3.5 w-3.5" />
-            <span>{currentUi.terminal.badge}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            {currentUi.terminal.title}
-          </h2>
-          <p className="text-muted-foreground mt-2 text-sm sm:text-base">
-            {currentUi.terminal.subtitle}
-          </p>
-        </div>
-
-        {/* Terminal Shell Window */}
-        <div className="max-w-4xl mx-auto rounded-2xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm">
-          {/* Title Bar */}
-          <div className="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-zinc-800">
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-red-500/80 inline-block" />
-              <span className="h-3 w-3 rounded-full bg-amber-500/80 inline-block" />
-              <span className="h-3 w-3 rounded-full bg-emerald-500/80 inline-block" />
-              <span className="text-xs text-zinc-400 font-mono ml-2">
-                aritra@portfolio: ~
-              </span>
+        {/* Subtle Collapsible Disclosure Bar (Tucked by Default) */}
+        <div className="max-w-4xl mx-auto">
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="developer-cli-panel"
+            className="w-full flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-2xl border border-border bg-card/80 hover:border-accent/40 transition-colors cursor-pointer text-left shadow-xs"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2 rounded-xl bg-muted border border-border/80 text-accent shrink-0">
+                <Terminal className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-semibold text-foreground flex items-center gap-2">
+                  <span>{currentUi.terminal.disclosureLabel}</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border/70 hidden sm:inline">
+                    JSON
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground truncate">
+                  {currentUi.terminal.disclosureHint} — {currentUi.terminal.subtitle}
+                </p>
+              </div>
             </div>
 
-            <button
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs transition-all cursor-pointer active:scale-95"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                  <span>{currentUi.terminal.copied}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  <span>{currentUi.terminal.copyJson}</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          {/* Command Buttons Strip */}
-          <div className="p-3 bg-zinc-900/50 border-b border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none">
-            <span className="text-xs text-zinc-400 pl-1">{currentUi.terminal.runLabel}</span>
-            {commands.map((cmd) => (
-              <button
-                key={cmd}
-                onClick={() => handleCommandSelect(cmd)}
-                className={`px-2.5 py-1 rounded text-xs transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer active:scale-95 ${
-                  activeCommand === cmd
-                    ? "bg-indigo-600 text-white font-semibold shadow-sm"
-                    : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white"
-                }`}
-              >
-                <Play className="h-2.5 w-2.5 fill-current" />
-                <span>{cmd}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Terminal Body */}
-          <div className="p-5 overflow-x-auto max-h-[380px] leading-relaxed text-zinc-300 scrollbar-thin">
-            <div className="flex items-center gap-2 text-indigo-400 mb-2">
-              <span className="text-emerald-400">$</span>
-              <span>{activeCommand}</span>
-            </div>
-            <pre className="text-zinc-200 whitespace-pre-wrap">
-              {JSON.stringify(currentOutput, null, 2)}
-            </pre>
-          </div>
-
-          {/* Terminal Footer */}
-          <div className="px-4 py-2.5 bg-zinc-900/80 border-t border-zinc-800 text-[11px] text-zinc-400 flex items-center justify-between">
-            <span>{currentUi.terminal.sessionLabel}</span>
-            <span className="flex items-center gap-1.5 text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              ONLINE
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent shrink-0 ml-auto">
+              <span>{isOpen ? currentUi.terminal.disclosureCollapse : currentUi.terminal.disclosureExpand}</span>
+              {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </span>
-          </div>
+          </button>
+
+          {isOpen && (
+            <div
+              id="developer-cli-panel"
+              className="mt-4 rounded-2xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-xl overflow-hidden font-mono text-xs sm:text-sm animate-panel-expand"
+            >
+              {/* Title Bar */}
+              <div className="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-zinc-800">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-500/80 inline-block" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80 inline-block" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                  <span className="text-xs text-zinc-400 font-mono ml-2">
+                    aritra@portfolio: ~
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs transition-colors cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <span>{currentUi.terminal.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>{currentUi.terminal.copyJson}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Command Buttons Strip */}
+              <div className="p-3 bg-zinc-900/50 border-b border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none">
+                <span className="text-xs text-zinc-400 pl-1">{currentUi.terminal.runLabel}</span>
+                {commands.map((cmd) => (
+                  <button
+                    key={cmd}
+                    type="button"
+                    onClick={() => handleCommandSelect(cmd)}
+                    className={`px-2.5 py-1 rounded-lg text-xs transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                      activeCommand === cmd
+                        ? "bg-indigo-600 text-white font-semibold"
+                        : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white"
+                    }`}
+                  >
+                    <Play className="h-2.5 w-2.5 fill-current" />
+                    <span>{cmd}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Terminal Body */}
+              <div className="p-5 overflow-x-auto max-h-[380px] leading-relaxed text-zinc-300 scrollbar-thin">
+                <div className="flex items-center gap-2 text-indigo-400 mb-2">
+                  <span className="text-emerald-400">$</span>
+                  <span>{activeCommand}</span>
+                </div>
+                <pre className="text-zinc-200 whitespace-pre-wrap">
+                  {JSON.stringify(currentOutput, null, 2)}
+                </pre>
+              </div>
+
+              {/* Terminal Footer */}
+              <div className="px-4 py-2.5 bg-zinc-900/80 border-t border-zinc-800 text-[11px] text-zinc-400 flex items-center justify-between gap-2">
+                <span className="truncate">{currentUi.terminal.sessionLabel}</span>
+                <span className="flex items-center gap-1.5 text-emerald-400 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  ONLINE
+                </span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import { ExperienceTimeline } from "@/components/experience-timeline";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { Reveal } from "@/components/reveal";
 import { buildPersonJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -30,12 +31,21 @@ export const metadata: Metadata = {
     description:
       "Data Scientist (Amadeus, 14 mois) : pipelines Spark/Scala sur AWS, RAG hybride et modélisation prédictive. Secteur Bayonne / Biarritz, France.",
     siteName: "Portfolio Aritra Mondal",
+    images: [
+      {
+        url: "/og-fr.png",
+        width: 1200,
+        height: 630,
+        alt: "Aritra Mondal — Data Science, IA & Data Engineering",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aritra Mondal | Data Science, IA & Data Engineering",
     description:
       "Data Scientist (Amadeus) & Applied MSc DSTI (Summa Cum Laude / First Class). Disponibilité immédiate (aucun préavis).",
+    images: ["/og-fr.png"],
   },
   alternates: {
     canonical: "/fr/",
@@ -62,11 +72,21 @@ export default function FrenchHomePage() {
       <Navbar locale="fr" />
       <main id="main" className="flex-1">
         <Hero locale="fr" />
-        <ProjectsSection locale="fr" />
-        <BentoSkills locale="fr" />
-        <ExperienceTimeline locale="fr" />
-        <InteractiveTerminal locale="fr" />
-        <ContactSection locale="fr" />
+        <Reveal>
+          <ProjectsSection locale="fr" />
+        </Reveal>
+        <Reveal>
+          <BentoSkills locale="fr" />
+        </Reveal>
+        <Reveal>
+          <ExperienceTimeline locale="fr" />
+        </Reveal>
+        <Reveal>
+          <InteractiveTerminal locale="fr" />
+        </Reveal>
+        <Reveal>
+          <ContactSection locale="fr" />
+        </Reveal>
       </main>
       <Footer locale="fr" />
     </>

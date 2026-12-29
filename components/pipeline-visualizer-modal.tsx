@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { uiEn } from "@/data/en/ui";
 import { uiFr } from "@/data/fr/ui";
 import { pipelineNodesEn, pipelineBenchmarksEn } from "@/data/pipeline";
 import { pipelineNodesFr, pipelineBenchmarksFr } from "@/data/fr/pipeline";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { PipelineNode } from "@/types";
 import {
   X,
@@ -46,12 +47,14 @@ export function PipelineVisualizerModal({
   const [mounted, setMounted] = useState(false);
   const [archMode, setArchMode] = useState<"scala" | "pyspark">("scala");
   const [selectedNodeId, setSelectedNodeId] = useState<string>("resource-optimisation");
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const isModalOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+  useFocusTrap(dialogRef, isModalOpen);
 
   const handleClose = () => {
     if (controlledOnClose) {
@@ -116,7 +119,10 @@ export function PipelineVisualizerModal({
       />
 
       {/* Modal Dialog Content */}
-      <div className="relative w-full max-w-4xl rounded-2xl sm:rounded-3xl border border-zinc-800 bg-[#0c1017] text-zinc-100 shadow-2xl p-5 sm:p-8 max-h-[92vh] overflow-y-auto scrollbar-thin z-10 animate-in zoom-in-95 duration-200 font-sans">
+      <div
+        ref={dialogRef}
+        className="relative w-full max-w-4xl rounded-2xl sm:rounded-3xl border border-zinc-800 bg-[#0c1017] text-zinc-100 shadow-2xl p-5 sm:p-8 max-h-[92vh] overflow-y-auto scrollbar-thin z-10 animate-panel-expand font-sans"
+      >
         {/* Top Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-800">
           <div>

@@ -11,15 +11,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        border: "var(--border)",
-        card: "var(--card)",
-        "card-foreground": "var(--card-foreground)",
-        muted: "var(--muted)",
-        "muted-foreground": "var(--muted-foreground)",
-        accent: "var(--accent)",
+        background: "oklch(var(--bg-base-ch) / <alpha-value>)",
+        foreground: "oklch(var(--text-primary-ch) / <alpha-value>)",
+        border: "oklch(var(--border-subtle-ch) / <alpha-value>)",
+        card: "oklch(var(--bg-surface-ch) / <alpha-value>)",
+        "card-foreground": "oklch(var(--text-primary-ch) / <alpha-value>)",
+        muted: "oklch(var(--bg-elevated-ch) / <alpha-value>)",
+        "muted-foreground": "oklch(var(--text-secondary-ch) / <alpha-value>)",
+        accent: "oklch(var(--accent-primary-ch) / <alpha-value>)",
         "accent-foreground": "var(--accent-foreground)",
+        signal: "oklch(var(--accent-signal-ch) / <alpha-value>)",
         primary: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -35,17 +36,22 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
+      transitionTimingFunction: {
+        micro: "cubic-bezier(0.2, 0, 0, 1)",
+        editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
+      },
       animation: {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        "accordion-down": "panel-expand 0.2s cubic-bezier(0.2, 0, 0, 1)",
+        "accordion-up": "panel-expand 0.2s cubic-bezier(0.2, 0, 0, 1) reverse",
       },
       boxShadow: {
-        "glow-sm": "0 0 15px -3px rgba(99, 102, 241, 0.2)",
-        "glow-md": "0 0 30px -5px rgba(99, 102, 241, 0.25)",
+        "glow-sm": "0 0 15px -3px oklch(var(--accent-primary-ch) / 0.22)",
+        "glow-md": "0 0 30px -5px oklch(var(--accent-primary-ch) / 0.28)",
       },
     },
   },

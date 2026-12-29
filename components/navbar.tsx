@@ -7,13 +7,16 @@ import { profileDataFr } from "@/data/fr/profile";
 import { uiEn } from "@/data/en/ui";
 import { uiFr } from "@/data/fr/ui";
 import { ThemeToggle } from "./theme-toggle";
-import { FileDown, Menu, X, Sparkles, Zap, Command, Search } from "lucide-react";
+import { FileDown, Menu, X, Sparkles, Zap, Command } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { RecruiterFastTrackModal, openRecruiterModal } from "./recruiter-fast-track-modal";
 import { CommandPalette, openCommandPalette } from "./command-palette";
 import { CvPreviewModal } from "./cv-preview-modal";
 import { trackEvent, updateScrollDepth, trackSectionView } from "@/lib/telemetry";
 import { getCvAsset } from "@/lib/cv";
+import { useActiveSection } from "@/hooks/use-active-section";
+
+const NAV_SECTION_IDS = ["projects", "skills", "experience", "education", "terminal", "contact"];
 
 interface NavbarProps {
   locale?: "en" | "fr";
@@ -23,6 +26,8 @@ export function Navbar({ locale = "en" }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState("");
+  const [currentSearch, setCurrentSearch] = useState("");
+  const activeSection = useActiveSection(NAV_SECTION_IDS);
 
   const currentProfile = locale === "fr" ? profileDataFr : profileData;
   const currentUi = locale === "fr" ? uiFr : uiEn;
@@ -39,13 +44,16 @@ export function Navbar({ locale = "en" }: NavbarProps) {
         else if (percent >= 20) updateScrollDepth(25, locale);
       }
     };
-    const handleHash = () => {
+    const syncUrlState = () => {
       setCurrentHash(window.location.hash);
+      setCurrentSearch(window.location.search);
     };
 
-    handleHash();
+    syncUrlState();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("hashchange", handleHash);
+    window.addEventListener("hashchange", syncUrlState);
+    window.addEventListener("popstate", syncUrlState);
+    window.addEventListener("portfolio-url-change", syncUrlState);
 
     // Lightweight IntersectionObserver for first-party section engagement analytics
     let observer: IntersectionObserver | null = null;
@@ -67,7 +75,9 @@ export function Navbar({ locale = "en" }: NavbarProps) {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("hashchange", handleHash);
+      window.removeEventListener("hashchange", syncUrlState);
+      window.removeEventListener("popstate", syncUrlState);
+      window.removeEventListener("portfolio-url-change", syncUrlState);
       observer?.disconnect();
     };
   }, [locale]);
@@ -94,16 +104,17 @@ export function Navbar({ locale = "en" }: NavbarProps) {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { name: currentUi.nav.projects, href: "#projects" },
-    { name: currentUi.nav.skills, href: "#skills" },
-    { name: currentUi.nav.experience, href: "#experience" },
-    { name: currentUi.nav.education, href: "#education" },
-    { name: currentUi.nav.terminal, href: "#terminal" },
-    { name: currentUi.nav.contact, href: "#contact" },
+    { name: currentUi.nav.projects, href: "#projects", id: "projects" },
+    { name: currentUi.nav.skills, href: "#skills", id: "skills" },
+    { name: currentUi.nav.experience, href: "#experience", id: "experience" },
+    { name: currentUi.nav.education, href: "#education", id: "education" },
+    { name: currentUi.nav.terminal, href: "#terminal", id: "terminal" },
+    { name: currentUi.nav.contact, href: "#contact", id: "contact" },
   ];
 
-  const targetEnHref = `/${currentHash}`;
-  const targetFrHref = `/fr/${currentHash}`;
+  const preservedSuffix = `${currentSearch}${currentHash}`;
+  const targetEnHref = `/${preservedSuffix}`;
+  const targetFrHref = `/fr/${preservedSuffix}`;
 
   const handleLanguageSwitch = (targetLocale: "en" | "fr") => {
     const liveHash = typeof window !== "undefined" ? window.location.hash : currentHash;
@@ -140,29 +151,41 @@ export function Navbar({ locale = "en" }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation Links (Large screens >= 1280px) */}
-          <nav className="hidden xl:flex items-center gap-0.5 bg-card/60 border border-border/80 px-2.5 py-1 rounded-full backdrop-blur-md shadow-sm shrink-0">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-2.5 xl:px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-full transition-colors whitespace-nowrap"
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav
+            aria-label={locale === "fr" ? "Navigation principale" : "Primary navigation"}
+            className="hidden xl:flex items-center gap-0.5 bg-card/75 border border-border/80 px-1.5 py-1 rounded-full backdrop-blur-md shadow-sm shrink-0"
+          >
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`px-3 py-1 text-xs font-medium rounded-full transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "bg-accent/15 text-accent font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Actions & Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Global Command Palette Trigger (Cmd+K / Ctrl+K) */}
+            {/* Subtle Command Palette Trigger (Cmd+K / Ctrl+K) */}
             <button
+              type="button"
               onClick={openCommandPalette}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg border border-border bg-card/60 backdrop-blur-md text-xs font-mono text-muted-foreground hover:text-foreground hover:border-indigo-500/40 transition-all shadow-sm cursor-pointer group shrink-0"
-              title={locale === "fr" ? "Palette de commandes globale (⌘K)" : "Global Command Palette (⌘K)"}
+              className="inline-flex items-center justify-center h-9 w-9 sm:w-auto sm:px-2.5 gap-1 rounded-xl border border-border bg-card/70 backdrop-blur-md text-xs font-mono text-muted-foreground hover:text-foreground hover:border-accent/40 transition-colors shadow-xs cursor-pointer shrink-0"
+              title={locale === "fr" ? "Palette de commandes (⌘K)" : "Command Palette (⌘K)"}
               aria-label="Open command palette"
             >
-              <Search className="h-3.5 w-3.5 text-indigo-500 group-hover:text-indigo-400 transition-colors" />
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-muted/80 border border-border text-foreground font-semibold">
+              <Command className="h-3.5 w-3.5 text-accent" />
+              <kbd className="hidden sm:inline-block text-[10px] font-mono text-muted-foreground font-semibold">
                 ⌘K
               </kbd>
             </button>

@@ -12,6 +12,7 @@ import { profileData } from "@/data/profile";
 import { profileDataFr } from "@/data/fr/profile";
 import { projectsData } from "@/data/projects";
 import { projectsDataFr } from "@/data/fr/projects";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import {
   Search,
   Command,
@@ -79,8 +80,11 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const { theme, setTheme } = useTheme();
+
+  useFocusTrap(dialogRef, isOpen);
 
   const currentProfile = locale === "fr" ? profileDataFr : profileData;
 
@@ -416,7 +420,8 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         action: () => {
           setIsOpen(false);
           const hash = typeof window !== "undefined" ? window.location.hash : "";
-          router.push(locale === "fr" ? `/${hash}` : `/fr/${hash}`);
+          const search = typeof window !== "undefined" ? window.location.search : "";
+          router.push(locale === "fr" ? `/${search}${hash}` : `/fr/${search}${hash}`);
         },
         shortcut: locale === "fr" ? "EN" : "FR",
       },
@@ -511,8 +516,9 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
       />
 
       <div
+        ref={dialogRef}
         onKeyDown={handleKeyDown}
-        className="relative w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0f141c] text-zinc-900 dark:text-zinc-100 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col my-4 z-10"
+        className="relative w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0f141c] text-zinc-900 dark:text-zinc-100 shadow-2xl overflow-hidden animate-panel-expand flex flex-col my-4 z-10"
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60">
           <Search className="h-5 w-5 text-indigo-500 shrink-0" />

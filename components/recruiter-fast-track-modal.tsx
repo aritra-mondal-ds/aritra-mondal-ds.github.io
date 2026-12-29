@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { RecruiterFastTrack } from "@/types";
 import { uiEn } from "@/data/en/ui";
@@ -10,6 +10,7 @@ import { recruiterFastTrackFr } from "@/data/fr/profile";
 import { trackEvent } from "@/lib/telemetry";
 import { openCvPreviewModal } from "./cv-preview-modal";
 import { CV_TRACKS, getCvAsset } from "@/lib/cv";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import {
   X,
   Zap,
@@ -46,12 +47,14 @@ export function RecruiterFastTrackModal({
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const isModalOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
+  useFocusTrap(dialogRef, isModalOpen);
 
   const handleClose = () => {
     if (controlledOnClose) {
@@ -133,7 +136,10 @@ export function RecruiterFastTrackModal({
       />
 
       {/* Modal Dialog Content */}
-      <div className="relative w-full max-w-2xl rounded-2xl sm:rounded-3xl border border-zinc-800 bg-[#0d1117] text-zinc-100 shadow-2xl p-5 sm:p-8 max-h-[90vh] overflow-y-auto scrollbar-thin z-10 animate-in zoom-in-95 duration-200">
+      <div
+        ref={dialogRef}
+        className="relative w-full max-w-2xl rounded-2xl sm:rounded-3xl border border-zinc-800 bg-[#0d1117] text-zinc-100 shadow-2xl p-5 sm:p-8 max-h-[90vh] overflow-y-auto scrollbar-thin z-10 animate-panel-expand"
+      >
         {/* Top Header */}
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-zinc-800">
           <div>

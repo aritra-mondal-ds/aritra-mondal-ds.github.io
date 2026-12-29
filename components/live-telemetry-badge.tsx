@@ -2,14 +2,41 @@
 
 import React, { useState, useEffect } from "react";
 import { getTelemetrySnapshot, generateTrackedUrl } from "@/lib/telemetry";
-import { Activity, ShieldCheck, Copy, Check, X, Terminal } from "lucide-react";
+import { Activity, ShieldCheck, Copy, Check, X, Terminal, Clock, MapPin } from "lucide-react";
 
 interface LiveTelemetryBadgeProps {
   locale?: "en" | "fr";
+  variant?: "hero" | "footer";
 }
 
-export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
+function formatParisTime(locale: "en" | "fr"): string {
+  try {
+    const now = new Date();
+    const time = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+      timeZone: "Europe/Paris",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(now);
+    const tzName =
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Paris",
+        timeZoneName: "short",
+      })
+        .formatToParts(now)
+        .find((p) => p.type === "timeZoneName")?.value || "CET";
+    return `${time} ${tzName}`;
+  } catch {
+    return "CET (Paris)";
+  }
+}
+
+export function LiveTelemetryBadge({
+  locale = "en",
+  variant = "footer",
+}: LiveTelemetryBadgeProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [parisTime, setParisTime] = useState<string>("CET (Paris)");
   const [snapshot, setSnapshot] = useState<ReturnType<typeof getTelemetrySnapshot> | null>(null);
   const [companyInput, setCompanyInput] = useState("");
   const [linkLocale, setLinkLocale] = useState<"en" | "fr">(locale);
@@ -17,12 +44,21 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
+    setParisTime(formatParisTime(locale));
+    const clockInterval = setInterval(() => {
+      setParisTime(formatParisTime(locale));
+    }, 60_000);
+    return () => clearInterval(clockInterval);
+  }, [locale]);
+
+  useEffect(() => {
+    if (!isOpen && variant === "hero") return;
     setSnapshot(getTelemetrySnapshot(locale));
     const interval = setInterval(() => {
       setSnapshot(getTelemetrySnapshot(locale));
     }, 4000);
     return () => clearInterval(interval);
-  }, [locale]);
+  }, [locale, isOpen, variant]);
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,48 +75,97 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
         setTimeout(() => setCopiedLink(false), 2000);
       }
     } catch {
-      // Fallback
+      // Graceful fallback
     }
   };
 
-  return (
-    <div className="relative inline-block">
-      {/* Trigger Pill */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono bg-card/70 hover:bg-card border border-border hover:border-indigo-500/40 text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-xs active:scale-95"
-        title={locale === "fr" ? "Afficher les métriques de télémétrie en temps réel" : "View real-time telemetry metrics"}
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-        </span>
-        <span className="font-medium">
-          {locale === "fr" ? "Télémétrie Live : Active" : "Live Telemetry: Active"}
-        </span>
-        <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border/60">
-          CNIL / RGPD
-        </span>
-      </button>
+  const availabilityText =
+    locale === "fr" ? "Disponible immédiatement" : "Available Immediately";
 
-      {/* Popover Card (Mobile-safe opaque fixed bottom overlay on <640px, anchored popover on >=640px) */}
-      {isOpen && (
-        <div className="fixed inset-x-3 bottom-3 sm:inset-auto sm:absolute sm:bottom-full sm:right-0 sm:mb-3 sm:w-96 rounded-2xl border border-border bg-card text-card-foreground p-4 shadow-2xl z-50 text-left animate-in fade-in zoom-in-95 duration-200 max-h-[85vh] overflow-y-auto">
+  return (
+    <div className="relative inline-block max-w-full">
+      {variant === "hero" ? (
+        <div className="inline-flex items-center gap-1.5 sm:gap-2.5 max-w-full px-3 py-1.5 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-[11px] font-mono text-muted-foreground shadow-sm overflow-x-auto scrollbar-none whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 text-foreground font-semibold shrink-0">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-70" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-signal" />
+            </span>
+            <span>{availabilityText}</span>
+          </span>
+
+          <span className="text-border shrink-0" aria-hidden="true">·</span>
+
+          <span className="inline-flex items-center gap-1 shrink-0" title="Europe/Paris">
+            <Clock className="h-3 w-3 text-accent shrink-0" />
+            <span className="tabular-nums text-foreground/90">{parisTime}</span>
+          </span>
+
+          <span className="text-border hidden sm:inline shrink-0" aria-hidden="true">·</span>
+
+          <span className="hidden sm:inline-flex items-center gap-1 shrink-0">
+            <MapPin className="h-3 w-3 text-signal shrink-0" />
+            <span>France &amp; Europe</span>
+          </span>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono bg-card/80 hover:bg-card border border-border hover:border-accent/40 text-muted-foreground hover:text-foreground transition-colors cursor-pointer shadow-xs"
+          title={
+            locale === "fr"
+              ? "Disponibilité, heure locale et télémétrie de session"
+              : "Availability, local time, and session telemetry"
+          }
+        >
+          <span className="relative flex h-2 w-2 shrink-0">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-signal opacity-70" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-signal" />
+          </span>
+          <span className="font-medium tabular-nums">
+            {availabilityText} · {parisTime}
+          </span>
+          <span className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground border border-border/60">
+            CNIL / RGPD
+          </span>
+        </button>
+      )}
+
+      {/* Popover Card (Footer trigger only) */}
+      {variant === "footer" && isOpen && (
+        <div className="fixed inset-x-3 bottom-3 sm:inset-auto sm:absolute sm:bottom-full sm:right-0 sm:mb-3 sm:w-96 rounded-2xl border border-border bg-card text-card-foreground p-4 shadow-2xl z-50 text-left animate-panel-expand max-h-[85vh] overflow-y-auto">
           <div className="flex items-center justify-between pb-3 border-b border-border/60 mb-3">
             <div className="flex items-center gap-2">
-              <Activity className="h-4 w-4 text-emerald-500" />
+              <Activity className="h-4 w-4 text-signal" />
               <h4 className="text-xs font-mono font-bold text-foreground uppercase tracking-wider">
-                {locale === "fr" ? "Métriques de Session en Temps Réel" : "Real-Time Session Telemetry"}
+                {locale === "fr" ? "Statut & Télémétrie Session" : "Status & Session Telemetry"}
               </h4>
             </div>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
               aria-label={locale === "fr" ? "Fermer" : "Close"}
               className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
+          </div>
+
+          <div className="mb-3 p-2.5 rounded-xl bg-muted/60 border border-border/60 text-xs font-mono space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">{locale === "fr" ? "Disponibilité" : "Availability"}:</span>
+              <span className="text-signal font-semibold">{availabilityText}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">{locale === "fr" ? "Heure locale" : "Local time"}:</span>
+              <span className="text-foreground tabular-nums">{parisTime}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">{locale === "fr" ? "Mobilité" : "Mobility"}:</span>
+              <span className="text-foreground">France &amp; Europe</span>
+            </div>
           </div>
 
           {snapshot && (
@@ -91,19 +176,19 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>{locale === "fr" ? "Entreprise Cible" : "Target Company"}:</span>
-                <span className="text-indigo-500 font-semibold truncate max-w-[180px]">{snapshot.targetCompany}</span>
+                <span className="text-accent font-semibold truncate max-w-[180px]">{snapshot.targetCompany}</span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>{locale === "fr" ? "Temps sur le site" : "Time on Site"}:</span>
-                <span className="text-foreground">{snapshot.sessionDuration}</span>
+                <span className="text-foreground tabular-nums">{snapshot.sessionDuration}</span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>{locale === "fr" ? "Actions enregistrées" : "Actions Recorded"}:</span>
-                <span className="text-emerald-500 font-semibold">{snapshot.totalActionsRecorded}</span>
+                <span className="text-signal font-semibold tabular-nums">{snapshot.totalActionsRecorded}</span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>{locale === "fr" ? "Défilement de page" : "Scroll Depth"}:</span>
-                <span className="text-foreground">{snapshot.scrollDepth}</span>
+                <span className="text-foreground tabular-nums">{snapshot.scrollDepth}</span>
               </div>
 
               {snapshot.sectionsViewed.length > 0 && (
@@ -115,7 +200,7 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                     {snapshot.sectionsViewed.map((sec) => (
                       <span
                         key={sec}
-                        className="px-1.5 py-0.5 text-[10px] rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20"
+                        className="px-1.5 py-0.5 text-[10px] rounded bg-accent/10 text-accent border border-accent/20"
                       >
                         #{sec}
                       </span>
@@ -124,9 +209,8 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                 </div>
               )}
 
-              {/* Compliance Note */}
               <div className="p-2 rounded-lg bg-muted/60 border border-border/50 text-[10px] text-muted-foreground flex items-center gap-1.5 mt-2">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                <ShieldCheck className="h-3.5 w-3.5 text-signal shrink-0" />
                 <span>
                   {locale === "fr"
                     ? "Respect de la vie privée : aucun cookie traceur, aucun stockage d'IP personnelle."
@@ -134,11 +218,10 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                 </span>
               </div>
 
-              {/* Generator Tool for Job Applications */}
               <div className="pt-2.5 mt-2.5 border-t border-border/60">
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="text-[10px] uppercase font-bold text-muted-foreground flex items-center gap-1">
-                    <Terminal className="h-3 w-3 text-indigo-400" />
+                    <Terminal className="h-3 w-3 text-accent" />
                     <span>{locale === "fr" ? "Générateur de Lien Candidature" : "Application Link Generator"}</span>
                   </div>
                   <div className="inline-flex rounded border border-border bg-background p-0.5 text-[10px]">
@@ -146,7 +229,7 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                       type="button"
                       onClick={() => setLinkLocale("fr")}
                       className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                        linkLocale === "fr" ? "bg-indigo-600 text-white font-bold" : "text-muted-foreground"
+                        linkLocale === "fr" ? "bg-accent text-accent-foreground font-bold" : "text-muted-foreground"
                       }`}
                     >
                       FR
@@ -155,7 +238,7 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                       type="button"
                       onClick={() => setLinkLocale("en")}
                       className={`px-1.5 py-0.5 rounded cursor-pointer ${
-                        linkLocale === "en" ? "bg-indigo-600 text-white font-bold" : "text-muted-foreground"
+                        linkLocale === "en" ? "bg-accent text-accent-foreground font-bold" : "text-muted-foreground"
                       }`}
                     >
                       EN
@@ -168,11 +251,11 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                     placeholder={locale === "fr" ? "Entreprise (ex: Mistral)" : "Company (e.g. Criteo)"}
                     value={companyInput}
                     onChange={(e) => setCompanyInput(e.target.value)}
-                    className="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-indigo-500 text-foreground"
+                    className="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg border border-border bg-background focus:outline-none focus:ring-1 focus:ring-accent text-foreground"
                   />
                   <button
                     type="submit"
-                    className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer transition-colors shrink-0"
+                    className="px-2.5 py-1.5 rounded-lg bg-accent hover:opacity-90 text-accent-foreground text-xs font-semibold cursor-pointer transition-opacity shrink-0"
                   >
                     {locale === "fr" ? "Générer" : "Generate"}
                   </button>
@@ -191,7 +274,7 @@ export function LiveTelemetryBadge({ locale = "en" }: LiveTelemetryBadgeProps) {
                       title="Copy URL"
                     >
                       {copiedLink ? (
-                        <Check className="h-3 w-3 text-emerald-500" />
+                        <Check className="h-3 w-3 text-signal" />
                       ) : (
                         <Copy className="h-3 w-3" />
                       )}

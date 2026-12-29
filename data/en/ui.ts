@@ -26,6 +26,16 @@ export const uiEn = {
     subtitle:
       "Five verified projects ordered by relevance: hybrid French RAG, quantitative ML, local Ollama workflows, DSTI coursework, and network IDS thesis.",
     filterAll: "All",
+    domainFilters: {
+      all: "All",
+      ds: "DS & AI",
+      de: "Data Engineering",
+      cyber: "Cybersecurity",
+    },
+    detailsButton: "Architecture & Details",
+    drawerClose: "Close details",
+    drawerTitle: "Technical Deep-Dive",
+    emptyFilter: "No projects match this filter.",
     categories: {
       "GenAI & RAG": "GenAI & RAG",
       "Quant ML & Deep RL": "Quant ML & Deep RL",
@@ -92,6 +102,10 @@ export const uiEn = {
     copied: "Copied",
     runLabel: "Run:",
     sessionLabel: "Static Export · Bayonne–Biarritz Area, France · France & Europe",
+    disclosureLabel: "Developer / Security CLI",
+    disclosureHint: "Optional interactive JSON explorer",
+    disclosureExpand: "Expand CLI",
+    disclosureCollapse: "Hide CLI",
   },
   contact: {
     badge: "Contact",
@@ -100,6 +114,8 @@ export const uiEn = {
       "Available immediately (no notice period). CDI (Statut Cadre) in France, and open to CDI / CDD / Freelance roles across France & Europe (On-site, Hybrid, or Remote).",
     emailLabel: "Email",
     copyEmail: "Copy Email",
+    emailCopiedToast: "Email copied to clipboard",
+    phoneCopiedToast: "Phone number copied",
     phoneLabel: "Phone (Anti-Scraping)",
     copyPhone: "Copy Number",
     revealPhone: "Click to reveal phone",

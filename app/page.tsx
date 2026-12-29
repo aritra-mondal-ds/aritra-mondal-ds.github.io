@@ -6,6 +6,7 @@ import { ExperienceTimeline } from "@/components/experience-timeline";
 import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { Reveal } from "@/components/reveal";
 import { buildPersonJsonLd } from "@/lib/structured-data";
 
 export default function Home() {
@@ -20,11 +21,21 @@ export default function Home() {
       <Navbar locale="en" />
       <main id="main" className="flex-1">
         <Hero locale="en" />
-        <ProjectsSection locale="en" />
-        <BentoSkills locale="en" />
-        <ExperienceTimeline locale="en" />
-        <InteractiveTerminal locale="en" />
-        <ContactSection locale="en" />
+        <Reveal>
+          <ProjectsSection locale="en" />
+        </Reveal>
+        <Reveal>
+          <BentoSkills locale="en" />
+        </Reveal>
+        <Reveal>
+          <ExperienceTimeline locale="en" />
+        </Reveal>
+        <Reveal>
+          <InteractiveTerminal locale="en" />
+        </Reveal>
+        <Reveal>
+          <ContactSection locale="en" />
+        </Reveal>
       </main>
       <Footer locale="en" />
     </>

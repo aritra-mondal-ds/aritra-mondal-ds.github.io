@@ -26,6 +26,16 @@ export const uiFr = {
     subtitle:
       "Cinq projets vérifiés, classés par pertinence : RAG hybride français, ML quant, workflow local Ollama, projet DSTI et mémoire IDS.",
     filterAll: "Tous",
+    domainFilters: {
+      all: "Tous",
+      ds: "DS & IA",
+      de: "Data Engineering",
+      cyber: "Cybersécurité",
+    },
+    detailsButton: "Architecture & détails",
+    drawerClose: "Fermer les détails",
+    drawerTitle: "Détail technique",
+    emptyFilter: "Aucun projet ne correspond à ce filtre.",
     categories: {
       "GenAI & RAG": "GenAI & RAG",
       "Quant ML & Deep RL": "ML Quant & Deep RL",
@@ -92,6 +102,10 @@ export const uiFr = {
     copied: "Copié",
     runLabel: "Exécuter :",
     sessionLabel: "Export statique · Secteur Bayonne / Biarritz, France · France & Europe",
+    disclosureLabel: "CLI Développeur / Sécurité",
+    disclosureHint: "Explorateur JSON interactif optionnel",
+    disclosureExpand: "Ouvrir le CLI",
+    disclosureCollapse: "Masquer le CLI",
   },
   contact: {
     badge: "Contact",
@@ -100,6 +114,8 @@ export const uiFr = {
       "Disponibilité immédiate (aucun préavis). CDI (Statut Cadre) en France ; ouvert à CDI / CDD / Freelance en France & Europe (présentiel, hybride ou télétravail).",
     emailLabel: "E-mail",
     copyEmail: "Copier l'e-mail",
+    emailCopiedToast: "E-mail copié",
+    phoneCopiedToast: "Numéro copié",
     phoneLabel: "Téléphone (anti-scraping)",
     copyPhone: "Copier le numéro",
     revealPhone: "Cliquer pour afficher le numéro",

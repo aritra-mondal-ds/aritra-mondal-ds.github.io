@@ -4,29 +4,54 @@
 
 @layer base {
   :root {
-    --background: #f8fafc;
-    --foreground: #0f172a;
-    --card: #ffffff;
-    --card-foreground: #0f172a;
-    --border: #e2e8f0;
-    --muted: #f1f5f9;
-    --muted-foreground: #475569;
-    --accent: #f1f5f9;
-    --accent-foreground: #0f172a;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    /* Precision Technical-Editorial — Light Mode (OKLCH channels for Tailwind alpha support) */
+    --bg-base-ch: 0.985 0.005 260;
+    --bg-surface-ch: 1 0 0;
+    --bg-elevated-ch: 0.96 0.008 260;
+    --border-subtle-ch: 0.89 0.01 260;
+    --text-primary-ch: 0.16 0.015 260;
+    --text-secondary-ch: 0.45 0.02 260;
+    --accent-primary-ch: 0.52 0.2 265;
+    --accent-signal-ch: 0.55 0.16 155;
+
+    /* Convenience CSS variables */
+    --bg-base: oklch(var(--bg-base-ch));
+    --bg-surface: oklch(var(--bg-surface-ch));
+    --bg-elevated: oklch(var(--bg-elevated-ch));
+    --border-subtle: oklch(var(--border-subtle-ch));
+    --text-primary: oklch(var(--text-primary-ch));
+    --text-secondary: oklch(var(--text-secondary-ch));
+    --accent-primary: oklch(var(--accent-primary-ch));
+    --accent-signal: oklch(var(--accent-signal-ch));
+
+    /* Semantic aliases mapped to Tailwind theme */
+    --background: var(--bg-base);
+    --foreground: var(--text-primary);
+    --card: var(--bg-surface);
+    --card-foreground: var(--text-primary);
+    --border: var(--border-subtle);
+    --muted: var(--bg-elevated);
+    --muted-foreground: var(--text-secondary);
+    --accent: var(--accent-primary);
+    --accent-foreground: oklch(0.99 0 0);
+    --signal: var(--accent-signal);
+
+    /* Font fallbacks (overridden by next/font/google on <html>) */
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   }
 
   .dark {
-    --background: #09090b;
-    --foreground: #f4f4f5;
-    --card: #111115;
-    --card-foreground: #f4f4f5;
-    --border: #27272a;
-    --muted: #18181b;
-    --muted-foreground: #a1a1aa;
-    --accent: #1e1e24;
-    --accent-foreground: #fafafa;
+    /* Precision Technical-Editorial — Dark Mode (OKLCH channels for Tailwind alpha support) */
+    --bg-base-ch: 0.13 0.01 260;
+    --bg-surface-ch: 0.17 0.012 260;
+    --bg-elevated-ch: 0.21 0.015 260;
+    --border-subtle-ch: 0.27 0.015 260;
+    --text-primary-ch: 0.96 0.005 260;
+    --text-secondary-ch: 0.72 0.015 260;
+    --accent-primary-ch: 0.68 0.18 265;
+    --accent-signal-ch: 0.72 0.16 155;
   }
 
   * {
@@ -41,13 +66,30 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-indigo-500/20 selection:text-indigo-400;
+    @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono,
+  time,
+  [data-numeric="true"] {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Focus visible accessibility indicator (WCAG 2.4.7) */
   :focus-visible {
-    @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-background;
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
   }
 
   /* Interactive element affordances: guarantee pointer cursor on actionable elements */
@@ -59,19 +101,86 @@
   }
 }
 
-/* Custom subtle grid background */
+/* Subtle technical grid background */
 .bg-grid-pattern {
   background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, oklch(var(--border-subtle-ch) / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(var(--border-subtle-ch) / 0.35) 1px, transparent 1px);
 }
 
 .dark .bg-grid-pattern {
   background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.03) 1px, transparent 1px);
+}
+
+/* Lightweight CSS-only reveal choreography for below-the-fold sections */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drawer / modal entrance animations (CSS-only, GPU-composited) */
+@keyframes drawer-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in-right 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes panel-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-expand {
+  animation: panel-expand 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Global reduced-motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Custom scrollbar */
@@ -83,9 +192,18 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: oklch(var(--text-secondary-ch) / 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.4);
+  background: oklch(var(--text-secondary-ch) / 0.45);
+}
+
+/* Hide scrollbars on horizontal pill strips */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

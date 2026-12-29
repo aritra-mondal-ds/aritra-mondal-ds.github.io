@@ -1,11 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafbfe" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d14" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -42,12 +61,21 @@ export const metadata: Metadata = {
     description:
       "Data Scientist (Amadeus, 14 months) building Spark/Scala pipelines on AWS, hybrid RAG services, and predictive ML models. Based in Bayonne–Biarritz Area, France.",
     siteName: "Aritra Mondal Portfolio",
+    images: [
+      {
+        url: "/og-en.png",
+        width: 1200,
+        height: 630,
+        alt: "Aritra Mondal — Data Science, AI & Data Engineering",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aritra Mondal | Data Science, AI & Data Engineering",
     description:
       "Data Scientist with Amadeus experience and DSTI Applied MSc (Summa Cum Laude / First Class). Available immediately (no notice period).",
+    images: ["/og-en.png"],
   },
   robots: {
     index: true,
@@ -68,9 +96,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body
-        className="min-h-screen font-sans bg-background text-foreground antialiased selection:bg-indigo-500/20 selection:text-indigo-400"
+        className="min-h-screen font-sans bg-background text-foreground antialiased selection:bg-accent/20 selection:text-accent"
         suppressHydrationWarning
       >
         <ThemeProvider

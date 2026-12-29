@@ -29,9 +29,17 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
   const [emailCopied, setEmailCopied] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [phoneRevealed, setPhoneRevealed] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const currentProfile = locale === "fr" ? profileDataFr : profileData;
   const currentUi = locale === "fr" ? uiFr : uiEn;
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    window.setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2400);
+  };
 
   // Assemble phone number client-side only after explicit click to keep raw PII out of SSR markup
   const getRevealedPhone = () => {
@@ -44,6 +52,7 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(currentProfile.email);
         setEmailCopied(true);
+        showToast(currentUi.contact.emailCopiedToast);
         trackEvent("contact_copy", { target: "email" }, locale);
         setTimeout(() => setEmailCopied(false), 2000);
       }
@@ -58,6 +67,7 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(value);
         setPhoneCopied(true);
+        showToast(currentUi.contact.phoneCopiedToast);
         trackEvent("contact_copy", { target: "phone" }, locale);
         setTimeout(() => setPhoneCopied(false), 2000);
       }
@@ -238,6 +248,21 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Accessible aria-live Toast Notification */}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[9997] pointer-events-none"
+      >
+        {toastMessage && (
+          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-foreground text-background text-xs font-mono font-semibold shadow-xl border border-border/20 animate-panel-expand">
+            <Check className="h-3.5 w-3.5 text-signal" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
       </div>
     </section>
   );
