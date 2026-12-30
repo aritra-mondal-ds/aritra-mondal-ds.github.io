@@ -72,7 +72,7 @@ export function buildPersonJsonLd(locale: "en" | "fr") {
     ],
     sameAs: [
       "https://github.com/aritra-mondal-ds",
-      "https://www.linkedin.com/in/aritra-mondal-66702021",
+      "https://www.linkedin.com/in/aritra-mondal-ds",
     ],
   };
 }

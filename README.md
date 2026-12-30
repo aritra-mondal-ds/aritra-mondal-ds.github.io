@@ -62,7 +62,7 @@
 - **FLE**: Le Club des Langues (`Nov 2026 – Present`) & ASSOFAC (France Travail — full-time Mon-Fri 9-5), Grasse, France (`Mar 2026 – Jul 2026`)
 - **Certifications**:
   - Fortinet NSE 1-3 (Certified, May-June 2026)
-  - CEH v10 (`#ECC904251`)
+  - CEH v10 (`#ECC9820153647`, 2019–2022 — Issued Jun 2019 · Expired Jun 2022)
   - Neo4j Certified Professional (`2024`)
   - AWS Solutions Architect - Associate (In Preparation, Target 2027)
 
@@ -178,7 +178,7 @@ For local browser QA and Core Web Vitals verification against the static build:
 
 - **Email**: [aritramondal100@gmail.com](mailto:aritramondal100@gmail.com)
 - **Phone**: Listed inside the downloadable EN / FR CV PDFs or via the click-to-reveal control on the website
-- **LinkedIn**: [linkedin.com/in/aritra-mondal-66702021](https://www.linkedin.com/in/aritra-mondal-66702021)
+- **LinkedIn**: [linkedin.com/in/aritra-mondal-ds](https://www.linkedin.com/in/aritra-mondal-ds)
 - **GitHub**: [github.com/aritra-mondal-ds](https://github.com/aritra-mondal-ds)
 - **Portfolio**: [aritra-mondal-ds.github.io](https://aritra-mondal-ds.github.io/)
 

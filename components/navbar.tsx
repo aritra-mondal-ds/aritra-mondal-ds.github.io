@@ -341,7 +341,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                     <Github className="h-4 w-4" /> GitHub
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/aritra-mondal-66702021"
+                    href="https://www.linkedin.com/in/aritra-mondal-ds"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground py-1"

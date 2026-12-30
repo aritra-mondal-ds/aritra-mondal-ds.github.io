@@ -85,9 +85,9 @@ export const certificationsDataFr: Certification[] = [
     verifyUrl: "https://www.fortinet.com/training/certification",
   },
   {
-    name: "CEH v10 (#ECC904251)",
+    name: "CEH v10 (#ECC9820153647)",
     issuer: "EC-Council",
-    dateOrStatus: "Certifié",
+    dateOrStatus: "2019–2022 (Délivré juin 2019 · Expiré juin 2022)",
     verified: true,
   },
   {

@@ -375,13 +375,13 @@ export function CommandPalette({ locale = "en" }: CommandPaletteProps) {
         categoryFr: "Actions rapides",
         title: "Open LinkedIn Profile",
         titleFr: "Ouvrir LinkedIn",
-        subtitle: "linkedin.com/in/aritra-mondal-66702021",
-        subtitleFr: "linkedin.com/in/aritra-mondal-66702021",
+        subtitle: "linkedin.com/in/aritra-mondal-ds",
+        subtitleFr: "linkedin.com/in/aritra-mondal-ds",
         icon: <Linkedin className="h-4 w-4 text-sky-500" />,
         keywords: ["linkedin", "social", "profile"],
         action: () => {
           setIsOpen(false);
-          window.open("https://www.linkedin.com/in/aritra-mondal-66702021", "_blank", "noopener,noreferrer");
+          window.open("https://www.linkedin.com/in/aritra-mondal-ds", "_blank", "noopener,noreferrer");
         },
       },
       {

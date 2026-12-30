@@ -228,7 +228,7 @@ export function ContactSection({ locale = "en" }: ContactSectionProps) {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/aritra-mondal-66702021"
+              href="https://www.linkedin.com/in/aritra-mondal-ds"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm bg-card hover:bg-muted text-foreground border border-border transition-all cursor-pointer hover:-translate-y-0.5 active:scale-[0.98] shadow-sm"

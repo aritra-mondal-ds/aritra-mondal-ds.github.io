@@ -45,9 +45,9 @@ export const profileData: Profile = {
     },
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/aritra-mondal-66702021",
+      url: "https://www.linkedin.com/in/aritra-mondal-ds",
       icon: "Linkedin",
-      username: "aritra-mondal-66702021",
+      username: "aritra-mondal-ds",
     },
     {
       name: "Email",
@@ -128,7 +128,7 @@ export const recruiterFastTrackEn: RecruiterFastTrack = {
     {
       title: "Applied MSc (Bac+5) & Computer Security Foundation",
       description:
-        "Applied MSc in Data Science & AI at DSTI, Nice (Oct 2022 – Oct 2024, Diploma Jan 2025, Summa Cum Laude / First Class) plus BSc (Hons) Computer Security at Northumbria University, Newcastle, CEH v10 (#ECC904251), Fortinet NSE 1-3, and Neo4j Certified Professional (2024).",
+        "Applied MSc in Data Science & AI at DSTI, Nice (Oct 2022 – Oct 2024, Diploma Jan 2025, Summa Cum Laude / First Class) plus BSc (Hons) Computer Security at Northumbria University, Newcastle, CEH v10 (#ECC9820153647, 2019–2022), Fortinet NSE 1-3, and Neo4j Certified Professional (2024).",
     },
     {
       title: "Applied GenAI, Quant ML & Builder Track Record",
@@ -144,7 +144,7 @@ export const recruiterFastTrackEn: RecruiterFastTrack = {
 • *Work Authorization*: French Titre de séjour RECE — full work authorization in France, no sponsorship required. Based in France (EU resident / French RECE), open to EU Blue Card / local permit relocation.
 • *Experience*: Amadeus (Data Scientist, Aug 2023 – Sep 2024, 14 months) — petabyte-scale PNR data (300+ columns), Spark/PySpark/Scala on AWS EMR & S3, 35% resource optimisation reducing AWS cost, 50% manual effort reduction via Jenkins CI/CD. Also Mercor (Sep 2026 – Present) & Independent PropTech Venture (Nov 2024 – Feb 2026; launch Feb 2027).
 • *Education*: Applied MSc in Data Science & AI (DSTI, Nice, Oct 2022 – Oct 2024, Diploma Jan 2025, Summa Cum Laude / First Class) · BSc (Hons) Computer Security (Northumbria University, Newcastle, 2017 – 2020)
-• *Certifications*: Fortinet NSE 1-3 (May-June 2026) · CEH v10 (#ECC904251) · Neo4j Certified Professional (2024) · AWS SAA (In Preparation, Target 2027)
+• *Certifications*: Fortinet NSE 1-3 (May-June 2026) · CEH v10 (#ECC9820153647, 2019–2022) · Neo4j Certified Professional (2024) · AWS SAA (In Preparation, Target 2027)
 • *Languages*: English (C2 / Native) · French (B1/B2 Professional Operational — active FLE) · Spanish (A2) · Hindi & Bengali (Native)
-• *Contact*: aritramondal100@gmail.com | Phone on CV PDF | https://linkedin.com/in/aritra-mondal-66702021`,
+• *Contact*: aritramondal100@gmail.com | Phone on CV PDF | https://linkedin.com/in/aritra-mondal-ds`,
 };

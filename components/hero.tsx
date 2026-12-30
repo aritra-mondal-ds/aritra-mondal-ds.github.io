@@ -149,7 +149,7 @@ export function Hero({ locale = "en" }: HeroProps) {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/aritra-mondal-66702021"
+                href="https://www.linkedin.com/in/aritra-mondal-ds"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"

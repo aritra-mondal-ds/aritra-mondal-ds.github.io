@@ -111,6 +111,10 @@ const FORBIDDEN_RULES = [
   { id: "date-nov-2020", regex: /Nov\.?\s*2020/i, reason: "Jungleworks started Sep 2020" },
   { id: "salary-42-52", regex: /\b42\s?k\b|\b52\s?k\b|42[ ,]000|52[ ,]000/i, reason: "Remove public salary range" },
   { id: "raw-phone", regex: /\+?33\s*7\s*49\s*29\s*79\s*66|33749297966/, reason: "Keep raw phone number out of source/README/markup" },
+
+  // Legacy canonical metadata regressions
+  { id: "legacy-linkedin-slug", regex: /aritra-mondal-66702021/i, reason: "Use canonical LinkedIn slug 'aritra-mondal-ds'" },
+  { id: "legacy-ceh-id", regex: /ECC904251/i, reason: "Use verified CEH v10 ID 'ECC9820153647'" },
 ];
 
 function walkFiles(targetPath) {

@@ -67,7 +67,7 @@ export function Footer({ locale = "en" }: FooterProps) {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href="https://www.linkedin.com/in/aritra-mondal-66702021"
+              href="https://www.linkedin.com/in/aritra-mondal-ds"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

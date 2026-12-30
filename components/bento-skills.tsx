@@ -186,7 +186,7 @@ export function BentoSkills({ locale = "en" }: BentoSkillsProps) {
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center justify-between mt-1 text-[11px] text-muted-foreground">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mt-1 text-[11px] text-muted-foreground">
                         <span>{cert.issuer}</span>
                         <span className="font-mono text-indigo-600 dark:text-indigo-400 font-medium">
                           {cert.dateOrStatus}

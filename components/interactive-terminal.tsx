@@ -60,7 +60,7 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
           contact: {
             email: currentProfile.email,
             telephone: currentProfile.phoneNote,
-            linkedin: "linkedin.com/in/aritra-mondal-66702021",
+            linkedin: "linkedin.com/in/aritra-mondal-ds",
             github: "github.com/aritra-mondal-ds",
           },
         },
@@ -127,7 +127,7 @@ export function InteractiveTerminal({ locale = "en" }: InteractiveTerminalProps)
         contact: {
           email: currentProfile.email,
           phone: currentProfile.phoneNote,
-          linkedin: "linkedin.com/in/aritra-mondal-66702021",
+          linkedin: "linkedin.com/in/aritra-mondal-ds",
           github: "github.com/aritra-mondal-ds",
         },
       },
