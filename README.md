@@ -86,7 +86,7 @@
 | :--- | :--- | :--- | :--- |
 | **French Security & Compliance RAG Assistant (ANSSI / CNIL)** | GenAI & RAG | Docker Compose, FastAPI, PostgreSQL, pgvector, BM25, RRF | Containerized hybrid BM25 + dense RRF RAG service with cross-encoder reranking and refusal filtering. |
 | **Alpha Research Platform** | Quant ML & Deep RL | Python, CCXT, yfinance, MT5, XGBoost, LSTM, LightGBM, PPO, MLflow | Decoupled research platform computing 73+ volatility-scaled alpha indicators tracked in MLflow. Links: [repo](https://github.com/aritra-mondal-ds/alpha-research-platform) · [MT5 gateway](https://github.com/aritra-mondal-ds/mt5-execution-gateway). |
-| **Autonomous Multi-Agent Recruiter Swarm** | Agentic AI | Python, Ollama, Local Embeddings, LaTeX | Local 4-agent Python pipeline (qwen3.5:9b / qwen2.5:14b / llama3.1:8b) for ATS gap extraction and 1-page LaTeX/PDF compilation. |
+| **Autonomous Multi-Agent Recruiter Swarm** | Agentic AI | Python, Ollama, qwen3.5:9b, qwen3-embedding:0.6b, LaTeX | Local 4-agent Python pipeline (qwen3.5:9b + qwen3-embedding:0.6b) for ATS gap extraction and 1-page LaTeX/PDF compilation. Link: [repo](https://github.com/aritra-mondal-ds/swarm-job-apply). |
 | **Book Rating Prediction & RecSys Ranking Pipeline (DSTI MSc Coursework)** | Applied ML | Python, LightGBM, CatBoost, Scikit-learn, Optuna | Collaborative + metadata ensemble tuned with Bayesian Optuna search. |
 | **SNORT Network IDS & Telemetry Optimization** | Cybersecurity & IDS | SNORT IDS, TCP/IP, UDP, ICMP, Wireshark, Nessus | Northumbria BSc 30,000-word SOHO thesis (approx. -20% false positives). |
 

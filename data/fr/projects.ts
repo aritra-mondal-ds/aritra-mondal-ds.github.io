@@ -85,13 +85,15 @@ export const projectsDataFr: Project[] = [
     problem:
       "Adapter des CV et lettres à la main prend du temps et casse facilement la mise en page sur une page, tandis que les outils cloud exposent des données personnelles.",
     solution:
-      "Pipeline Python à 4 agents exécuté localement avec Ollama (qwen3.5:9b / qwen2.5:14b / llama3.1:8b et embeddings locaux) pour extraire les mots-clés ATS manquants et compiler des CV et lettres LaTeX/PDF sur une page.",
+      "Pipeline Python à 4 agents exécuté localement avec Ollama (qwen3.5:9b et qwen3-embedding:0.6b) pour extraire les mots-clés ATS manquants et compiler des CV et lettres LaTeX/PDF sur une page.",
     production:
       "Exécution locale sous Ollama avec gabarits LaTeX déterministes garantissant des PDF d'une page sans envoi des CV vers des API externes.",
     businessImpact:
       "Conserve la confidentialité totale des candidatures sur le poste local tout en évitant les régressions de mise en page PDF.",
-    techStack: ["Python", "Ollama", "Local Embeddings", "LaTeX"],
-    links: {},
+    techStack: ["Python", "Ollama", "qwen3.5:9b", "qwen3-embedding:0.6b", "LaTeX"],
+    links: {
+      github: "https://github.com/aritra-mondal-ds/swarm-job-apply",
+    },
     featured: true,
   },
   {

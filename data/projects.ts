@@ -85,13 +85,15 @@ export const projectsData: Project[] = [
     problem:
       "Tailoring CVs and cover letters manually takes hours and risks breaking 1-page layouts, while cloud LLM tools require uploading personal resume data to external APIs.",
     solution:
-      "Built an end-to-end 4-agent Python pipeline powered by local Ollama models (qwen3.5:9b / qwen2.5:14b / llama3.1:8b plus local embeddings) that performs ATS keyword gap extraction and compiles tailored 1-page LaTeX/PDF CVs and cover letters.",
+      "Built an end-to-end 4-agent Python pipeline powered by local Ollama models (qwen3.5:9b and qwen3-embedding:0.6b) that performs ATS keyword gap extraction and compiles tailored 1-page LaTeX/PDF CVs and cover letters.",
     production:
       "Executes locally via Ollama with deterministic LaTeX compilation templates to enforce consistent single-page PDF formatting without sending personal documents to external cloud LLM APIs.",
     businessImpact:
       "Keeps personal application data on-device while reducing repetitive tailoring friction and maintaining reliable 1-page PDF output.",
-    techStack: ["Python", "Ollama", "Local Embeddings", "LaTeX"],
-    links: {},
+    techStack: ["Python", "Ollama", "qwen3.5:9b", "qwen3-embedding:0.6b", "LaTeX"],
+    links: {
+      github: "https://github.com/aritra-mondal-ds/swarm-job-apply",
+    },
     featured: true,
   },
   {
