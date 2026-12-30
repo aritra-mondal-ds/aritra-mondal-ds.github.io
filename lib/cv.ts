@@ -1,4 +1,4 @@
-export const CV_ASSET_VERSION = "20261230";
+export const CV_ASSET_VERSION = "20261230-2";
 
 export type CvTrackId =
   | "flagship"
